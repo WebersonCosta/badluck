@@ -1,13 +1,16 @@
-# Dados de Arkham
+# BadLuck
+
+Até a versão 1.6, o app se chamava **Dados de Arkham** e morava noutro endereço, que agora leva a este
+(veja "O endereço antigo").
 
 Rolador de dados 3D para RPG, feito para abrir no navegador do celular e instalar na tela inicial.
 Dados: d4, d6, d8, d10, d12, d20 e d100 (dois d10: dezenas + unidades). Dá para rolar vários dados
 juntos com um número fixo (como "2d6 + 6"), e há o 1d3 e os dados de bônus e de penalidade de
 Call of Cthulhu (7ª edição).
 
-**Endereço do app:** https://webersoncosta.github.io/Dados-de-Arkham/
+**Endereço do app:** https://webersoncosta.github.io/badluck/
 
-**Endereço de teste** (próxima versão, ainda em teste): https://webersoncosta.github.io/Dados-de-Arkham-teste/
+**Endereço de teste** (próxima versão, ainda em teste): https://webersoncosta.github.io/badluck-teste/
 
 **Guia de uso** (todas as funções e as limitações atuais): [`docs/guia-de-uso.md`](docs/guia-de-uso.md)
 
@@ -115,13 +118,15 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
   - Ao criar a mesa, o Guardião escolhe se os outros jogadores também veem. Se escolher que não, a
     proteção é feita na própria mesa, no servidor: os números dos outros nunca chegam ao aparelho de
     um jogador.
+  - Com a ficha do investigador (no endereço de teste; veja "Ficha do investigador"), os máximos vêm
+    dela, e o valor atual é o mesmo na ficha e perto da bandeja.
 - **Alertas para o Guardião** (desde a versão 1.4): quando um jogador ajusta os valores, o app
   do Guardião lembra a regra da 7ª edição nos casos que pedem atenção:
   - perda de 5 ou mais de SAN de uma vez (teste de INT para insanidade temporária);
   - perda de um quinto ou mais da SAN na sessão (possível insanidade indefinida);
   - SAN chegando a zero (insanidade permanente);
-  - perda de metade do PV máximo ou mais de uma vez (ferimento grave);
-  - PV chegando a zero (inconsciente, ou morrendo com um ferimento grave).
+  - perda de metade do PV máximo ou mais de uma vez (lesão grave);
+  - PV chegando a zero (inconsciente, ou morrendo com uma lesão grave).
 
   O aviso aparece no alto da tela e some sozinho depois de uns 10 segundos (ou com **Entendi**). No
   histórico, o alerta fica marcado "só você vê" até o Guardião tocar em **Apagar**; enquanto isso, o
@@ -148,8 +153,54 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
   Guardião tem **Encerrar a mesa**, que tira todos e apaga a mesa. Uma mesa sem uso se apaga
   sozinha 6 horas depois.
 - Para testar vários jogadores num computador só: no endereço de teste, acrescente `?aba` ao
-  endereço (por exemplo `https://webersoncosta.github.io/Dados-de-Arkham-teste/?aba`). Cada aba
+  endereço (por exemplo `https://webersoncosta.github.io/badluck-teste/?aba`). Cada aba
   aberta assim conta como um aparelho diferente.
+
+## Ficha do investigador
+
+O botão **Ficha**, no alto, abre a ficha do investigador: um formulário como a ficha de papel da 7ª
+edição, com as contas já feitas. Funciona dentro e fora de uma mesa. Ela aparece num papel antigo, claro
+e amarelado, com tinta escura, para ler sem cansar a vista; o resto do app continua à luz das velas. Tem
+os dois lados, trocados pelos botões **Frente** e **Verso**, no alto. No celular, a mesa de dados descansa
+enquanto a ficha está aberta, e a ficha rola mais leve; se os dados ainda estiverem rolando, o resultado
+sai normalmente.
+
+- **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época muda
+  as perícias impressas (a moderna tem Eletrônica e Usar Computadores e não traz Cavalgar, que pode
+  ser acrescentada).
+- **O que se escreve:** a identificação, as 8 características, a Sorte rolada e o valor final de
+  cada perícia. Tudo digitado: o app não rola por você.
+- **O que o app calcula:** a metade e o quinto de cada valor; o Movimento (pela FOR, DES, TAM e
+  idade); PV, PM e a SAN inicial e máxima; Dano Extra, Corpo e Esquivar (metade da DES); e os pontos
+  de perícia: os da ocupação (pela fórmula escolhida, ou outro valor), os de interesse pessoal (INT ×
+  2) e quanto já foi distribuído acima do valor inicial (o Mythos de Cthulhu não conta).
+- **Perícias:** em branco, a perícia fica com o valor inicial da Lista de Perícias do livro. A
+  caixinha marca a perícia usada com sucesso, para a evolução. A lista **Adicionar perícia** traz as
+  especializações (Lutar, Armas de Fogo, Arte e Ofício, Ciência…), as incomuns e uma perícia com
+  nome livre, já com o valor inicial.
+- **Armas** (na frente, antes das perícias): o **Desarmado** já vem pronto; as outras são escritas à mão
+  (nome, perícia, dano, alcance, ataques, munição e defeito). O valor, a metade e o quinto são os da
+  perícia que a arma usa. No dano, **DX** é o Dano Extra: em `1d8 + DX`, o app mostra a conta pronta.
+- **Verso:** os dez campos dos antecedentes, o equipamento (um item por linha) e o dinheiro. O nível de
+  gastos, o dinheiro e o patrimônio do começo saem do Nível de Crédito e da época e aparecem apagados;
+  quando mudarem no jogo, é só escrever por cima.
+- **PV, SAN, Sorte e PM:** os máximos saem da ficha, e o valor atual é o mesmo da mesa: mudar na
+  ficha ou com − e + perto da bandeja dá no mesmo. Com a ficha, os máximos da folha dos valores
+  aparecem tracejados e só mudam pela ficha. Quando uma característica muda (ao terminar o campo),
+  quem estava cheio continua cheio, e nenhum valor passa do máximo novo.
+- **Guardada no aparelho**, pelo nome do investigador, ao lado dos valores: use na ficha o mesmo nome
+  da mesa. Dá para ter várias fichas (**Ficha de**, no alto) e começar uma nova.
+- **Arquivo:** **Salvar em arquivo** gera um arquivo de texto em Markdown (`.md`), que pode ser lido
+  e mudado em qualquer editor. Ele vai para os downloads; no iPhone e no iPad, abre o compartilhar
+  (Salvar em Arquivos, mandar no WhatsApp…). **Abrir arquivo** lê a ficha de volta, também em outro
+  aparelho. A tabela "Valores derivados" do arquivo tem as colunas "Máximo" e "Atual". O arquivo só tem
+  texto: o fundo claro ou escuro é o do programa em que ele é aberto.
+- **PDF:** **Salvar em PDF** faz uma folha A4, frente e verso, com a ficha
+  inteira, no mesmo papel claro e com as mesmas letras, para ler fora do app e imprimir (na impressão, o
+  papel antigo fica de fora, nos leitores de PDF que sabem disso). As linhas que sobram são para escrever
+  à mão; textos compridos demais continuam em outra página. O app não abre o PDF de volta. O primeiro
+  PDF de um aparelho precisa de internet, para buscar as letras; sem ela, sai com uma letra simples.
+- A ficha nunca vai para a mesa: só os valores (PV, SAN, Sorte e PM) vão, como antes.
 
 ## Instalar na tela inicial
 
@@ -172,12 +223,14 @@ O app tem dois endereços:
 
 | | Endereço | Para quê |
 | --- | --- | --- |
-| **Oficial** | https://webersoncosta.github.io/Dados-de-Arkham/ | A versão publicada, que os amigos usam |
-| **Teste** | https://webersoncosta.github.io/Dados-de-Arkham-teste/ | A próxima versão, para testar antes de publicar |
+| **Oficial** | https://webersoncosta.github.io/badluck/ | A versão publicada, que os amigos usam |
+| **Teste** | https://webersoncosta.github.io/badluck-teste/ | A próxima versão, para testar antes de publicar |
 
-O número da versão aparece pequeno no canto de baixo da tela, à direita (por exemplo, `v1.1`).
-No endereço de teste ele vem em vermelho, com a palavra "teste" e o número do envio
-(`v1.1 · teste 5`). Esse número sobe a cada envio: é o jeito de saber se a versão nova já chegou.
+O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
+exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
+No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
+(`BadLuck · v1.7 · teste 27`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+já chegou.
 
 **O fluxo**
 
@@ -202,25 +255,33 @@ atualizado", com arquivos novos misturados com antigos.
 **Voltar para uma versão anterior**
 
 Cada versão publicada fica marcada no GitHub, na lista de
-[tags](https://github.com/WebersonCosta/Dados-de-Arkham/tags) (a primeira é a `v1.0`). Se algo
+[tags](https://github.com/WebersonCosta/badluck/tags) (a primeira é a `v1.0`). Se algo
 der errado, diga, por exemplo, **"volte o app oficial para a versão 1.0"**. Em cerca de um minuto
 o endereço oficial volta a mostrar aquela versão, e o trabalho novo continua guardado na linha de
 desenvolvimento, para ser corrigido e publicado depois.
 
 **O teste não se mistura com o app oficial**
 
-O teste fica num endereço fora do app oficial, tem outro nome ("Arkham Teste") e guarda à parte
+O teste fica num endereço fora do app oficial, tem outro nome ("BadLuck Teste") e guarda à parte
 as suas preferências e a sua cópia para uso sem internet. Dá para abrir e até instalar o teste sem
 mexer no app oficial que os amigos têm na tela inicial.
+
+**O endereço antigo**
+
+Até a versão 1.6, o app morava em `/Dados-de-Arkham/` (e o teste em `/Dados-de-Arkham-teste/`). Os dois
+endereços continuam no ar só para levar ao novo: quem chega pelo navegador vai direto, com o código da
+mesa junto, se for um convite; quem toca no ícone antigo da tela inicial vê um aviso com os passos para
+trocá-lo. **Não apague nem renomeie os repositórios antigos no GitHub:** são eles que fazem isso. Voltar o
+app para uma versão até a 1.6 exige um cuidado a mais (veja "Para quem mexe no código").
 
 **Para quem mexe no código**
 
 - `main` é a versão oficial: o GitHub Pages deste repositório publica a `main`.
 - `desenvolvimento` é a versão em teste. O repositório
-  [Dados-de-Arkham-teste](https://github.com/WebersonCosta/Dados-de-Arkham-teste) existe só para
+  [badluck-teste](https://github.com/WebersonCosta/badluck-teste) existe só para
   o endereço de teste. Para atualizá-lo, a `main` dele ganha um commit com os arquivos da
   `desenvolvimento`, sem reescrever histórico (o atalho `teste` é criado uma vez com
-  `git remote add teste https://github.com/WebersonCosta/Dados-de-Arkham-teste.git`):
+  `git remote add teste https://github.com/WebersonCosta/badluck-teste.git`):
   ```sh
   git fetch teste
   c=$(git commit-tree "desenvolvimento^{tree}" -p teste/main -m "Teste: $(git log -1 --format='%s (%h)' desenvolvimento)")
@@ -248,6 +309,18 @@ mexer no app oficial que os amigos têm na tela inicial.
   git push origin main
   git switch desenvolvimento
   ```
+  As versões até a 1.6 só conhecem o endereço antigo: depois do `git restore`, refaça nelas o que a 1.7
+  mudou por causa do endereço (`index.html`, `sw.js` com um `RELEASE` maior que o último e os dois
+  manifestos), antes do commit.
+- **A página do endereço antigo** fica em `tools/endereco-antigo/` e vai para a `main` dos dois
+  repositórios antigos (os atalhos `antigo` e `antigo-teste`), por cima do que está lá:
+  ```sh
+  for r in antigo antigo-teste; do
+    git fetch $r
+    c=$(git commit-tree "desenvolvimento:tools/endereco-antigo" -p $r/main -m "O app mudou de endereço")
+    git push $r "$c:refs/heads/main"
+  done
+  ```
 - **Servidor da mesa compartilhada** (pasta `server/`, no Cloudflare; precisa do Node.js e do
   login feito uma vez com `npx wrangler@4.151.3 login`). Os comandos rodam dentro de `server/`:
   ```sh
@@ -270,7 +343,7 @@ O app tem duas metades que não se misturam:
 | `dice-sets.js` | Os tipos de dado (d4 a d20) e o d100 (dois d10: dezenas + unidades) |
 | `formula.js` | As fórmulas de vários dados: montar, escrever ("2d6 + 6"), ler e somar; o limite de 8 dados |
 | `physics.js` | Gravidade, quiques, paredes, o tamanho e o peso dos dados, os dados tortos que rolam de novo e a leitura da face que ficou para cima |
-| `stage.js` | Câmera e área da mesa, ajustadas ao tamanho da tela (no PC, o painel da mesa compartilhada fica ao lado) |
+| `stage.js` | Câmera e área da mesa, ajustadas ao tamanho da tela (no PC, o painel da mesa compartilhada fica ao lado), e o desenho da mesa, que pode descansar entre uma vez e outra |
 | `room-link.js` | A ligação com a mesa compartilhada: criar a mesa, entrar, manter a conexão viva e voltar sozinho quando ela cai |
 | `counters.js` | Os contadores de um personagem (máximo e valor atual): as contas, sem tela e sem tema |
 | `counter-watch.js` | Para os alertas do Guardião: junta numa mudança só os toques seguidos num valor e guarda o maior valor de cada um na sessão |
@@ -279,9 +352,13 @@ O app tem duas metades que não se misturam:
 
 | Arquivo | O que faz |
 | --- | --- |
-| `theme.js` | Ficha do tema: nome, textos, vibração e quais regras e peças ele usa |
+| `theme.js` | O que o tema oferece: nome, textos, vibração e quais regras e peças ele usa (a ficha do investigador entre elas) |
 | `rules.js` | Regras de Call of Cthulhu: crítico, desastre, dados de bônus e de penalidade, o 1d3, os atalhos prontos, os valores do investigador (PV, SAN, Sorte e PM) e os alertas que eles dão ao Guardião |
-| `theme.css` | Cores e fontes da interface |
+| `sheet.js` | A ficha do investigador: as duas épocas, a identificação, as características, as perícias com os valores iniciais da Lista de Perícias, as armas, os antecedentes, e as contas (metade e quinto, Movimento, PV, PM, SAN, Dano Extra, Corpo, o valor de cada arma, o dinheiro do começo, pontos de perícia e os máximos dos valores da mesa) |
+| `sheet-file.js` | A ficha num arquivo de texto em Markdown: escrever e ler de volta (também depois de mudado num editor) |
+| `sheet-pdf.js` | A ficha em PDF, uma folha A4, frente e verso: o que vai em cada lugar, as cores e as letras |
+| `paper.js` | O papel antigo da ficha: as fibras, as manchas e a marca de xícara, pintadas na primeira vez que ela abre, e a folha inteira para o PDF |
+| `theme.css` | Cores e fontes da interface, e as da ficha, que é de papel |
 | `scene.js` | Mesa, velas, tomo, papéis, névoa, luz e a reação aos críticos |
 | `dice-look.js` | Material e pintura dos dados (pedra, osso, números) e o dado descartado apagado |
 | `audio.js` | Som dos dados, vento, sussurros e presságios |
@@ -302,8 +379,8 @@ O restante:
 
 - `index.html`: a página.
 - `manifest.webmanifest`: nome, ícone e cores do app instalado.
-- `manifest-teste.webmanifest`: o mesmo para o endereço de teste, com outro nome ("Arkham Teste").
-- `src/version.js`: o número da versão, mostrado no canto da tela.
+- `manifest-teste.webmanifest`: o mesmo para o endereço de teste, com outro nome ("BadLuck Teste").
+- `src/version.js`: o nome do app (`APP_NAME`) e o número da versão, mostrados no canto da tela.
 - `sw.js`: guarda cada versão inteira no aparelho, para abrir rápido, funcionar sem internet e
   nunca misturar arquivos de versões diferentes.
 - `CLAUDE.md`: notas do projeto (estado atual, decisões, fluxo de trabalho e ideias para o
@@ -315,7 +392,9 @@ O restante:
   tools/icones.ps1`). O do Android (`icon-maskable-512.png`) leva a logo menor, para o anel de runas
   caber no recorte redondo, e `preview.jpg` é a imagem leve da prévia dos links (o convite da mesa
   no Discord e no WhatsApp).
-- `src/main.js`: liga as peças (toque, escolha dos dados, fórmula, atalhos, resultado).
+- `src/main.js`: liga as peças (toque, escolha dos dados, fórmula, atalhos, resultado) e decide quando a
+  mesa 3D é desenhada: a cada quadro quando está à vista, mais devagar com uma folha por cima, e nada
+  atrás da ficha, no celular.
 - `src/room-panel.js`: o botão "Mesa" e o painel da mesa compartilhada (criar, entrar, quem está
   na mesa, convite, sair; gaveta no celular, ao lado no PC), quem vê cada rolagem (aberta, privada
   ou secreta) e o envio das rolagens para a mesa.
@@ -325,13 +404,24 @@ O restante:
   o que fica guardado no aparelho, ligado ao nome dele.
 - `src/room-alerts.js`: os alertas do Guardião: o aviso no alto da tela, o destaque na lista e o
   registro no histórico, guardados no aparelho dele.
-- `tests/alertas.test.js`: testes dos alertas, sem navegador (`node --test tests/alertas.test.js`).
+- `src/character-sheet.js`: o botão "Ficha" e a tela da ficha do investigador (as contas e o arquivo
+  são do tema), guardada no aparelho junto com os valores, e o que ela muda nos valores da mesa.
+- `tests/`: testes sem navegador, dos alertas (`alertas.test.js`), da ficha (`ficha.test.js`) e do PDF
+  (`pdf.test.js`): `node --test tests/alertas.test.js tests/ficha.test.js tests/pdf.test.js`.
 - `src/app.css`: posição dos elementos na tela.
 - `src/themes/index.js`: a lista de temas (hoje só "arkham").
-- `src/lib/`: ferramentas pequenas usadas em todo o app.
+- `src/lib/`: ferramentas pequenas usadas em todo o app, entre elas o gerador de PDF (`pdf.js`), que
+  não usa nenhuma biblioteca.
 - `tools/servidor-local.py` e `tools/servidor-caminhos.py`: só para testar no computador.
+- `tools/endereco-antigo/`: a página que fica nos endereços antigos e leva aos novos, e o `sw.js` que
+  desliga a cópia antiga guardada nos aparelhos.
 - `tools/medir-dados.js`: mede a física no computador (tempo até o resultado, empurrões, tremor e
   se as faces saem por igual), com centenas de lances de uma vez.
+- `tools/medir-rolagem.mjs`: mede a rolagem da ficha numa tela de celular, com um dedo simulado, num
+  Chrome à parte (com o servidor local ligado: `node tools/medir-rolagem.mjs`).
+- `tools/ver-pdf.ps1`: desenha as páginas de um PDF em imagens, para conferir a ficha em PDF (no
+  Windows: `powershell -ExecutionPolicy Bypass -File tools/ver-pdf.ps1 -Pdf ficha.pdf -Saida
+  pagina.png`).
 - `.nojekyll`: avisa o GitHub Pages para publicar os arquivos como estão.
 
 ## Para criar um tema no futuro
@@ -397,8 +487,9 @@ Com o Python instalado, rode `python tools/servidor-local.py` dentro desta pasta
 http://localhost:8766 no navegador. Ali o app não guarda cópia, e cada mudança aparece na hora.
 
 Para testar a cópia guardada e as atualizações de versão, rode `python tools/servidor-caminhos.py`
-e abra http://localhost:8767/Dados-de-Arkham-teste/ (ou `/Dados-de-Arkham/`): o app se comporta
-como publicado.
+e abra http://localhost:8767/badluck-teste/ (ou `/badluck/`): o app se comporta como publicado. Os
+endereços antigos (`/Dados-de-Arkham/`) mostram ali a página que leva aos novos.
 
-Os alertas do Guardião têm testes que rodam sem navegador, com o Node.js: `node --test
-tests/alertas.test.js`.
+Os alertas do Guardião, a ficha e o PDF têm testes que rodam sem navegador, com o Node.js: `node --test
+tests/alertas.test.js tests/ficha.test.js tests/pdf.test.js` (é preciso listar os arquivos: o Node não
+aceita só a pasta).

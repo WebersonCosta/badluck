@@ -5,7 +5,7 @@ import { DIE_KINDS, D100 } from './core/dice-sets.js';
 import { createFormulas, MAX_DICE } from './core/formula.js';
 import { createDieModel } from './core/polyhedra.js';
 import { THEMES, DEFAULT_THEME } from './themes/index.js';
-import { VERSION, PLACE } from './version.js';
+import { APP_NAME, VERSION, PLACE } from './version.js';
 import { holdRepeat, closeOnBackdrop } from './lib/util.js';
 import { createRoomPanel } from './room-panel.js';
 
@@ -17,17 +17,23 @@ const hint = $('hint'), verdict = $('verdict'), tray = $('tray');
 const modesBox = $('modes'), composeBox = $('compose'), sheet = $('sheet');
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-// versão no canto da tela; fora do endereço oficial, diz também onde o app está aberto e, no de
-// teste, o número do envio (o RELEASE do sw.js), para saber se a versão nova já chegou
+// o nome do app, na aba e no canto de baixo, junto com a versão; fora do endereço oficial, o canto diz
+// também onde o app está aberto e, no de teste, o número do envio (o RELEASE do sw.js), para saber se
+// a versão nova já chegou
+document.title = APP_NAME + (PLACE === 'teste' ? ' (teste)' : '');
+$('appTitle').textContent = APP_NAME;
 const showVersion = release => {
-  $('version').textContent = `v${VERSION}` + (PLACE === 'oficial' ? '' : ` · ${PLACE}${release ? ` ${release}` : ''}`);
+  $('version').textContent = `${APP_NAME} · v${VERSION}` + (PLACE === 'oficial' ? '' : ` · ${PLACE}${release ? ` ${release}` : ''}`);
 };
 showVersion();
 $('version').dataset.place = PLACE;
-if (PLACE !== 'oficial' && navigator.serviceWorker?.controller) {
-  navigator.serviceWorker.addEventListener('message', ev => { if (ev.data?.release) showVersion(ev.data.release); });
-  navigator.serviceWorker.startMessages();
-  navigator.serviceWorker.controller.postMessage('release');
+const sw = navigator.serviceWorker;
+if (PLACE !== 'oficial' && sw) {
+  const ask = () => sw.controller.postMessage('release');
+  sw.addEventListener('message', ev => { if (ev.data?.release) showVersion(ev.data.release); });
+  sw.startMessages();
+  if (sw.controller) ask();
+  else sw.addEventListener('controllerchange', ask, { once: true });   // primeira visita: a cópia assume depois
 }
 
 // o endereço de teste guarda as suas escolhas à parte, sem mexer nas do app oficial
@@ -53,8 +59,6 @@ function loadStylesheet(href) {
 
 /* ---------------------------------------------------------------- tema */
 const theme = (await THEMES[DEFAULT_THEME]()).default;
-document.title = theme.title + (PLACE === 'teste' ? ' (teste)' : '');
-$('appTitle').textContent = theme.title;
 hint.textContent = theme.texts.loading;
 await Promise.race([loadStylesheet(theme.css), wait(3000)]);
 await Promise.race([Promise.all(theme.fonts.map(f => document.fonts.load(f).catch(() => {}))), wait(2500)]);
@@ -176,8 +180,6 @@ function refreshUI() {
     b.setAttribute('aria-pressed', String(n > 0));
     b.lastChild.textContent = n > 1 ? n : '';
   }
-  // com vários dados, a fórmula já aparece na faixa de baixo
-  $('subtitle').textContent = !isD100 && set.dice.length > 1 ? set.subtitle : `${set.subtitle} · ${set.name}`;
   modesBox.classList.toggle('is-off', !hasModes);
   composeBox.classList.toggle('is-off', isD100 || hasModes);
   // no modo montagem a fórmula acende e avisa que o próximo dado tocado soma
@@ -540,7 +542,7 @@ bindToggle($('btnAmb'), 'amb', theme.texts.ambient, on => audio.setAmbient(on));
 // usa a internet: rolar sozinho continua igual, mesmo sem conexão.
 const roomPanel = createRoomPanel({
   place: PLACE, texts: theme.texts, unlock: () => audio.unlock(), notify: flashHint, relayout,
-  critical: theme.critical, counters: theme.counters, alerts: theme.alerts,
+  critical: theme.critical, counters: theme.counters, alerts: theme.alerts, sheet: theme.sheet,
   nameOf: id => { const f = formulas.parse(id); return f ? formulas.text(f) : id; }   // '2d6+6' → '2d6 + 6'; o d100 fica como está
 });
 
@@ -554,17 +556,41 @@ function relayout() {
   look.layout(arena);
 }
 
+// Desenhar a mesa é o que mais pesa no app, e a rolagem de uma folha usa a mesma placa de vídeo: com a
+// mesa desenhada em todo quadro por baixo, a ficha rolava aos trancos no celular. Por isso, com uma
+// folha por cima, a mesa é desenhada menos vezes. rest() diz quantos milissegundos esperar entre um
+// desenho e o seguinte.
+const sheets = [...document.querySelectorAll('.sheet')], charSheet = $('charSheet');
+const narrow = matchMedia('(max-width: 860px)');   // a ficha vai de um lado ao outro da tela
+let scrolled = 0;   // quando uma folha rolou pela última vez
+document.addEventListener('scroll', () => { scrolled = performance.now(); }, true);
+function rest() {
+  const over = sheets.filter(s => !s.hidden && !s.classList.contains('is-docked'));   // no PC, o painel da mesa fica ao lado
+  if (!over.length) return 0;
+  if (narrow.matches && over.includes(charSheet)) return Infinity;   // a ficha cobre a mesa: nada, até ela fechar
+  if (table.roll) return 0;   // dados rolando na parte à vista
+  // devagar (12 vezes por segundo), para as velas continuarem vivas; enquanto a folha rola, nada
+  return performance.now() - scrolled < 250 ? Infinity : 80;
+}
+
 const clock = new THREE.Clock();
+let time = 0;   // o tempo do cenário: para junto com a mesa, e as velas e a névoa seguem de onde estavam
 function tick(dt) {
+  time += dt;
   table.step(dt);
   syncMeshes(true);
   fade(dt);
-  look.update(dt, clock.elapsedTime);
-  stage.render();
+  look.update(dt, time);
 }
+// Sem desenhar, um lance em andamento segue até o fim, e o resultado sai na hora certa. Com os dados
+// parados, a mesa toda dorme: o laço só confere, dez vezes por segundo, se já é hora de acordar.
 function frame() {
-  tick(Math.min(clock.getDelta(), 1 / 20));
-  requestAnimationFrame(frame);
+  const dt = Math.min(clock.getDelta(), 1 / 20), wait = rest();
+  const asleep = wait === Infinity && !table.roll && !leaving.length;
+  if (!asleep) tick(dt);
+  stage.render(wait);
+  if (asleep) setTimeout(frame, 100);
+  else requestAnimationFrame(frame);
 }
 
 // Abre com o que estava na mesa da última vez (o d100 não é fórmula: parse devolve null). Uma
