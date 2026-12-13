@@ -20,9 +20,8 @@ abaixo vale mais que a lista de fases original). **A fase 3, o painel do Guardi�
 atualizada** (veja o fim do arquivo).
 
 Em 10/12/2026, Weberson decidiu a fase 4: em vez de carregar uma ficha pronta em Markdown, a ficha é
-criada dentro do app, num formulário com as contas feitas, salva e aberta em arquivo Markdown. **Os dois
-envios estão no endereço de teste ("teste 19" e "teste 25")**; veja "Fase 4: a ficha do investigador",
-no fim do arquivo.
+criada dentro do app, num formulário com as contas feitas, salva e aberta em arquivo Markdown (e em PDF).
+**Foi publicada na versão 1.7, em 13/12/2026**; veja "Fase 4: a ficha do investigador", no fim do arquivo.
 
 ## Prioridades depois da primeira sessão (14/11/2026)
 

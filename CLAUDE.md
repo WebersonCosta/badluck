@@ -27,10 +27,10 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 
 | | Versão | Onde |
 | --- | --- | --- |
-| Oficial | **1.6**, publicada em 15/11/2026 | `main` = tag `v1.6` (0ab8abf), https://webersoncosta.github.io/Dados-de-Arkham/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.7 em andamento: a fase 4 (a ficha do investigador, frente e verso, num papel antigo, com arquivo e PDF), o alto da tela sem o nome do app, o nome novo, BadLuck, e a rolagem mais leve; a ficha e a rolagem já testadas por Weberson no celular. Falta o "pode publicar" | `desenvolvimento`; endereço de teste com o envio `teste 26` |
+| Oficial | **1.7**, publicada em 13/12/2026 | `main` = tag `v1.7` (92ff915), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
+| Desenvolvimento | 1.8, ainda sem novidades | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 27` (igual à 1.7) |
 
-Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b) e `v1.6` (0ab8abf). A 1.1
+Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf) e `v1.7` (92ff915). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
 dado único e montagem, as atualizações sem mistura de versões e o número da versão no canto. A 1.2
 trouxe a mesa compartilhada (fase 2), com os valores do investigador. A 1.3 trouxe a física nova dos
@@ -38,7 +38,10 @@ dados: menores (82%), sem tremor, empurrões mais raros e mais discretos, e a me
 qualquer aparelho. A 1.4 trouxe a fase 3 da mesa compartilhada, versão enxuta: os alertas do
 Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso some sozinho; o
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
-PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa).
+PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa). A 1.7
+trouxe a fase 4 (a ficha do investigador, frente e verso, em arquivo e em PDF), o nome novo, BadLuck, com o
+endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. Próxima fase da
+nova ordem: a 5 (perícias tocáveis com nível de sucesso), quando Weberson pedir.
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 28.
 - **O endereço novo, `badluck` (envio `teste 27`, 13/12/2026).** Com a rolagem leve e o PDF testados no
@@ -56,6 +59,14 @@ PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (
     iPhone, o ícone novo começa vazio.
   - No mesmo envio: na primeira visita ao endereço de teste, o canto já mostra o número do envio (antes, só
     a partir da segunda: a cópia do app assume depois de a página abrir).
+  - Weberson criou os dois repositórios (públicos, com o README, para a `main` já existir, e com o Pages
+    ligado nela) e disse "Criei, pode publicar". A ordem: a 1.7 no `badluck` e no `badluck-teste`, a
+    conferência dos dois e, só então, a página nos antigos. O commit "Versão 1.7" tem dois pais: a 1.6 e o
+    "Initial commit" do repositório novo.
+  - Conferido no ar: os 41 arquivos iguais aos do projeto nos dois endereços, um lance, a ficha, a mesa
+    respondendo, o uso sem internet, e a passagem com a 1.6 e o `teste 26` guardados antes da mudança, a
+    partir dos endereços antigos de verdade (uns 5 s com o app antigo na tela, e tudo o que estava guardado
+    continuou). Falta o celular: ninguém ainda trocou o ícone num Android ou num iPhone de verdade.
 - **A rolagem mais leve (envio `teste 26`, 13/12/2026).** Weberson testou o `teste 25` no celular: a ficha
   funcionou bem, mas a rolagem da tela não estava tão leve quanto gostaria ("acho que o sistema está
   ficando pesado"). Pediu a explicação antes de qualquer mudança e, com ela, disse "Pode pausar".
@@ -85,7 +96,7 @@ PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (
 - **A ficha em PDF (envio `teste 23`, 13/12/2026).** Weberson aceitou a proposta de um botão para salvar
   a ficha em PDF, com fundo claro ("Sim, quero o PDF"). A recomendação era fazê-lo depois das armas e
   da página 2; foi feito antes, porque a folha já servia assim, e elas entraram no `teste 25`. Testado no
-  computador; falta o celular de verdade, Android e iPhone. No envio `teste 24`, os botões de salvar
+  computador e por Weberson no celular ("esta funcionando como esperado"). No envio `teste 24`, os botões de salvar
   da ficha nova, desligados até ela ganhar um nome, passaram a parecer desligados (a regra
   `.is-quiet` do `app.css` vinha depois da `:disabled` e a cobria).
 - **A ficha num papel antigo (envio `teste 22`, 13/12/2026).** Weberson prefere ler em fundo claro e
@@ -794,6 +805,8 @@ rótulo, os valores e a ficha)
   publicada pelo GitHub Pages; `desenvolvimento` = trabalho novo).
 - Repositório do teste: https://github.com/WebersonCosta/badluck-teste (só a `main`,
   publicada no endereço de teste; no git local, o atalho `teste`).
+- Repositórios antigos: `Dados-de-Arkham` e `Dados-de-Arkham-teste` (os atalhos `antigo` e
+  `antigo-teste`), só com a página que leva ao endereço novo. Não recebem mais versões do app.
 - A cada etapa: trabalhar na `desenvolvimento` → subir o `RELEASE` → commit → `git push origin
   desenvolvimento` → atualizar o teste com um commit novo por cima (comandos no README, "Para
   quem mexe no código") → conferir o endereço de teste no navegador (o canto mostra o envio
@@ -896,7 +909,7 @@ rótulo, os valores e a ficha)
   `docs/plano-mesa-compartilhada.md`). A mesa ritual 3D ficou arquivada em 14/11/2026, e as ideias
   sem prioridade (rolagem de grupo, teste de Sanidade guiado, Sorte do grupo…) estão em "Etapa
   atual".
-- **Ficha do personagem**: a fase 4 está no teste (veja "Ficha do investigador"). Depois, talvez: uma lista
+- **Ficha do personagem**: a fase 4 foi publicada na 1.7 (veja "Ficha do investigador"). Depois, talvez: uma lista
   pronta de armas (com um print da tabela do livro), preencher com as rolagens dos
   dados 3D, guiar a idade e a ocupação, o Guardião ver as fichas, ler uma ficha em PDF já preenchida
   (a ficha editável que Weberson achou tem campos com nome; o caminho D do plano) e a fase 5
