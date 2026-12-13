@@ -66,7 +66,8 @@ nova ordem: a 5 (perícias tocáveis com nível de sucesso), quando Weberson ped
   - Conferido no ar: os 41 arquivos iguais aos do projeto nos dois endereços, um lance, a ficha, a mesa
     respondendo, o uso sem internet, e a passagem com a 1.6 e o `teste 26` guardados antes da mudança, a
     partir dos endereços antigos de verdade (uns 5 s com o app antigo na tela, e tudo o que estava guardado
-    continuou). Falta o celular: ninguém ainda trocou o ícone num Android ou num iPhone de verdade.
+    continuou). Weberson trocou o ícone no celular, um Android, no mesmo dia: "Deu certo". Os passos do
+    iPhone ainda não foram conferidos num aparelho de verdade.
 - **A rolagem mais leve (envio `teste 26`, 13/12/2026).** Weberson testou o `teste 25` no celular: a ficha
   funcionou bem, mas a rolagem da tela não estava tão leve quanto gostaria ("acho que o sistema está
   ficando pesado"). Pediu a explicação antes de qualquer mudança e, com ela, disse "Pode pausar".
