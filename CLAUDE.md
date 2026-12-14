@@ -48,13 +48,21 @@ endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a f
 andamento é a 5 (perícias tocáveis com nível de sucesso).
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 31.
+- **A 1.8 está pronta para publicar; falta o "pode publicar" (14/12/2026).** Testada por Weberson (os dois envios
+  da fase 5, abaixo) e ensaiada no computador: as duas versões (`git archive`) num servidor local, no caminho
+  `/badluck/`, e um Chrome à parte. Quem tem a 1.7 guardada recebe a 1.8 sozinho, uns 7 s depois de abrir, sem
+  perder a ficha (os 151 campos, um por um), os valores nem as favoritas; quem está com o app em uso não é
+  interrompido; e, voltando à 1.7, a ficha usada na 1.8 continua abrindo. O servidor da mesa não mudou desde a
+  1.4: a mesa oficial não precisa ser publicada de novo. Ao publicar, acertar no guia, no README e no plano o que
+  diz que a 1.8 está só no endereço de teste.
 - **As armas pela ficha (fase 5, segundo envio; `teste 30`, 14/12/2026).** Weberson mandou começar sem esperar o
   seu teste do primeiro envio ("Pode começar já"). Feito: cada arma da ficha, e o Desarmado, tem os botões
   "Ataque" e "Dano", e a faixa leva de um ao outro sem abrir a ficha (veja "As armas pela ficha"). Testado no
   computador, também numa mesa, com um jogador na 1.7, e no endereço de teste publicado (quem tinha o `teste 29`
-  recebeu a versão nova sozinho, e o ataque e o dano funcionam sem internet); **falta Weberson testar no celular,
-  junto com o primeiro envio**. Avisado a Weberson: o dano extremo e o defeito foram conferidos fora do livro; os
-  dois pontos incertos estão no plano, "Fase 5". Se mandar prints do capítulo de combate, conferir.
+  recebeu a versão nova sozinho, e o ataque e o dano funcionam sem internet), e por Weberson, no mesmo dia, junto
+  com o primeiro envio: "Funcionou bem nos meus testes". Avisado a Weberson: o dano extremo e o defeito foram
+  conferidos fora do livro; os dois pontos incertos estão no plano, "Fase 5". Se mandar prints do capítulo de
+  combate, conferir.
 - **A primeira abertura que se recupera sozinha (envio `teste 29`, 14/12/2026).** Weberson aceitou o conserto
   proposto ("Sim, pode consertar"). Só muda alguma coisa para quem abre o app pela primeira vez e a internet
   trava num arquivo (veja "A primeira visita que trava", em "Atualizações e os dois endereços"). Testado no
@@ -63,7 +71,7 @@ andamento é a 5 (perícias tocáveis com nível de sucesso).
   Weberson mandou as 17 páginas do capítulo 5 do livro ("Sistema de Regras", páginas 82 a 99) como
   referência, com a orientação de não ser rígido (veja "Quem pede e como trabalhar"). Feito: tocar no nome de
   uma perícia, de uma característica, da SAN ou da Sorte deixa o teste pronto, e o resultado diz o nível de
-  sucesso (veja "Testes pela ficha"). Testado no computador; **falta Weberson testar no celular**. Avisado a
+  sucesso (veja "Testes pela ficha"). Testado no computador e por Weberson, junto com as armas (acima). Avisado a
   Weberson: os nomes do livro são "sólido" (o sucesso que passa num teste Difícil) e "Fracasso".
 - **O endereço novo, `badluck` (envio `teste 27`, 13/12/2026).** Com a rolagem leve e o PDF testados no
   celular, Weberson decidiu: "Quero trocar o endereço já nesta atualização, no momento ninguém ainda

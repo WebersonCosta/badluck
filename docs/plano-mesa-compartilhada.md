@@ -25,7 +25,7 @@ criada dentro do app, num formulário com as contas feitas, salva e aberta em ar
 
 Em 14/12/2026, com o capítulo de regras do livro, começou a fase 5: tocar na ficha para rolar um teste, com o
 nível de sucesso, e atacar com as armas dela. Os dois envios estão **no endereço de teste** ("teste 28" e
-"teste 30"); veja "Fase 5: os testes pela ficha", no fim do arquivo.
+"teste 30"), e Weberson os testou no mesmo dia; veja "Fase 5: os testes pela ficha", no fim do arquivo.
 
 ## Prioridades depois da primeira sessão (14/11/2026)
 
@@ -414,8 +414,8 @@ mesa adapta. Virou a regra do projeto para tudo o que mexe com regras: **o app c
 decide é a mesa.** Ele não pergunta a dificuldade, não bloqueia nada, e tudo o que faz sozinho se desfaz com um
 toque.
 
-**A proposta** (explicada a Weberson em 13/12/2026 e começada com o ajuste acima; as escolhas pequenas ainda
-esperam o teste no celular)
+**A proposta** (explicada a Weberson em 13/12/2026, começada com o ajuste acima e testada por Weberson em
+14/12/2026, com os dois envios: "Funcionou bem nos meus testes")
 
 - Tocar no nome de uma perícia fecha a ficha e deixa o d100 pronto; bônus, penalidade e quem vê são
   escolhidos como sempre, e quem joga lança tocando na mesa.
