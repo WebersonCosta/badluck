@@ -716,6 +716,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 
 | O que aparece | O que fazer |
 | --- | --- |
+| Na primeira vez que se abre, a tela fica preta, parada em "Preparando a mesa…" | A internet travou num arquivo: feche e abra de novo (ou recarregue a página) |
 | O número do canto continua o antigo depois de uma atualização | Espere alguns minutos, feche o app de vez e abra de novo |
 | "O app mudou de endereço" | O ícone é do endereço antigo: siga os passos do aviso para instalar o novo e apague o antigo |
 | "404" ou "página não encontrada" | Confira o endereço: é tudo em letras minúsculas, `webersoncosta.github.io/badluck` |

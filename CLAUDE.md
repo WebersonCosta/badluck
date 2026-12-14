@@ -397,6 +397,20 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   - Por quê: no teste da 1.1, o Chrome do PC mostrou a ★ e os botões + e − sem responder. O
     `sw.js` antigo buscava cada arquivo na internet, e logo depois de um envio o GitHub ainda
     servia alguns arquivos antigos, misturando versões.
+- **A primeira visita que trava (achado em 14/12/2026; sem conserto ainda, proposto a Weberson).** Na primeira
+  visita não há cópia, e os arquivos vêm da internet um a um. Se um deles fica **sem resposta**, o app para na
+  tela preta, em "Preparando a mesa…", sem erro nenhum; fechar e abrir de novo resolve, porque a cópia inteira
+  já ficou guardada. (Com um arquivo **recusado**, a página já recarrega sozinha.) Existe desde a 1.1. Visto em
+  2 de 160 visitas novas, as duas de 3 a 5 minutos depois do envio `teste 28`; não deu para saber qual
+  arquivo travou, nem por quê. Não é mistura de versões (o GitHub trocou todos os arquivos de uma vez, uns 30 s
+  depois do envio, e 109 de 109 visitas abriram nos 11 minutos seguintes a outro envio), nem conexão lenta (com
+  até 4,5 s de atraso em cada arquivo, 18 de 18 abriram).
+  - Reproduzido no computador, segurando a resposta de um arquivo só (o `Fetch` do protocolo do Chrome).
+  - O conserto, ensaiado fora do projeto (o app abre sozinho em 10 a 15 s, e nada muda sem travar): o `main.js`
+    marca `data-open` no `<html>` quando o app abre; no `index.html`, na primeira visita, se 6 s depois de a
+    cópia assumir a marca não estiver lá, a página recarrega (uma vez só: depois já há cópia); e o `sw.js` é
+    registrado no `load` ou depois de 5 s, o que vier antes (com um arquivo do `main.js` preso, o `load` nunca
+    chega).
 - **Suba o `RELEASE` do `sw.js` a cada envio que mude o app**; sem isso os aparelhos não baixam
   a versão nova. Arquivo novo do app entra em `APP_FILES`.
 - Oficial e teste ficam no mesmo site (webersoncosta.github.io) e não se misturam: caminhos
@@ -891,8 +905,8 @@ rótulo, os valores e a ficha)
 
 - `python tools/servidor-local.py` → http://localhost:8766 (sem cópia guardada: cada mudança
   aparece na hora). Há uma configuração "dados" em `.claude/launch.json` (fora do git).
-- `python tools/servidor-caminhos.py` → http://localhost:8767/badluck-teste/ ou `/badluck/`: como
-  publicado, com a cópia guardada (e, nos endereços antigos, a página que leva aos novos). Para testar uma atualização, suba o
+- `python tools/servidor-caminhos.py` (a configuração "caminhos", no mesmo lugar) →
+  http://localhost:8767/badluck-teste/ ou `/badluck/`: como publicado, com a cópia guardada (e, nos endereços antigos, a página que leva aos novos). Para testar uma atualização, suba o
   `RELEASE` e chame `registration.update()`; depois volte o número e apague as cópias e os
   registros de teste.
 - Em `localhost` a página expõe `window.__dados` (`tapKind`, `setFormula`, `showResult`,
