@@ -51,9 +51,10 @@ andamento é a 5 (perícias tocáveis com nível de sucesso).
 - **As armas pela ficha (fase 5, segundo envio; `teste 30`, 14/12/2026).** Weberson mandou começar sem esperar o
   seu teste do primeiro envio ("Pode começar já"). Feito: cada arma da ficha, e o Desarmado, tem os botões
   "Ataque" e "Dano", e a faixa leva de um ao outro sem abrir a ficha (veja "As armas pela ficha"). Testado no
-  computador, também numa mesa, com um jogador na 1.7; **falta Weberson testar no celular, junto com o primeiro
-  envio**. Avisado a Weberson: o dano extremo e o defeito foram conferidos fora do livro; os dois pontos incertos
-  estão no plano, "Fase 5". Se mandar prints do capítulo de combate, conferir.
+  computador, também numa mesa, com um jogador na 1.7, e no endereço de teste publicado (quem tinha o `teste 29`
+  recebeu a versão nova sozinho, e o ataque e o dano funcionam sem internet); **falta Weberson testar no celular,
+  junto com o primeiro envio**. Avisado a Weberson: o dano extremo e o defeito foram conferidos fora do livro; os
+  dois pontos incertos estão no plano, "Fase 5". Se mandar prints do capítulo de combate, conferir.
 - **A primeira abertura que se recupera sozinha (envio `teste 29`, 14/12/2026).** Weberson aceitou o conserto
   proposto ("Sim, pode consertar"). Só muda alguma coisa para quem abre o app pela primeira vez e a internet
   trava num arquivo (veja "A primeira visita que trava", em "Atualizações e os dois endereços"). Testado no
@@ -890,6 +891,9 @@ regras do livro no plano, "Fase 5")
   "· dano". `take()` devolve `discreet` numa rolagem aberta do Guardião: os jogadores não recebem o nome da ficha
   nem o `aside` (o dano da arma); na tela dele, o lembrete aparece.
 - O que o app não faz, de propósito: contar munição, tirar PV, escolher a distância, saber quem revida.
+- O que todas as armas leem da ficha (as perícias e o Dano Extra) é calculado uma vez só a cada letra escrita
+  (`armed`, em `character-sheet.js`). Cada arma fazendo a sua conta, com 12 armas e um processador 6 vezes mais
+  lento, uma letra passava de 24 a 28 para 43 ms; assim, fica em uns 25.
 - Testes: `tests/armas.test.js` (o texto do dano, os exemplos da página de regras, o ataque, o defeito e a
   conferência de cada fórmula pelas regras do servidor).
 
