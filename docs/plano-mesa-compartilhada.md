@@ -24,8 +24,8 @@ criada dentro do app, num formulário com as contas feitas, salva e aberta em ar
 **Foi publicada na versão 1.7, em 13/12/2026**; veja "Fase 4: a ficha do investigador", no fim do arquivo.
 
 Em 14/12/2026, com o capítulo de regras do livro, começou a fase 5: tocar na ficha para rolar um teste, com o
-nível de sucesso, e atacar com as armas dela. Os dois envios estão **no endereço de teste** ("teste 28" e
-"teste 30"), e Weberson os testou no mesmo dia; veja "Fase 5: os testes pela ficha", no fim do arquivo.
+nível de sucesso, e atacar com as armas dela. Weberson testou os dois envios ("teste 28" e "teste 30") no mesmo
+dia. **Foi publicada na versão 1.8, em 14/12/2026**; veja "Fase 5: os testes pela ficha", no fim do arquivo.
 
 ## Prioridades depois da primeira sessão (14/11/2026)
 

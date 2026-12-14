@@ -107,7 +107,7 @@ plano completo está em `docs/plano-mesa-compartilhada.md`).
 - **Rótulo**: antes de lançar, toque em **Rótulo** (perto da bandeja) e escreva para que é a
   rolagem, como "Furtividade". Ele vai junto com a próxima rolagem e depois se apaga. Os últimos
   usados ficam guardados no aparelho, para escolher com um toque.
-- **Testes pela ficha** (versão 1.8, no endereço de teste): o nome da perícia, ou o da arma, vai como rótulo,
+- **Testes pela ficha** (desde a versão 1.8): o nome da perícia, ou o da arma, vai como rótulo,
   com o nível de sucesso, que aparece no aviso e no histórico de todos. O valor da perícia nunca vai para a
   mesa.
 - **Valores do investigador (PV, SAN, Sorte e PM):** o botão perto da bandeja mostra os dois
@@ -183,8 +183,8 @@ sai normalmente.
   nome livre, já com o valor inicial.
 - **Armas** (na frente, antes das perícias): o **Desarmado** já vem pronto; as outras são escritas à mão
   (nome, perícia, dano, alcance, ataques, munição e defeito). O valor, a metade e o quinto são os da
-  perícia que a arma usa. No dano, **DX** é o Dano Extra: em `1d8 + DX`, o app mostra a conta pronta. Na
-  versão 1.8, cada arma tem os botões **Ataque** e **Dano** (veja "Atacar com uma arma").
+  perícia que a arma usa. No dano, **DX** é o Dano Extra: em `1d8 + DX`, o app mostra a conta pronta. Cada
+  arma tem os botões **Ataque** e **Dano** (veja "Atacar com uma arma").
 - **Verso:** os dez campos dos antecedentes, o equipamento (um item por linha) e o dinheiro. O nível de
   gastos, o dinheiro e o patrimônio do começo saem do Nível de Crédito e da época e aparecem apagados;
   quando mudarem no jogo, é só escrever por cima.
@@ -207,7 +207,7 @@ sai normalmente.
 - A ficha nunca vai para a mesa: só os valores (PV, SAN, Sorte e PM) e, num teste rolado por ela, o nome do
   que foi testado e o nível que saiu.
 
-### Rolar um teste pela ficha (versão 1.8, no endereço de teste)
+### Rolar um teste pela ficha
 
 Os nomes com um dadinho na frente (perícias, características, SAN e Sorte) se tocam para rolar. A ficha
 fecha, o d100 vai para a mesa e uma faixa acima da bandeja mostra o nome, o valor e os números do sólido (a
@@ -227,7 +227,7 @@ sucesso ou fracasso, além do crítico e do desastre.
 - **O Guardião** pode fazer fichas para os personagens dele e rolar por elas em segredo. Numa rolagem
   aberta dele, o nome da ficha não vai para os jogadores.
 
-### Atacar com uma arma (versão 1.8, no endereço de teste)
+### Atacar com uma arma
 
 Cada arma da ficha, e o Desarmado, tem dois botões. **Ataque** é o teste da perícia da arma, com o nome dela na
 faixa. **Dano** põe os dados do dano na mesa, já com o Dano Extra. Depois do ataque, o botão **Dano** da própria
@@ -266,7 +266,7 @@ O app tem dois endereços:
 | **Teste** | https://webersoncosta.github.io/badluck-teste/ | A próxima versão, para testar antes de publicar |
 
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
-exemplo, `BadLuck · v1.7`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
+exemplo, `BadLuck · v1.8`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
 (`BadLuck · v1.8 · teste 30`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.
