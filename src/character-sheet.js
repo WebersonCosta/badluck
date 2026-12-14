@@ -9,6 +9,11 @@ import { closeOnBackdrop } from './lib/util.js';
 // Ela tem dois lados, como a de papel: na frente, as características, os valores, as armas e as
 // perícias; no verso, os antecedentes, o equipamento e o dinheiro.
 //
+// O nome de uma perícia, de uma característica, da SAN ou da Sorte é um botão: um toque fecha a ficha e
+// deixa o teste pronto na mesa de dados (main.js mostra, lança e diz o nível). Cada arma tem dois: o ataque,
+// que é o teste da perícia dela, e o dano, que põe os dados do dano na mesa. Nada disso muda a ficha, a não
+// ser a caixinha da evolução, que o app marca num sucesso e qualquer um desmarca.
+//
 // Cada ficha fica guardada no aparelho junto com os valores da mesa do mesmo investigador:
 // saved.characters[chave do nome] = { name, counters, sheet }, o mesmo lugar que room-counters.js usa.
 // A ficha dá os máximos de PV, SAN, Sorte e PM; o valor atual de cada um é o contador da mesa, que a
@@ -27,7 +32,9 @@ const onScreen = () => new Promise(done => requestAnimationFrame(() => setTimeou
 // rules: a ficha do tema (theme.sheet); list: os contadores do tema ({ id, short, name }); saved/save:
 // o que a mesa guarda no aparelho (room-panel.js); playing(): o nome do investigador na mesa (null
 // fora dela, e para o Guardião); onCounters(chave): os valores daquele investigador mudaram pela ficha.
-export function createCharacterSheet({ rules, list, saved, save, unlock, playing, onCounters }) {
+// onTest(teste, escolhido): o teste (ou o dano de uma arma) pronto, com os valores de agora, ou null (veja
+// look); escolhido: acabou de ser tocado.
+export function createCharacterSheet({ rules, list, saved, save, unlock, playing, onCounters, onTest }) {
   const $ = id => document.getElementById(id);
   const panel = $('charSheet'), card = $('charCard'), body = $('charBody'), message = $('charMsg'), fileInput = $('charFile'), sides = $('charSides');
   const ids = list.map(c => c.id);
@@ -41,6 +48,9 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   let saveTimer = 0, messageTimer = 0, painted = false;
   let making = false, waited = false;   // um PDF sendo feito; o iPhone já pediu um segundo toque
   let side = 'front', scrolls = {};     // o lado à vista, e onde cada lado tinha parado
+  // o que está pronto para rolar: { key, id, next }, de qual ficha e o quê (os ids de rules.testOf); next: para que
+  // dano o ataque leva, quando não é o de sempre (o de um sucesso extremo)
+  let ready = null;
   let top = null, actionsBox = null;
   const updates = [];    // o que se refaz a cada número escrito: metade, quinto, os valores calculados…
 
@@ -78,6 +88,10 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   const area = (k, value, label, maxLength, placeholder, rows = 2) => h('div', { class: 'cs-grow', 'data-text': value || '' }, h('textarea', {
     class: 'cs-area', 'data-k': k, value: value || '', rows, maxLength, placeholder, autocapitalize: 'sentences', 'aria-label': label
   }));
+  // um nome que se toca para rolar, com um dadinho na frente (id: rules.testOf). Fora do Tab: quem preenche a
+  // ficha no computador continua indo de campo em campo
+  const roller = (id, name, className, ...kids) =>
+    h('button', { type: 'button', class: `cs-roll ${className}`, 'data-roll': id, tabIndex: -1, 'aria-label': `Rolar ${name}` }, ...kids);
   // a metade e o quinto, um em cima do outro, ao lado do valor (como na ficha de papel)
   function halves() {
     const a = h('i'), b = h('i'), el = h('span', { class: 'cs-hf', 'aria-hidden': 'true' }, a, b);
@@ -95,7 +109,10 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     refresh();
     card.scrollTop = keep ? scroll : 0;
   }
-  const refresh = () => { for (const f of updates) f(); };
+  const refresh = () => { arms = null; for (const f of updates) f(); };
+  // o que todas as armas leem da ficha, calculado uma vez só a cada número escrito: as perícias e o Dano Extra
+  let arms = null;
+  const armed = () => (arms ||= { skills: rules.weaponSkills(sheet), bonus: rules.derived(sheet).damage });
   // o alto (qual ficha e a época) e o fim (os botões) mudam quando a ficha ganha ou troca de nome
   function renderEnds() {
     top.replaceWith(top = head());
@@ -142,8 +159,8 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     for (const c of rules.CHARACTERISTICS) {
       const hf = halves();
       updates.push(() => hf.set(sheet.chars[c.id]));
-      grid.append(h('label', { class: 'cs-char' },
-        h('span', { class: 'cs-char-head' }, h('b', { text: c.short }), h('small', { text: c.name })),
+      grid.append(h('div', { class: 'cs-char' },
+        roller(`char:${c.id}`, c.name, 'cs-char-head', h('b', { text: c.short }), h('small', { text: c.name })),
         h('span', { class: 'cs-char-line' }, number(`char:${c.id}`, sheet.chars[c.id], c.name), hf.el)));
     }
     const move = h('b', { class: 'cs-fixed' });
@@ -151,7 +168,8 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     grid.append(h('div', { class: 'cs-char is-fixed' },
       h('span', { class: 'cs-char-head' }, h('b', { text: 'MOV' }), h('small', { text: 'Movimento' })),
       h('span', { class: 'cs-char-line' }, move)));
-    return section('Características', grid, note('Ao lado de cada valor, a metade e o quinto. O Movimento sai da FOR, da DES, do TAM e da idade.'));
+    return section('Características', grid, note('Para rolar um teste, toque no nome com o dadinho: aqui, na SAN, na Sorte e nas perícias. '
+      + 'Ao lado de cada valor, a metade e o quinto. O Movimento sai da FOR, da DES, do TAM e da idade.'));
   }
 
   // PV, SAN, Sorte e PM: o valor atual (o da mesa) e o máximo, que sai da ficha.
@@ -170,8 +188,9 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
           sub.textContent = start === null ? '' : `inicial ${start}`;
         }
       });
-      grid.append(h('label', { class: 'cs-pool' },
-        h('span', { class: 'cs-char-head' }, h('b', { text: c.short }), c.short !== c.name ? h('small', { text: c.name }) : null),
+      const id = `cur:${c.id}`, head = [h('b', { text: c.short }), c.short !== c.name ? h('small', { text: c.name }) : null];
+      grid.append(h('div', { class: 'cs-pool' },
+        rules.testOf(sheet, {}, id) ? roller(id, c.name, 'cs-char-head', ...head) : h('span', { class: 'cs-char-head' }, ...head),
         h('span', { class: 'cs-pool-line' }, input, max), sub));
     }
     const stats = h('div', { class: 'cs-stats' });
@@ -191,36 +210,51 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   function weapons() {
     return section('Armas', h('div', { class: 'cs-weapons' }, unarmed(), sheet.weapons.map(weaponCard)),
       h('button', { type: 'button', class: 'sheet-save is-quiet cs-more', 'data-act': 'weapon', text: '＋ Adicionar arma' }),
-      note('O valor de cada arma é o da perícia que ela usa. No dano, escreva DX onde entra o Dano Extra, e o app faz a conta.'));
+      note('"Ataque" rola a perícia da arma, e "Dano" põe os dados do dano na mesa. O valor de cada arma é o da perícia que ela usa. '
+        + 'No dano, escreva dados, como 1d8 + DX: o DX é o Dano Extra, e o app faz a conta.'));
   }
 
   // o valor de uma arma, com a metade e o quinto, sempre em dia com a ficha
   function weaponValue(weapon) {
     const value = h('b', { class: 'cs-fixed' }), hf = halves();
     updates.push(() => {
-      const v = rules.weaponValue(sheet, weapon);
+      const v = rules.weaponValue(sheet, weapon, armed().skills);
       value.textContent = v ?? '—';
       hf.set(v);
     });
     return [value, hf.el];
   }
-  const withBonus = weapon => rules.damageWith(weapon.damage, rules.derived(sheet).damage);
+  // Os dois botões de uma arma: o ataque, quando ela já tem uma perícia, e o dano, quando há dados escritos. No
+  // do dano, a conta já vem com o Dano Extra.
+  function weaponRolls(id, weapon) {
+    const shown = h('b'), damage = roller(`damage:${id}`, 'o dano', '', h('span', {}, 'Dano ', shown));
+    const attack = roller(`weapon:${id}`, 'o ataque', '', h('span', { text: 'Ataque' }));
+    const row = h('div', { class: 'cs-weapon-rolls' }, attack, damage);
+    updates.push(() => {
+      const { skills, bonus } = armed();
+      attack.hidden = rules.weaponValue(sheet, weapon, skills) === null;
+      damage.hidden = !rules.hasDamage(weapon, bonus);
+      row.hidden = attack.hidden && damage.hidden;
+      shown.textContent = rules.damageWith(weapon.damage, bonus) ?? weapon.damage ?? '';
+    });
+    return row;
+  }
 
   function unarmed() {
-    const { name, skill, damage, attacks } = rules.UNARMED, shown = h('b');
-    updates.push(() => { shown.textContent = withBonus(rules.UNARMED) ?? damage; });
+    const { name, skill, attacks } = rules.UNARMED;
     return h('div', { class: 'cs-weapon' },
-      h('div', { class: 'cs-weapon-top' }, h('b', { class: 'cs-weapon-name', text: name }), ...weaponValue(rules.UNARMED), h('span')),
-      h('p', { class: 'cs-weapon-line' }, `${skill} · dano `, shown, ` · ${attacks}\u00a0ataque`));
+      h('div', { class: 'cs-weapon-top' },
+        h('span', { class: 'cs-weapon-name' }, name, ' ', h('small', { text: `${skill} · ${attacks}\u00a0ataque` })), ...weaponValue(rules.UNARMED), h('span')),
+      weaponRolls('unarmed', rules.UNARMED));
   }
 
   function weaponCard(weapon) {
-    const k = `weapon:${weapon.id}`, [name, skill, ...fields] = rules.WEAPON, sum = h('small', { class: 'cs-sub' });
+    const k = `weapon:${weapon.id}`, [name, skill, ...fields] = rules.WEAPON;
     const pick = h('select', { class: 'cs-weapon-skill', 'data-k': `${k}:${skill.id}`, 'aria-label': 'Perícia da arma' });
     let listed = '';
     updates.push(() => {
       // a lista muda quando a ficha ganha, perde ou troca o nome de uma perícia de combate
-      const { here, rest } = rules.weaponSkills(sheet), lost = weapon.skill && ![...here, ...rest].some(s => s.name === weapon.skill) ? weapon.skill : '';
+      const { here, rest } = armed().skills, lost = weapon.skill && ![...here, ...rest].some(s => s.name === weapon.skill) ? weapon.skill : '';
       const now = JSON.stringify([here.map(s => s.name), lost]);
       if (now !== listed) {
         listed = now;
@@ -229,8 +263,6 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
           h('optgroup', { label: 'Fora da ficha, com o valor inicial' }, rest.map(s => h('option', { value: s.name, text: `${s.name} · ${rules.pct(s.value)}` }))));
       }
       pick.value = weapon.skill || '';
-      const full = withBonus(weapon);
-      sum.textContent = full ? `com o Dano Extra: ${full}` : '';
     });
     return h('div', { class: 'cs-weapon' },
       h('div', { class: 'cs-weapon-top' },
@@ -239,7 +271,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
       pick,
       h('div', { class: 'cs-weapon-fields' }, fields.map(f => h('label', { class: 'field' }, h('span', { text: f.name }),
         text(`${k}:${f.id}`, weapon[f.id], `${f.name} da arma`, { maxLength: f.max, autocapitalize: 'off' })))),
-      sum);
+      weaponRolls(weapon.id, weapon));
   }
 
   // o fim da frente: o caminho para o verso
@@ -296,7 +328,8 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
       groups.get(e.group).append(h('option', { value: String(i), text: e.label }));
     });
     return section('Perícias',
-      note('Em branco, a perícia fica com o valor inicial. Os pontos distribuídos são o que passa do inicial (o Mythos de Cthulhu não conta). A caixinha marca a perícia usada com sucesso, para a evolução.'),
+      note('Toque no nome para rolar o teste. Em branco, a perícia fica com o valor inicial. Os pontos distribuídos são o que passa do inicial (o Mythos de Cthulhu não conta). '
+        + 'A caixinha marca a perícia usada com sucesso, para a evolução: o app marca num teste que deu certo, e você marca ou desmarca quando quiser.'),
       pointsBox, rows, add);
   }
 
@@ -309,13 +342,14 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
       type: 'checkbox', class: 'cs-check', 'data-k': `${k}:check`, checked: !!entry?.check, 'aria-label': `${title}: usada com sucesso`
     });
     let name;
-    if (extra?.custom) {
-      name = h('span', { class: 'cs-skill-name' },
+    if (extra?.custom) {   // o nome é um campo: quem rola é só o dadinho
+      name = h('span', { class: 'cs-skill-name is-custom' }, roller(k, title, ''),
         text(`${k}:name`, extra.name, 'Nome da perícia', { maxLength: rules.MAX_SKILL, placeholder: 'nome da perícia' }));
     } else {
       name = h('span', { class: 'cs-skill-name' },
-        h('span', { class: 'cs-skill-label' }, item.split ? item.stem || item.name : item.name, ' ',
-          h('small', { text: skill ? rules.baseText(skill) : rules.pct(extra.base) })),
+        // numa coluna estreita, "Rifles/Espingardas" quebra depois da barra (o \u200b), e não no meio da palavra
+        roller(k, title, 'cs-skill-label', h('span', {}, (item.split ? item.stem || item.name : item.name).replace('/', '/\u200b'), ' ',
+          h('small', { text: skill ? rules.baseText(skill) : rules.pct(extra.base) }))),
         item.split ? text(`${k}:spec`, entry?.spec, `${item.stem || item.name}: especialidade`, {
           class: 'cs-text cs-spec', maxLength: rules.MAX_SPEC, placeholder: 'especialidade', list: skill?.specs ? `cs-specs-${skill.id}` : undefined
         }) : null);
@@ -356,16 +390,22 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     if (rec?.sheet) follow(null);   // os valores podem ter mudado na mesa, fora da ficha
     if (key) saved.lastSheet = key;
     else side = 'front';            // uma ficha nova começa pelo nome
+    if (ready && !ready.key) ready = null;   // o teste era de uma ficha nova que saiu de vista
     scrolls = {};
     build();
+  }
+
+  // O campo em uso vale, mesmo que a pessoa ainda não tenha saído dele.
+  function settle() {
+    const active = document.activeElement;
+    if (active && body.contains(active)) active.blur();
+    commit();
   }
 
   // Vira a ficha: cada lado volta para onde tinha parado.
   function flip(to) {
     if (to === side) return;
-    const active = document.activeElement;
-    if (active && body.contains(active)) active.blur();   // o campo em uso vale
-    commit();
+    settle();
     scrolls[side] = card.scrollTop;
     side = to;
     build();
@@ -410,6 +450,14 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     }, SAVE_WAIT);
   }
 
+  // Uma perícia impressa na ficha: sem nada escrito nem marcado, ela não fica guardada.
+  function editSkill(target, id, edit) {
+    const e = { ...target.skills[id] };
+    edit(e);
+    if (Object.keys(e).length) target.skills[id] = e;
+    else delete target.skills[id];
+  }
+
   // Um campo da ficha (não os valores da mesa) → a ficha. false: o campo não é da ficha.
   function read(t, k) {
     const [kind, id, field] = k.split(':');
@@ -420,15 +468,11 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
       else if (field === 'check') t.checked ? (e.check = true) : delete e.check;
       else if (field === 'spec') t.value.trim() ? (e.spec = t.value.trim()) : delete e.spec;
       else if (field === 'name') e.name = t.value.trim();
-      return e;
     };
     if (kind === 'info') write(sheet.info, id);
     else if (kind === 'char') n === null ? delete sheet.chars[id] : (sheet.chars[id] = n);
-    else if (kind === 'skill') {
-      const e = edit({ ...sheet.skills[id] });
-      if (Object.keys(e).length) sheet.skills[id] = e;
-      else delete sheet.skills[id];
-    } else if (kind === 'extra') {
+    else if (kind === 'skill') editSkill(sheet, id, edit);
+    else if (kind === 'extra') {
       const e = sheet.extra.find(x => x.id === id);
       if (!e) return false;
       const before = rules.extraName(e);
@@ -488,6 +532,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
       t.value = rec ? rec.name : draft.name;
       return;
     }
+    if (ready?.key === key) ready.key = k;   // o teste pronto continua sendo desta ficha
     if (rec) {
       delete saved.characters[key];
       rec.name = name;
@@ -568,6 +613,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     const k = key, mine = k === playingKey();
     if (!confirm(`Apagar a ficha de ${rec.name}? Não dá para desfazer.${mine ? ' Os valores da mesa continuam.' : ''}`)) return;
     delete rec.sheet;
+    if (ready?.key === k) ready = null;
     if (!mine && characterKey(saved.name) !== k) delete saved.characters[k];
     if (saved.lastSheet === k) delete saved.lastSheet;
     save();
@@ -576,6 +622,75 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     side = 'front';
     show(mine ? k : firstKey());
     say('Ficha apagada.');
+  }
+
+  /* ------------------------------------------------------------ os testes e as armas */
+  // O que se rola, com os valores de agora: o que rules.testOf diz, mais key e id (que ficha e o quê) e who, de
+  // quem é. null: a ficha não tem mais isso.
+  function look({ key: k, id, next }) {
+    const from = k ? saved.characters[k] : draft;
+    if (!from || typeof from !== 'object') return null;
+    const test = rules.testOf(from.sheet || rules.emptySheet(), cleanCounters(ids, from.counters), id);
+    if (test?.next && next) test.next.id = next;
+    return test && { ...test, key: k, id, who: whose(k) };
+  }
+  // De quem é um teste. Vazio quando não há dúvida: é o investigador com que a pessoa está na mesa ou, para quem
+  // não está com nenhum (fora dela, e o Guardião), a única ficha do aparelho.
+  function whose(k) {
+    const mine = playingKey(), others = Object.values(saved.characters).filter(c => c?.sheet).length > 1;
+    return !k || k === mine || (!mine && !others) ? '' : nameOf(k);
+  }
+
+  // Um toque na ficha: ela fecha, e o teste (ou o dano) fica pronto. Sem um valor, não há o que rolar.
+  const MISSING = {
+    skill: name => `Escolha a perícia de ${name} na ficha para poder atacar.`,
+    dice: name => `Escreva o dano de ${name} com dados, como 1d8 + DX, para poder rolar.`,
+    fit: () => 'Esse dano não cabe na mesa: são até 8 dados, do d3 ao d20. Role em partes.'
+  };
+  function prepare(id) {
+    settle();
+    const test = look({ key, id });
+    if (!test) return;
+    if (test.value === null) return say(MISSING[test.missing]?.(test.name) ?? `Falta o valor de ${test.name}: escreva na ficha para poder rolar.`);
+    ready = { key, id };
+    close(true);
+  }
+
+  // Na mesa de dados, sem abrir a ficha: do ataque para o dano da mesma arma, e de volta, ou outra opção do dano.
+  // Voltando ao ataque sem rolar outro, o botão ainda leva ao dano de antes. chosen: foi um toque nele, e os dados
+  // trocam; senão, ele volta para a faixa com os dados que estão na mesa.
+  function turn({ key: k, id: from }, id, chosen = true) {
+    ready = { key: k, id, next: id.startsWith('weapon:') ? from : null };
+    tell(chosen);
+  }
+
+  // Um teste foi rolado. next: para onde ele leva agora (o dano de um sucesso extremo), ou null: o de sempre.
+  function rolled({ key: k, id }, next) {
+    if (ready?.key !== k || ready.id !== id || (ready.next || null) === (next || null)) return;
+    ready.next = next;
+    tell();
+  }
+
+  // O que está pronto pode ter mudado (outro, nenhum, ou outro valor): quem o mostra fica em dia.
+  function tell(chosen = false) {
+    const test = ready && look(ready);
+    if (!test || test.value === null) ready = null;
+    onTest(ready && test, chosen);
+  }
+
+  // A caixinha da evolução da perícia de um teste (look). Devolve se ela mudou.
+  function mark({ key: k, id }, on) {
+    const from = k ? saved.characters[k] : draft, test = look({ key: k, id });
+    if (!test || test.check === undefined || test.check === on) return false;
+    from.sheet ||= k === key && sheet ? sheet : rules.emptySheet();   // um investigador que ainda não tinha ficha ganha uma
+    const box = test.marks || id, [kind, at] = box.split(':'), edit = e => { on ? (e.check = true) : delete e.check; };   // marks: a perícia de uma arma
+    if (kind === 'skill') editSkill(from.sheet, at, edit);
+    else edit(from.sheet.extra.find(e => e.id === at));
+    save();
+    const shown = k === key && body.querySelector(`[data-k="${box}:check"]`);
+    if (shown) shown.checked = on;
+    tell();
+    return true;
   }
 
   /* ------------------------------------------------------------ o arquivo e o PDF */
@@ -707,18 +822,19 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     if (matchMedia('(pointer: fine)').matches) $('btnCloseChar').focus({ preventScroll: true });
   }
 
-  function close() {
+  // chosen: fechou porque um nome foi tocado.
+  function close(chosen = false) {
     if (panel.hidden) return;
-    const active = document.activeElement;
-    if (active && body.contains(active)) active.blur();   // o campo em uso vale
-    commit();
+    settle();
     panel.hidden = true;
     for (const p of ['top', 'bottom', 'height', 'padding-bottom']) panel.style.removeProperty(p);
+    tell(chosen);
   }
 
   // A mesa mudou (entrou, saiu ou acabou) com a ficha aberta: o "· na mesa" e o nome travado ficam
   // em dia, e o campo em uso continua em uso.
   function update() {
+    tell();
     if (panel.hidden) return;
     const active = document.activeElement, k = active && body.contains(active) ? active.dataset.k : null;
     const caret = k && active.matches('textarea, input:not([type="checkbox"])') ? [active.selectionStart, active.selectionEnd] : null;
@@ -795,7 +911,8 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
     const b = ev.target.closest('button');
     if (!b) return;
     unlock();
-    if (b.dataset.era) setEra(b.dataset.era);
+    if (b.dataset.roll) prepare(b.dataset.roll);
+    else if (b.dataset.era) setEra(b.dataset.era);
     else if (b.dataset.side) {
       scrolls = {};   // o botão do fim da frente leva ao começo do verso
       flip(b.dataset.side);
@@ -835,7 +952,7 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !panel.hidden) close(); });
   $('btnSheet').addEventListener('click', open);
-  $('btnCloseChar').addEventListener('click', close);
+  $('btnCloseChar').addEventListener('click', () => close());
   closeOnBackdrop(panel, close);
   // as sugestões de especialidade (Ciência: Química, Física…)
   for (const s of rules.SKILLS) {
@@ -843,5 +960,13 @@ export function createCharacterSheet({ rules, list, saved, save, unlock, playing
   }
   $('btnSheet').hidden = false;
 
-  return { open, close, update };
+  return {
+    open, close, update, mark, turn, rolled,
+    // os valores da mesa mudaram fora da ficha: o teste pronto (a SAN, a Sorte) pode ter outro valor
+    refreshTest: () => tell(),
+    clearTest() {
+      ready = null;
+      tell();
+    }
+  };
 }

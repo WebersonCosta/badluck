@@ -1,9 +1,10 @@
 # Guia de uso: BadLuck
 
-Atualizado em 13/12/2026: versão oficial **1.7**, publicada em 13/12/2026, com a **ficha do
-investigador**, frente e verso, num papel antigo e claro, que também se salva em arquivo e em **PDF**
-(veja "Ficha do investigador"), o alto da tela livre para os dados e o nome novo do app, **BadLuck**, com
-**endereço novo** (veja "Quem já usava o Dados de Arkham").
+Atualizado em 14/12/2026. Versão oficial: **1.8**, publicada em 14/12/2026: tocar numa perícia da ficha para
+**rolar o teste**, com o **nível de sucesso** no resultado (veja "Rolar um teste pela ficha"), e o **ataque** e
+o **dano** de cada arma (veja "Atacar com uma arma"). A 1.7, de 13/12/2026, trouxe a **ficha do investigador**,
+frente e verso, que também se salva em arquivo e em **PDF** (veja "Ficha do investigador"), e o nome novo do
+app, **BadLuck**, com **endereço novo** (veja "Quem já usava o Dados de Arkham").
 
 O BadLuck é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Até a versão
 1.6, ele se chamava **Dados de Arkham**. Os dados caem numa mesa de madeira, à luz de velas, e o
@@ -34,12 +35,12 @@ Desde a versão 1.2, o Guardião e até 6 jogadores podem rolar juntos, cada um 
 
 | | Endereço | Versão | O que tem |
 | --- | --- | --- | --- |
-| **Oficial** | https://webersoncosta.github.io/badluck/ | 1.7 | Tudo o que está neste guia |
-| **Teste** | https://webersoncosta.github.io/badluck-teste/ | 1.7 (teste 27) | É onde as novidades aparecem primeiro, para testar; por enquanto, igual ao oficial |
+| **Oficial** | https://webersoncosta.github.io/badluck/ | 1.8 | Tudo o que está neste guia |
+| **Teste** | https://webersoncosta.github.io/badluck-teste/ | 1.8 (teste 30) | É onde as novidades aparecem primeiro, para testar; por enquanto, igual ao oficial |
 
 - O endereço é todo em **letras minúsculas**: com maiúsculas, aparece "página não encontrada".
 - O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita:
-  **BadLuck · v1.7** no oficial e **BadLuck · v1.7 · teste 27** no teste, em vermelho. O número depois
+  **BadLuck · v1.8** no oficial e **BadLuck · v1.8 · teste 30** no teste, em vermelho. O número depois
   de "teste" sobe a cada envio: é o jeito de saber se a versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
   e a cópia para usar sem internet. Instalado, o oficial se chama **BadLuck** e o teste,
@@ -88,6 +89,8 @@ O app mudou de nome e de endereço em 13/12/2026, junto com a versão 1.7.
   - com o d100 escolhido: **penalidade 2 · 1**, **Normal** e **bônus 1 · 2**;
   - com os outros dados: **★** (atalhos), a **fórmula** (com o **×**) e o **número fixo** (**−** e
     **+**).
+- **Com um teste ou uma arma da ficha prontos**, uma faixa acima da bandeja mostra o nome e o valor (veja
+  "Rolar um teste pela ficha" e "Atacar com uma arma").
 - **Dentro de uma mesa compartilhada**, aparece mais uma linha acima da bandeja:
   quem vê a rolagem, **Rótulo**, **Rolagens** e, para os jogadores, os valores do investigador
   (**PV · SAN**).
@@ -99,8 +102,8 @@ O app mudou de nome e de endereço em 13/12/2026, junto com a versão 1.7.
 2. Toque na mesa (no computador, clique). Os dados saem da beira da mesa na direção do ponto
    tocado.
 3. Quando todos param, o resultado aparece grande, no lugar da tela em que cobre menos os dados.
-   Ele some sozinho depois de uns 3 segundos (4 nos críticos), ou com um toque na mesa. Depois
-   disso, o próximo toque lança de novo.
+   Ele some sozinho depois de uns 3 segundos (4 nos críticos e nos testes da ficha), ou com um toque na
+   mesa. Depois disso, o próximo toque lança de novo.
 
 **De onde vem o número.** O resultado é sempre a face que ficou para cima depois que os dados
 rolam de verdade, pela física: nada é sorteado antes. As faces saem por igual, o que foi conferido
@@ -139,6 +142,9 @@ junto com os outros.
 
 - **01 é "Sucesso crítico":** as velas se inflamam em verde e soa um acorde estranho.
 - **100 é "Desastre":** as velas quase se apagam, em vermelho, e soa um ronco grave.
+
+Rolando o d100 direto, o app não sabe o valor da perícia, e só esses dois aparecem. Rolando **pela ficha**,
+ele sabe, e diz o nível de sucesso inteiro (veja "Rolar um teste pela ficha").
 
 ## 6. Vários dados juntos
 
@@ -278,14 +284,19 @@ troca:
 
 **Rolar sem rótulo** desfaz a escolha.
 
+**Testes pela ficha.** Num teste rolado pela ficha, o nome da perícia já vai como rótulo, e o nível de
+sucesso vai junto. Se você também escrever um rótulo, os dois aparecem ("Encontrar · atrás do
+piano"). Com uma arma, vai o nome dela ("Faca") e, no dano, "Faca · dano". **O valor da perícia nunca vai para
+a mesa.**
+
 **O que aparece para todos**
 
 - **Aviso perto da bandeja:** quando outra pessoa rola, aparece um aviso pequeno com o nome, o
-  rótulo e o número ("Ana · Furtividade 37"). Ele some em 5 segundos; vários de uma vez ficam
-  empilhados, até 3.
+  rótulo e o número ("Ana · Furtividade 37"); num teste pela ficha, também o nível ("Sucesso sólido").
+  Ele some em 5 segundos; vários de uma vez ficam empilhados, até 3.
 - **Histórico:** a mais nova em cima, com o número, quem rolou, o rótulo, a hora e o que foi rolado
-  ("d100 · 1 dado de bônus · 20 30 + 7"), além de "Sucesso crítico" ou "Desastre". O seu nome
-  aparece em dourado. A rolagem de outra pessoa que acabou de chegar acende uma vez.
+  ("d100 · Sucesso sólido · 1 dado de bônus · 20 30 + 7"), além de "Sucesso crítico" ou "Desastre". O seu
+  nome aparece em dourado. A rolagem de outra pessoa que acabou de chegar acende uma vez.
 
 ### Valores do investigador (PV, SAN, Sorte e PM)
 
@@ -351,7 +362,7 @@ podem passar despercebidos no meio da cena. São lembretes curtos: quem decide �
   ele. A mesa não sabe dos alertas, e os jogadores não recebem nada. Fechar e abrir o app não perde os
   alertas do histórico (o aviso no alto não volta); encerrar a mesa apaga todos.
 - Mexer no máximo de um valor (acertar a ficha) não conta como perda. Metades e quintos arredondam
-  para baixo, como os valores difícil e extremo das perícias (com PV máximo 11, metade é 5).
+  para baixo, como a metade e o quinto das perícias (com PV máximo 11, metade é 5).
 
 ### Tirar alguém da mesa (desde a versão 1.4)
 
@@ -443,12 +454,14 @@ estiverem rolando quando ela abrir, o resultado sai normalmente.
   defeito (copie da tabela de armas do livro). O valor, a metade e o quinto são os da perícia: mudando a
   perícia, a arma acompanha. A lista de perícias da arma mostra primeiro as que estão na ficha; as
   outras valem o valor inicial.
-  - No dano, escreva **DX** onde entra o Dano Extra, como em `1d8 + DX`: o app mostra a conta pronta
-    embaixo (`1d8 + 1d4`). Uma conta como `DX/2` fica como foi escrita.
+  - No dano, escreva **DX** onde entra o Dano Extra, como em `1d8 + DX`: o botão **Dano** mostra a conta
+    pronta (`1d8 + 1d4`). Uma conta como `DX/2` fica como foi escrita.
+  - Os botões **Ataque** e **Dano** de cada arma servem para rolar (veja "Atacar com uma arma").
 - **Perícias:** em branco, cada perícia fica com o valor inicial, que aparece ao lado do nome. Escreva
   o valor final de quem recebeu pontos. A caixinha à esquerda marca a perícia usada com sucesso, para
-  a evolução (o Mythos de Cthulhu e o Nível de Crédito não têm). Em Arte e Ofício, Ciência, Língua,
-  Pilotar e Sobrevivência, escreva a especialidade embaixo do nome.
+  a evolução (o Mythos de Cthulhu e o Nível de Crédito não têm); o app também marca sozinho quando um
+  teste dá certo. Em Arte e Ofício, Ciência, Língua, Pilotar e Sobrevivência, escreva a
+  especialidade embaixo do nome.
 - **Adicionar perícia** (embaixo da lista): especializações com o valor inicial próprio (Lutar com
   Espadas, 20%; Armas de Fogo com Arcos, 15%…), as de Arte e Ofício e Ciência, as incomuns (como
   Hipnose) e uma perícia de nome livre. O **×** tira a perícia acrescentada.
@@ -468,6 +481,97 @@ estiverem rolando quando ela abrir, o resultado sai normalmente.
   Crédito** (nas perícias, na frente) e da época, e aparecem apagados. Quando mudarem no jogo, escreva
   por cima; apagando o que escreveu, volta a conta. Em **Detalhes**, de que é feito o patrimônio.
 
+### Rolar um teste pela ficha
+
+Os nomes com um **dadinho** na frente se tocam para rolar: as perícias, as características, a **SAN** e a
+**Sorte**.
+
+1. **Toque no nome.** A ficha fecha e o d100 vai para a mesa. Uma faixa acima da bandeja mostra o nome, o
+   valor e dois números: o do **sólido** (a metade) e o do **extremo** (um quinto).
+2. **Se for o caso**, escolha os dados de bônus ou de penalidade e, na mesa compartilhada, quem vê.
+3. **Toque na mesa para lançar.** O resultado já diz o nível.
+
+| Nível | Quando | Com uma perícia de 60 |
+| --- | --- | --- |
+| **Sucesso crítico** | 01 | 01 |
+| **Sucesso extremo** | até um quinto do valor | 02 a 12 |
+| **Sucesso sólido** | até a metade | 13 a 30 |
+| **Sucesso regular** | até o valor | 31 a 60 |
+| **Fracasso** | acima do valor | 61 a 99 |
+| **Desastre** | 100; com valor abaixo de 50, de 96 a 100 | 100 |
+
+Os nomes são os do livro. "Difícil" é a dificuldade que o Guardião pede; "sólido" é o sucesso que passa
+nela.
+
+**O app informa, e a mesa decide.** Ele diz o nível que saiu e para por aí: não pergunta a dificuldade,
+não proíbe nada e não muda a ficha, a não ser a caixinha da evolução. Continuam por voz, do jeito que o
+grupo combinar:
+
+- **A dificuldade.** Num teste Difícil, passa quem tirou sucesso sólido ou melhor; num Extremo, só o
+  extremo e o crítico.
+- **Forçar o teste.** O teste continua pronto na faixa: é só lançar de novo.
+- **Gastar Sorte, testes resistidos e combinados**, ou qualquer regra da casa.
+
+**Detalhes**
+
+- **De 96 a 99, com valor 50 ou mais,** aparece embaixo um lembrete: "desastre, se o teste era Difícil ou
+  Extremo". No livro, o desastre olha o número de que o teste precisava: com 55, um teste Difícil pede 27,
+  e aí 96 já é desastre.
+- **SAN e Sorte** usam o valor atual e não têm sólido nem extremo: o resultado diz só "Sucesso" ou
+  "Fracasso" (além do crítico e do desastre).
+- **Teste de Ideia** é a INT, e **teste de Saber**, a EDU: toque nelas.
+- **O teste fica na faixa** depois de rolar. Para sair dele, toque no **×** da faixa, escolha outro dado
+  ou toque no **D100**. Bônus, penalidade, rótulo e quem vê voltam ao normal a cada lançamento, como
+  sempre.
+- **A evolução.** Quando o teste dá certo, o app marca a caixinha da perícia e avisa ("✓ marcada para
+  evoluir"). Com dado de bônus ele não marca, como no livro. Se não era para marcar (um teste resistido
+  perdido, ou um Difícil que saiu só regular), toque em **evoluir**, na faixa, para desmarcar; para
+  marcar, é o mesmo toque. No Mythos de Cthulhu, no Nível de Crédito, nas características, na SAN e na
+  Sorte não há caixinha.
+- **Perícia em branco** usa o valor inicial. Sem valor nenhum (uma característica ainda não escrita), o app
+  avisa e a ficha continua aberta.
+- **Perícia de nome livre:** como o nome é um campo de escrever, quem rola é o dadinho.
+- **Personagens do Guardião.** O Guardião pode fazer fichas para os personagens dele e rolar por elas. Com
+  mais de uma ficha no aparelho, o nome dela aparece na frente ("Carniçal: Furtividade"). Numa rolagem
+  **aberta** do Guardião, os jogadores veem só "Furtividade": o nome da ficha não vai.
+
+### Atacar com uma arma
+
+Na ficha, cada arma tem dois botões, **Ataque** e **Dano**, e o Desarmado também.
+
+1. **Toque em Ataque.** A ficha fecha, e a faixa mostra a arma e o valor da perícia que ela usa. É um teste como
+   os outros: bônus e penalidade, se for o caso, e um toque na mesa para lançar.
+2. **Se acertou, toque em Dano**, na própria faixa: não precisa abrir a ficha de novo. Os dados do dano vão
+   para a mesa, já com o Dano Extra.
+3. **Toque na mesa para lançar.** O total é o dano. O botão **Ataque**, na faixa, volta para o ataque.
+
+**Quando o ataque sai extremo ou crítico**, o resultado lembra o dano dele. Com um revólver de 1d10:
+
+- "dano máximo: 10": vale para uma arma que bate, como um porrete. É o máximo da arma, com o máximo do Dano
+  Extra, sem rolar nada.
+- "lâmina ou bala: 1d10 + 10": uma arma que perfura causa o máximo e mais uma jogada do dano dela.
+
+Depois disso, o botão **Dano** já vem com o **extremo** escolhido, e o **normal** fica ao lado, a um toque. O app
+não sabe se a arma perfura: quem diz é a mesa. E o dano extremo é só de quem ataca; quem revida causa o dano
+normal.
+
+**Detalhes**
+
+- **Espingardas.** Com um dano para cada distância (`4d6/2d6/1d6`), a faixa mostra um botão para cada um, na
+  ordem em que foram escritos.
+- **Defeito.** Se o número do ataque for igual ou maior que o **Defeito** escrito na arma, o resultado avisa:
+  "a arma não dispara (defeito 96)".
+- **O que o app não entende fica fora da conta, e ele diz o quê.** Em `2d6 + fogo`, ele rola os 2d6 e mostra
+  "fora da conta: fogo". Com `DX/2` ou `½ DX` é igual: a regra de metade de um dado fica com a mesa.
+- **Somar ao dano.** O **+** e o **−** do número fixo somam ao dano que está na mesa, e o toque duplo num dado da
+  bandeja junta mais um. Trocar de dado, ou o **×**, deixa o dano da arma de lado.
+- **A evolução.** Um ataque que acerta marca a caixinha da perícia da arma, como nos outros testes.
+- **Na mesa compartilhada**, os outros veem o nome da arma, o número e o nível; no dano, os dados e o total. O
+  lembrete do dano extremo também vai, menos numa rolagem aberta do Guardião.
+- **O app não desconta nada:** a munição, os PV de quem levou o golpe e a armadura ficam com a mesa.
+
+### A ficha, a mesa e os arquivos
+
 **A ficha e a mesa**
 
 - Os máximos de PV, SAN, Sorte (99) e PM saem da ficha. O valor atual é um só: mudar na ficha ou com
@@ -476,8 +580,8 @@ estiverem rolando quando ela abrir, o resultado sai normalmente.
   maior), e nenhum valor passa do máximo novo.
 - Na mesa, a ficha do investigador com que você entrou aparece como "**· na mesa**", e o nome dela não
   muda (para trocar, saia da mesa).
-- A ficha nunca vai para a mesa nem para o Guardião, nem a frente nem o verso: só os valores (PV, SAN,
-  Sorte e PM) vão.
+- A ficha nunca vai para a mesa nem para o Guardião, nem a frente nem o verso. Vão só os valores (PV, SAN,
+  Sorte e PM) e, num teste rolado por ela, o nome do que foi testado e o nível que saiu.
 
 **Várias fichas, arquivo, PDF e apagar**
 
@@ -534,6 +638,8 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
   toque, ou quando o app sai da tela (troca de app, tela apagada).
 - Se o número do canto não mudar alguns minutos depois de uma atualização, feche o app de vez e
   abra de novo.
+- Na primeira vez que se abre, ainda não há cópia, e cada arquivo vem da internet. Se um deles trava no
+  caminho, o app percebe (10 segundos sem chegar nada) e abre de novo sozinho, da cópia (desde a versão 1.8).
 
 | Versão | Publicada em | O que trouxe |
 | --- | --- | --- |
@@ -545,6 +651,7 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | 1.5 | 14/11/2026 | Os avisos dos alertas somem sozinhos e o histórico só apaga no "Apagar"; no PC, a folha dos valores não fecha mais ao clicar num campo |
 | 1.6 | 15/11/2026 | A logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa) |
 | 1.7 | 13/12/2026 | A ficha do investigador, frente e verso, que se salva em arquivo e em PDF; o nome novo, BadLuck, com endereço novo; o alto da tela livre para os dados |
+| 1.8 | 14/12/2026 | Rolar um teste tocando na ficha, com o nível de sucesso no resultado e a marca da evolução; o ataque e o dano de cada arma; a primeira abertura se recupera sozinha quando a internet trava num arquivo |
 
 ## 13. Limitações atuais
 
@@ -559,8 +666,8 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 - No máximo 8 dados de uma vez. O d100 não entra em fórmulas.
 - Bônus e penalidade só no d100, até 2 de cada.
 - O d3 só vem pelo atalho 1d3: dá para somar outros dados a ele, mas não montar 2d3.
-- O app não sabe o valor da perícia. Por isso não mostra se foi sucesso normal, difícil ou extremo,
-  nem o desastre de 96 a 100 das perícias abaixo de 50: crítico (01) e desastre (100) só no d100.
+- Rolando o d100 direto, sem passar pela ficha, o app não sabe o valor da perícia: mostra só o crítico
+  (01) e o desastre (100). O nível de sucesso vem dos testes pela ficha.
 - Fora da mesa compartilhada não há histórico: o resultado some depois de alguns segundos.
 
 **Aparelhos**
@@ -636,12 +743,20 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 - Fica só no aparelho: para outro aparelho, salve em arquivo e abra lá.
 - O Guardião não vê as fichas, só os valores.
 - O app faz um PDF, mas não lê nenhum: nem o que ele mesmo fez, nem uma ficha em PDF já preenchida.
-- Ainda não dá para tocar numa perícia para rolar (é a fase 5).
+- Testes e armas pela ficha:
+  - o app não sabe a dificuldade que o Guardião pediu, não compara testes resistidos, não gasta Sorte e
+    não desconta a SAN perdida: ele só diz o nível de cada rolagem;
+  - nas armas, ele não conta a munição, não tira PV de ninguém e não sabe quais perfuram. O dano de um
+    sucesso extremo e o defeito seguem as regras da 7ª edição que conferimos fora do livro: vale conferir com
+    o capítulo de combate. O dano de uma arma cabe em até 8 dados, do d3 ao d20;
+  - a evolução (rolar 1D100 para cada perícia marcada, no fim da aventura) ainda é feita à mão;
+  - quem ainda está com a versão 1.7 na mesma mesa vê o nível escrito, sem a cor.
 
 ## 14. Problemas comuns
 
 | O que aparece | O que fazer |
 | --- | --- |
+| Na primeira vez que se abre, a tela fica preta, parada em "Preparando a mesa…" | A internet travou num arquivo. Espere uns 20 segundos: o app abre de novo sozinho. Se ele não abrir, feche e abra de novo (ou recarregue a página) |
 | O número do canto continua o antigo depois de uma atualização | Espere alguns minutos, feche o app de vez e abra de novo |
 | "O app mudou de endereço" | O ícone é do endereço antigo: siga os passos do aviso para instalar o novo e apague o antigo |
 | "404" ou "página não encontrada" | Confira o endereço: é tudo em letras minúsculas, `webersoncosta.github.io/badluck` |
@@ -651,6 +766,12 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | Os máximos aparecem tracejados e não mudam | Eles vêm da ficha: mude a característica na ficha (botão **Ficha**) |
 | Os valores da ficha não aparecem na mesa | A ficha precisa ter o mesmo nome com que você entrou na mesa |
 | Uma arma mostra "—" no lugar do valor | Escolha a perícia que ela usa; "(fora da ficha)" quer dizer que a perícia foi tirada da ficha |
+| "Falta o valor de …: escreva na ficha para poder rolar." | A característica (ou a SAN, ou a Sorte) ainda está em branco: escreva o valor e toque no nome de novo |
+| Uma arma não mostra o botão **Ataque**, ou o **Dano** | O ataque precisa da perícia da arma; o dano, de dados no campo **Dano**, como `1d8 + DX` |
+| "Esse dano não cabe na mesa…" | São até 8 dados, do d3 ao d20: role em partes, pela bandeja |
+| "fora da conta: …" | É o que está escrito no dano e o app não sabe rolar: a mesa resolve |
+| Quero rolar o d100 sem o teste da ficha | Toque no **×** da faixa, ou no **D100** |
+| O app marcou uma perícia para evoluir, e não era para marcar | Toque em **evoluir**, na faixa, ou na caixinha da ficha |
 | O dinheiro do verso mostra "—" | Escreva o Nível de Crédito, nas perícias da frente: o começo sai dele |
 | "Esse arquivo não parece uma ficha do app." | Abra um arquivo `.md` salvo pelo **Salvar em arquivo** (o PDF não serve para isso) |
 | O PDF saiu com letras simples, de máquina de escrever | O primeiro PDF do aparelho precisa de internet, para buscar as letras da ficha: conecte e salve de novo |
@@ -686,7 +807,10 @@ jogo é por voz no Discord, então só vale construir o que faz algo que a voz n
   criada dentro do app, frente e verso, com as contas feitas, salva e aberta em arquivo e salva em PDF,
   publicada na versão 1.7 (veja "Ficha do investigador"). Depois, talvez: rolar as características com os dados, guiar a idade e
   a ocupação, o Guardião ver as fichas e ler uma ficha em PDF já preenchida.
-- **Fase 5, a ficha, segundo degrau:** perícias que se tocam para rolar, com o nível de sucesso.
+- **Feita (fase 5), a ficha, segundo degrau:** perícias, características, SAN e Sorte que se tocam para
+  rolar, com o nível de sucesso (veja "Rolar um teste pela ficha"), e o ataque e o dano das armas (veja
+  "Atacar com uma arma"), publicados na versão 1.8. Depois, talvez: a evolução guiada no fim da aventura,
+  gastar Sorte num teste que falhou por pouco e comparar um teste resistido.
 - **Fase 6, documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e mostra para
   todos ou para jogadores escolhidos, com um "apontar" num ponto da imagem.
 - **Fase 7, polimento e atmosfera:** as velas reagindo ao jogo (rolagem secreta, perda de Sanidade),
