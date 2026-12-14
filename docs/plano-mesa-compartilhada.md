@@ -37,13 +37,13 @@ faz algo que a voz não faz.
 **Nova ordem das fases.** Na lista de Weberson são os itens 1 a 5; como as fases 1 (o plano) e 2 (a
 sala) já foram feitas, aqui eles viram as fases 3 a 7:
 
-3. **Painel do Guardião, versão enxuta** (esta etapa): alertas e remover lugar.
+3. **Painel do Guardião, versão enxuta** (publicado na versão 1.4): alertas e remover lugar.
 4. **Ficha, primeiro degrau:** carregar a ficha em Markdown e ver dentro do app; PDF só para
    visualizar. (Mudou em 10/12/2026: a ficha é criada no app, e os contadores já saem dela; veja
    "Fase 4", no fim do arquivo.)
 5. **Ficha, segundo degrau:** perícias tocáveis com nível de sucesso e contadores ligados à tabela
    "Valores derivados" da ficha em Markdown. (Os contadores já saem da ficha desde a fase 4. As perícias
-   tocáveis estão em teste desde 14/12/2026; veja "Fase 5", no fim do arquivo.)
+   tocáveis e as armas foram publicadas na versão 1.8; veja "Fase 5", no fim do arquivo.)
 6. **Documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e revela para todos ou
    para jogadores específicos, usando a visibilidade que já existe; com um "apontar" num ponto da
    imagem.

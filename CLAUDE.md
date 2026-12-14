@@ -31,10 +31,10 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 
 | | Versão | Onde |
 | --- | --- | --- |
-| Oficial | **1.7**, publicada em 13/12/2026 | `main` = tag `v1.7` (92ff915), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.8, em teste: os testes e as armas pela ficha (fase 5, os dois envios) | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 30` |
+| Oficial | **1.8**, publicada em 14/12/2026 | `main` = tag `v1.8` (09c1199), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
+| Desenvolvimento | 1.9, ainda sem novidades | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 30` (igual à 1.8) |
 
-Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf) e `v1.7` (92ff915). A 1.1
+Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915) e `v1.8` (09c1199). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
 dado único e montagem, as atualizações sem mistura de versões e o número da versão no canto. A 1.2
 trouxe a mesa compartilhada (fase 2), com os valores do investigador. A 1.3 trouxe a física nova dos
@@ -44,17 +44,22 @@ Guardião (SAN e PV) e tirar um lugar da mesa. A 1.5 ajustou os alertas (o aviso
 histórico só apaga no "Apagar") e consertou a folha dos valores que fechava ao clicar num campo, no
 PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (o convite da mesa). A 1.7
 trouxe a fase 4 (a ficha do investigador, frente e verso, em arquivo e em PDF), o nome novo, BadLuck, com o
-endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. A fase em
-andamento é a 5 (perícias tocáveis com nível de sucesso).
+endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. A 1.8 trouxe a
+fase 5 (tocar na ficha para rolar os testes e as armas, com o nível de sucesso) e a primeira abertura que se
+recupera sozinha. A próxima fase da ordem é a 6 (documentos e pistas), quando Weberson pedir.
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 31.
-- **A 1.8 está pronta para publicar; falta o "pode publicar" (14/12/2026).** Testada por Weberson (os dois envios
-  da fase 5, abaixo) e ensaiada no computador: as duas versões (`git archive`) num servidor local, no caminho
-  `/badluck/`, e um Chrome à parte. Quem tem a 1.7 guardada recebe a 1.8 sozinho, uns 7 s depois de abrir, sem
-  perder a ficha (os 151 campos, um por um), os valores nem as favoritas; quem está com o app em uso não é
-  interrompido; e, voltando à 1.7, a ficha usada na 1.8 continua abrindo. O servidor da mesa não mudou desde a
-  1.4: a mesa oficial não precisa ser publicada de novo. Ao publicar, acertar no guia, no README e no plano o que
-  diz que a 1.8 está só no endereço de teste.
+- **A 1.8, publicada (14/12/2026).** Com o "Pode publicar" de Weberson, depois de testar os dois envios da fase 5
+  (abaixo). O servidor da mesa não mudou desde a 1.4, e a mesa oficial ficou como estava.
+  - Antes, um ensaio no computador: as duas versões (`git archive`) num servidor local, no caminho `/badluck/`, e
+    um Chrome à parte. Passou: a chegada da 1.8 a quem tinha a 1.7, também com o app em uso (não interrompe), e a
+    volta para a 1.7, que abre a ficha usada na 1.8.
+  - Depois, no endereço oficial: os 42 arquivos iguais aos do projeto, uns 30 s depois do envio; quem tinha a 1.7
+    guardada recebeu a 1.8 sozinho em 8 s, com a ficha (151 campos), os valores e as favoritas iguais; um teste,
+    um ataque, um dano, o uso sem internet, uma pessoa nova e a mesa oficial respondendo.
+  - Num iPhone de verdade, ninguém conferiu ainda. Ditas a Weberson antes de publicar, como escolhas que podem
+    mudar: o app marca a evolução sozinho num sucesso; o nome "Fracasso" (a ficha do livro diz "Falha"); a ficha e
+    o dano da arma escondidos dos jogadores na rolagem aberta do Guardião.
 - **As armas pela ficha (fase 5, segundo envio; `teste 30`, 14/12/2026).** Weberson mandou começar sem esperar o
   seu teste do primeiro envio ("Pode começar já"). Feito: cada arma da ficha, e o Desarmado, tem os botões
   "Ataque" e "Dano", e a faixa leva de um ao outro sem abrir a ficha (veja "As armas pela ficha"). Testado no
@@ -66,7 +71,7 @@ andamento é a 5 (perícias tocáveis com nível de sucesso).
 - **A primeira abertura que se recupera sozinha (envio `teste 29`, 14/12/2026).** Weberson aceitou o conserto
   proposto ("Sim, pode consertar"). Só muda alguma coisa para quem abre o app pela primeira vez e a internet
   trava num arquivo (veja "A primeira visita que trava", em "Atualizações e os dois endereços"). Testado no
-  computador. O oficial, a 1.7, continua com o defeito até a 1.8 ser publicada.
+  computador. No oficial desde a 1.8.
 - **Os testes pela ficha (fase 5, primeiro envio; `teste 28`, 14/12/2026).** Com a proposta explicada,
   Weberson mandou as 17 páginas do capítulo 5 do livro ("Sistema de Regras", páginas 82 a 99) como
   referência, com a orientação de não ser rígido (veja "Quem pede e como trabalhar"). Feito: tocar no nome de
@@ -231,7 +236,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
     investigador"); 5. ficha, segundo degrau (perícias tocáveis com nível de sucesso e
     contadores ligados à tabela "Valores derivados"); 6. documentos e pistas (imagens reveladas a
     todos ou a jogadores escolhidos, com a visibilidade que já existe, e um "apontar" na imagem);
-    7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião).
+    7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião). Publicadas: a 3
+    (versão 1.4), a 4 (1.7) e a 5 (1.8).
   - **Arquivada (não descartada):** a mesa ritual 3D. Na sessão, a aba de rolagens bastou.
   - **Ideias sem prioridade:** pedido de rolagem secreto do Guardião para um jogador; rolagem de
     grupo; rolar em segredo por um jogador com nível de sucesso (depende da ficha); teste de Sanidade
@@ -419,7 +425,7 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
 - **A primeira visita que trava (achado em 14/12/2026; consertado no envio `teste 29`).** Na primeira visita
   não há cópia, e os arquivos vêm da internet um a um. Se um deles ficava **sem resposta**, o app parava na
   tela preta, em "Preparando a mesa…", sem erro nenhum; fechar e abrir de novo resolvia. (Com um arquivo
-  **recusado**, a página já recarregava sozinha.) Vinha desde a 1.1, e a 1.7 oficial ainda tem. Visto em 2 de
+  **recusado**, a página já recarregava sozinha.) Foi assim da 1.1 à 1.7. Visto em 2 de
   160 visitas novas, as duas de 3 a 5 minutos depois do envio `teste 28`; não deu para saber qual arquivo
   travou, nem por quê. Não era mistura de versões (o GitHub trocou todos os arquivos de uma vez, uns 30 s
   depois do envio, e 109 de 109 visitas abriram nos 11 minutos seguintes a outro envio).
@@ -1025,6 +1031,9 @@ rótulo, os valores e a ficha)
 - Vários navegadores de teste ao mesmo tempo, cada um comandado pela porta de depuração: deixe o Chrome escolher
   a porta (`--remote-debugging-port=0`, e ela fica no arquivo `DevToolsActivePort`, dentro do perfil). Com a
   porta sorteada pelo script, dois às vezes caíam na mesma, e um comandava a página do outro.
+- Um perfil de Chrome guardado para depois (`--user-data-dir`, para ver uma atualização chegar) precisa ficar numa
+  pasta de caminho curto: com 128 letras, a cópia do app não se guardava, sem erro nenhum, e parecia defeito do
+  `sw.js`; com 114, sim. Deve ser o limite do Windows para o caminho de um arquivo (260).
 - Um arquivo do app recusado (`ERR_CONNECTION_REFUSED`) com vários navegadores abrindo juntos era a fila do
   servidor de testes (5 pedidos, o padrão do Python; no Windows, o resto é recusado): desde o `teste 28`, 128.
 - O teclado do celular na ficha, no computador: redefina `visualViewport.height` (com um `get` que
@@ -1049,7 +1058,7 @@ rótulo, os valores e a ficha)
   10/12/2026). Como no Arkham, só os termos e os números das regras, com textos e visual próprios: os
   jogos têm donos. É por isso que o nome novo do app precisa servir para qualquer jogo (veja "O nome
   do app", em "Estado atual").
-- **Nível de sucesso**: em teste na 1.8, com a ficha (veja "Testes pela ficha" e "As armas pela ficha"). Depois,
+- **Nível de sucesso**: publicado na 1.8, com a ficha (veja "Testes pela ficha" e "As armas pela ficha"). Depois,
   talvez: a evolução guiada no fim da aventura, gastar Sorte num teste que falhou por pouco e comparar um teste
   resistido.
 - **Mesa compartilhada**: virou a etapa atual (veja "Estado atual" e
