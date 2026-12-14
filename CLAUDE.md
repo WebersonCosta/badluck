@@ -422,8 +422,9 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
     20 s; depois de 4 s, ela pede de novo, sem passar pela memória do navegador. Assim a recuperação caiu de
     33 para 16 s. Numa visita normal e numa atualização, nada é baixado em dobro (conferido).
   - Medido no computador: com um arquivo do app preso, o app abre sozinho em 12 s; com o Three.js, em 16 a 19.
-    Sem nada preso, não muda: uma carga só e o mesmo tempo, também com 30 KB por segundo e com o processador
-    16 vezes mais lento. Num navegador sem 3D, a mensagem aparece e a página não fica recarregando.
+    No endereço de teste publicado, de 14 a 16 s, com cada um de 6 arquivos preso. Sem nada preso, não muda:
+    uma carga só e o mesmo tempo, também com 30 KB por segundo e com o processador 16 vezes mais lento. Num
+    navegador sem 3D, a mensagem aparece e a página não fica recarregando.
   - Mexeu no começo do `index.html` ou no `sw.js`? Rode `node tools/primeira-visita.mjs`: ele acusa tanto a
     versão de antes quanto a primeira tentativa.
 - **Suba o `RELEASE` do `sw.js` a cada envio que mude o app**; sem isso os aparelhos não baixam
