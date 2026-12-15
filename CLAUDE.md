@@ -32,7 +32,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.8**, publicada em 14/12/2026 | `main` = tag `v1.8` (09c1199), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.9, ainda sem novidades | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 30` (igual à 1.8) |
+| Desenvolvimento | 1.9, com a fase 6 (documentos e pistas), primeiro envio | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, ainda com o envio `teste 30` (igual à 1.8): o `teste 31` espera a mesa de teste nova |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915) e `v1.8` (09c1199). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -46,9 +46,24 @@ PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (
 trouxe a fase 4 (a ficha do investigador, frente e verso, em arquivo e em PDF), o nome novo, BadLuck, com o
 endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. A 1.8 trouxe a
 fase 5 (tocar na ficha para rolar os testes e as armas, com o nível de sucesso) e a primeira abertura que se
-recupera sozinha. A próxima fase da ordem é a 6 (documentos e pistas), quando Weberson pedir.
+recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja abaixo).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 31.
+- Próximo envio para o teste: o `teste 31` (o `RELEASE` do `sw.js` já é 31), junto com a mesa de teste nova.
+- **Documentos e pistas (fase 6, primeiro envio; `teste 31`, 14/12/2026).** Com a proposta explicada, Weberson
+  disse "Pode começar", com as três sugestões (no plano, "Fase 6"). Feito: o Guardião prepara imagens antes da
+  sessão e as mostra a todos ou a jogadores escolhidos; quem pode ver recebe a imagem aberta, quem não pode, só
+  um aviso; o jogador relê as recebidas, também depois do fim da mesa (veja "Documentos e pistas"). O
+  "apontar" é o segundo envio. **O servidor mudou**: a mesa de teste precisa ir antes do app, e a oficial,
+  antes da publicação.
+  - Testado no computador, com a mesa rodando no próprio PC (`tools/mesa-local.mjs`) e quatro navegadores (o
+    Guardião num PC, jogadores em celulares simulados, um deles na 1.8); os testes do app (63), das regras da
+    sala (20), dos aparelhos simulados contra a mesa local (38, também com dez imagens perto do limite) e da
+    primeira abertura (14 casos).
+  - **Parado:** o login do wrangler neste PC venceu, e o Cloudflare recusa renová-lo ("400 Bad Request"; sem
+    terminal, "Not logged in"). Weberson precisa entrar de novo (`npx wrangler@4.151.3 login --scopes
+    account:read user:read workers:write workers_scripts:write`, dentro de `server/`). Depois: `npm run
+    deploy:teste`, o teste dos aparelhos contra ela (que mede o tempo de cada pedido no Cloudflare de verdade:
+    o plano gratuito limita o processamento) e o envio `teste 31`.
 - **A 1.8, publicada (14/12/2026).** Com o "Pode publicar" de Weberson, depois de testar os dois envios da fase 5
   (abaixo). O servidor da mesa não mudou desde a 1.4, e a mesa oficial ficou como estava.
   - Antes, um ensaio no computador: as duas versões (`git archive`) num servidor local, no caminho `/badluck/`, e
@@ -236,7 +251,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
     investigador"); 5. ficha, segundo degrau (perícias tocáveis com nível de sucesso e
     contadores ligados à tabela "Valores derivados"); 6. documentos e pistas (imagens reveladas a
     todos ou a jogadores escolhidos, com a visibilidade que já existe, e um "apontar" na imagem);
-    7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião). Publicadas: a 3
+    7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião). A 6 está em teste
+    (o primeiro envio, sem o apontar). Publicadas: a 3
     (versão 1.4), a 4 (1.7) e a 5 (1.8).
   - **Arquivada (não descartada):** a mesa ritual 3D. Na sessão, a aba de rolagens bastou.
   - **Ideias sem prioridade:** pedido de rolagem secreto do Guardião para um jogador; rolagem de
@@ -911,8 +927,78 @@ regras do livro no plano, "Fase 5")
 - Testes: `tests/armas.test.js` (o texto do dano, os exemplos da página de regras, o ataque, o defeito e a
   conferência de cada fórmula pelas regras do servidor).
 
+**Documentos e pistas** (fase 6, `teste 31`; `src/room-clues.js`, a tela; `src/image-view.js`, a imagem em tela
+cheia; `src/lib/picture.js`, a redução; `src/core/clue-store.js`, o que fica no aparelho; `showClue` e `clueImage`,
+em `src/core/room-link.js`; no servidor, `readShow`, `widen`, `seesClue` e `clueFor`, em `room.js`, e
+`clueRequest` e `recall`, em `worker.js`; o combinado e o porquê no plano, "Fase 6")
+- **No servidor.** As imagens não passam pela conexão ao vivo (numa internet fraca, uma imagem seguraria as
+  rolagens): `POST /rooms/<código>/show` (um formulário: `data`, com `{ device, id, title, to }`, e `image`, o
+  JPEG, só na primeira vez) e `POST /rooms/<código>/image` (`{ device, id }` em texto; a resposta é o JPEG). O
+  `worker.js` recusa pelo `Content-Length` antes de ler (`too-big`, 413; até 1,5 MB + 4 KB no `show`, 1 KB no
+  `image`). A sala confere o aparelho pela chave, como no `hello` (fora da mesa, 403; lugar tirado, `removed`).
+  - Tabela `clues` (`id, at, title, sees, image BLOB, gone`): até `MAX_CLUES` (40) à vista, imagens até
+    `MAX_IMAGE` (1.500.000 bytes, só JPEG: `isJpeg` olha o começo) e nomes até `MAX_TITLE` (40). `to`: `'all'`
+    ou os lugares (`['j1', 'j3']`). Mostrar de novo só acrescenta gente (`widen`) e não precisa da imagem; sem
+    ela, a uma pista que a mesa não tem, `no-image` (409).
+  - Ao vivo: `{ type: 'clue', clue, shown }` a todos, em que `shown` é a quem ela foi agora e `clue` vem filtrado
+    (`clueFor`): `{ id, at, title, to }` para quem pode ver, `{ id, at, to }` para os outros (o sinal). A
+    imagem de quem não pode ver, ou de uma que não existe, dá a mesma resposta (404 `not-found`).
+  - Recolher: `{ type: 'recall', id }`, só do Guardião, pela conexão ao vivo. Apaga o nome e a imagem e deixa
+    `gone = 1` (a marca), e todos recebem `{ type: 'recalled', id }`. O `room` traz `clues` (as que aquele
+    lugar vê) e `recalled` (as marcas), para quem volta. Mostrar de novo uma recolhida pede a imagem outra vez.
+  - `PROTOCOL` continua 1: um app 1.8 ignora `clue` e `recalled` (testado).
+  - Plano gratuito (documentação, 14/12/2026): 5 GB guardados na conta, 100 MB por pedido, 8 MB por valor no
+    SQLite. O processamento de cada pedido: 10 ms nos Workers gratuitos; para as salas, a documentação se
+    contradiz (30 s numa tabela, "os mesmos limites dos Workers" noutra). O tempo de espera (ler o pedido, o
+    disco) não conta. Conferir na mesa publicada, com o teste das dez imagens perto do limite.
+- **No aparelho** (`clue-store.js`): um banco IndexedDB, `badluck-pistas` (no teste, `badluck-pistas-teste`),
+  com `clues` (`{ id, kind, title, thumb, … }`: `mine`, as preparadas, e `got`, as recebidas) e `images` (os
+  bytes). Com `?aba`, um banco por aba (`…-aba-<hora>`, guardado em `saved.clues`), e os de mais de um dia se
+  apagam (`sweepTabs`). Uma pista recebida guarda a imagem quando ela é baixada; recolhida, sai do aparelho.
+  - **Abrir o banco não tem prazo.** Na primeira versão, abrir disputava com um relógio de 3 s, e o relógio
+    ganhava: logo depois de abrir, o app passa segundos montando a mesa 3D, e o relógio dispara assim que ela
+    termina, antes da resposta do banco, que chega na fila. Sem banco, nada se guardava. Agora só a lista tem
+    um prazo (`LIST_WAIT`, 15 s, para a tela não esperar para sempre), e guardar sempre espera o banco.
+- **A imagem** (`picture.js`): `packPicture` reduz para até 3 milhões de pontos (`AREA`) e faz um JPEG de até
+  1,4 MB (`LIMIT`), com qualidade 0,82, 0,7 e 0,6 e, se ainda não couber, 60% da área de cada vez. O fundo é
+  branco (um PNG transparente não fica preto). A miniatura é a imagem inteira, em até 144 px (`THUMB`), mostrada
+  sem cortar (`object-fit: contain`). Um formato que o navegador não abre (o HEIC, no computador) é recusado.
+- **A imagem em tela cheia** (`image-view.js`): cabe inteira na tela, aumentada no máximo 2 vezes; amplia até
+  `clamp(2,5 / escala, 4, 12)`. Dois dedos, arrastar, dois toques (2,5 vezes no ponto, e de volta) e a roda do
+  mouse (com Ctrl, a pinça do touchpad). Nunca sobra faixa vazia de um lado com parte escondida do outro
+  (`bounded`). No iPhone, `gesturestart` e `gesturechange` são cancelados (a pinça não amplia a página). O Esc
+  fecha só a imagem (na fase de captura), e o voltar do Android também (`CloseWatcher`). Fundo opaco: com a
+  imagem aberta, a mesa não é desenhada (`rest()` devolve `Infinity`). No PC, com o painel da mesa ao lado, a
+  imagem fica só sobre a mesa de dados.
+- **A tela** (`room-clues.js`):
+  - O Guardião: o botão **Pistas**, na linha perto da bandeja, dentro da mesa; fora dela, **Preparar as pistas
+    da sessão**, na folha de entrar (que fecha antes de a lista abrir). Escolher (várias de uma vez; no PC,
+    também colar e arrastar), cada uma com o nome provisório "Pista N"; o Enter passa ao nome da próxima. Uma
+    pista aberta na lista mostra o nome, **Quem vê** (**Todos** e cada jogador, "· fora" quem está fora) e
+    **Mostrar a …** / **Mostrar de novo a …**, **Ver grande**, **Recolher** (com `confirm`) e **Apagar** (só
+    para as que não estão à vista). Embaixo do nome, "mostrada a Ana", "recolhida" ou "ainda não mostrada"
+    (`statusOf`). As linhas são feitas uma vez (`rows`), e o campo do nome não perde o foco.
+  - O Guardião em outro momento (o app aberto de novo, os dados do navegador apagados): as pistas à vista que
+    não estão no aparelho voltam para a lista dele, com a imagem da mesa (`enter`).
+  - O jogador que pode ver: a imagem abre sozinha (`view`), com "só para você", "para todos" ou "para você e
+    Bento" (`forPlayer`). Ocupado (`busy`, que é `occupied()` em `main.js`: dados rolando, ou alguma folha
+    aberta fora o painel da mesa, a lista das pistas e a própria imagem): um aviso no alto, que fica até o
+    toque ("O Guardião mostrou: Carta · toque para ver"; com várias, "mostrou N pistas"). Voltando à mesa (abrir
+    o app, uma queda): a mais nova que ele ainda não abriu abre sozinha, se foi mostrada há menos de 10 minutos
+    (`RECENT`).
+  - O jogador que não pode ver: "O Guardião mostrou algo a Ana" (6 s, `TOLD_MS`); se já tinha a pista, com o
+    nome. Recolhida: sai da lista, com "O Guardião recolheu …".
+  - Reler: no painel da mesa, as miniaturas das desta mesa (`#clueStrip`, a partir da primeira recebida, com
+    "ver todas"); na folha de entrar, **Reler as pistas recebidas · N**. A lista diz "nesta mesa" ou a data, e
+    para quem foi; **Apagar** só nas de mesas passadas.
+- **Os eventos em ordem**: o que chega da mesa (`enter`, `shown`, `recalled`) espera a lista guardada
+  (`later`, uma fila de promessas), para uma pista não entrar duas vezes nem ser apagada antes de existir.
+- Testes: `tests/pistas.test.js` (o que cada um lê, o tamanho da imagem, o ampliar) e, no servidor,
+  `test/room.test.js` e as pistas em `test/three-devices.test.js` (quem recebe o quê, quem baixa, o recolher, o
+  lugar tirado, o fim da mesa e dez imagens de 1,48 MB indo e voltando inteiras).
+
 **Folhas** (as que sobem por cima da tela: atalhos, entrar na mesa, o painel da mesa no celular, o
-rótulo, os valores e a ficha)
+rótulo, os valores, a ficha, as pistas e a imagem de uma pista)
 - Fechar tocando fora (no fundo escuro) é `closeOnBackdrop` (`src/lib/util.js`): só fecha se o toque
   começou e terminou no fundo. Por quê (envio `teste 16`): no PC, clicar no campo de máximo da folha
   dos valores subia a folha no meio do clique, o botão era solto sobre o fundo, e o Chrome manda o
@@ -931,6 +1017,7 @@ rótulo, os valores e a ficha)
     parados, a mesa toda dorme, com a física e o cenário, e o laço só confere, dez vezes por segundo, se
     a ficha já fechou. Um lance em andamento segue até o fim sem ser desenhado, e o resultado sai e vai
     para a mesa compartilhada como sempre;
+  - a imagem de uma pista aberta (fundo opaco): nada, em qualquer tela;
   - outra folha por cima, ou a ficha numa tela larga (a mesa fica à vista dos lados): 12 vezes por segundo,
     para as velas continuarem vivas; nada enquanto a folha rola e até 0,25 s depois; com dados rolando, a
     cada quadro.
@@ -1018,8 +1105,8 @@ rótulo, os valores e a ficha)
 - Para ver um PDF: `tools/ver-pdf.ps1` desenha as páginas em PNG, com o leitor do Windows. Para
   conferir com outro leitor, e como sai na impressão, o pdf.js numa página (`getOptionalContentConfig({
   intent: 'print' })`). `toPdf` roda no Node: `face` e `paper` trocam de onde vêm as letras e o papel.
-- Alertas do Guardião, ficha, níveis de sucesso, armas e PDF: `node --test tests/alertas.test.js
-  tests/ficha.test.js tests/niveis.test.js tests/armas.test.js tests/pdf.test.js` (na pasta do projeto; o Node 24 lê os arquivos do app como módulos sem precisar de
+- Alertas do Guardião, ficha, níveis de sucesso, armas, PDF e pistas: `node --test tests/alertas.test.js
+  tests/ficha.test.js tests/niveis.test.js tests/armas.test.js tests/pdf.test.js tests/pistas.test.js` (na pasta do projeto; o Node 24 lê os arquivos do app como módulos sem precisar de
   package.json, mas não aceita só a pasta `tests/`: liste os arquivos). Para testar o "Salvar em
   arquivo" e o "Salvar em PDF" no navegador sem baixar nada, troque `HTMLAnchorElement.prototype.click` por uma função que guarda o `href`; para o "Abrir
   arquivo", ponha um `File` no `#charFile` com um `DataTransfer` e dispare `change`. No navegador: uma aba com `?aba` cria
@@ -1043,11 +1130,21 @@ rótulo, os valores e a ficha)
   quando um campo ganha o foco, use um clique de verdade (`computer`, `left_click` com a `ref` do
   `find`), que também reproduz o caminho do mouse (foi assim que o erro da folha dos valores
   apareceu).
-- Servidor da mesa: `npm test` (dentro de `server/`) testa as regras da sala sem servidor. O
-  simulador local (`npm run local`, que usa o `workerd`) não abre neste PC: o Visual C++ do
-  Windows é de 2017 (14.16) e o `workerd` quebra ao iniciar ("access violation"). Instalar o
-  Visual C++ Redistributable mais novo (x64) resolveria; até lá, o teste dos três aparelhos roda
-  contra a mesa de teste publicada.
+- Servidor da mesa: `npm test` (dentro de `server/`) testa as regras da sala sem servidor.
+- A mesa no próprio PC (desde a fase 6): `node tools/mesa-local.mjs` (há a configuração "mesa" no
+  `.claude/launch.json`) → http://localhost:8787, a mesa de teste no simulador do Cloudflare (`wrangler dev`,
+  com as salas guardadas nos temporários). O simulador (`workerd`) precisa de um Visual C++ mais novo que o
+  deste Windows (de 2017, 14.16; sem ele, "access violation" ao abrir): o script copia o `workerd.exe` e os
+  três arquivos do Visual C++ que vêm com o Firefox ou o Edge para uma pasta nos temporários, sem instalar
+  nada. Com ela ligada, dentro de `server/`: `MESA_URL=http://localhost:8787 npm run test:mesa`. O simulador
+  não limita o processamento como o Cloudflare de verdade.
+- O app falando com a mesa do PC: uma cópia do app com o `SERVERS.teste` de `room-panel.js` trocado por
+  `http://localhost:8787`. Servida pelo próprio Chrome (`Fetch.requestPaused`, pela porta de depuração), a
+  página não é do localhost, e o Chrome recusa que ela chame o PC ("Permission was denied for this request
+  to access the `loopback` address space"), a não ser com
+  `--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights`.
+- No Chrome de teste, "offline" (`Network.emulateNetworkConditions`) não derruba uma conexão ao vivo já aberta:
+  as mensagens ficam presas e chegam quando volta. Para testar uma queda, feche a página ou pare a mesa.
 
 ## Ideias para o futuro
 

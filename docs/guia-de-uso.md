@@ -4,7 +4,9 @@ Atualizado em 14/12/2026. Versão oficial: **1.8**, publicada em 14/12/2026: toc
 **rolar o teste**, com o **nível de sucesso** no resultado (veja "Rolar um teste pela ficha"), e o **ataque** e
 o **dano** de cada arma (veja "Atacar com uma arma"). A 1.7, de 13/12/2026, trouxe a **ficha do investigador**,
 frente e verso, que também se salva em arquivo e em **PDF** (veja "Ficha do investigador"), e o nome novo do
-app, **BadLuck**, com **endereço novo** (veja "Quem já usava o Dados de Arkham").
+app, **BadLuck**, com **endereço novo** (veja "Quem já usava o Dados de Arkham"). No endereço de teste, a 1.9
+traz os **documentos e pistas**: o Guardião mostra imagens aos jogadores, a todos ou a quem escolher (veja
+"Documentos e pistas").
 
 O BadLuck é um rolador de dados 3D para RPG, feito para *Call of Cthulhu* (7ª edição). Até a versão
 1.6, ele se chamava **Dados de Arkham**. Os dados caem numa mesa de madeira, à luz de velas, e o
@@ -252,11 +254,14 @@ O Guardião entra com o nome "Guardião". O aparelho que cria a mesa é o do Gua
 - **No computador**, com a janela larga, o painel fica sempre à vista, à direita. **Mesa** e
   **Fechar** escondem e mostram.
 - Com a mesa ligada, o botão mostra quantos estão conectados (**Mesa · 3**).
+- **Pistas** (na versão 1.9, no endereço de teste): para o jogador, depois que o Guardião mostra a primeira,
+  as miniaturas das pistas desta mesa, entre a lista e as rolagens. Um toque abre a imagem; **ver todas**
+  abre a lista inteira (veja "Documentos e pistas").
 
 ### Rolar na mesa
 
 Role como sempre. Dentro de uma mesa, aparece acima da bandeja a linha com quem vê a rolagem,
-**Rótulo** e **Rolagens**.
+**Rótulo** e **Rolagens** (e, para o Guardião, **Pistas**, na versão 1.9).
 
 **Quem vê a rolagem.** O primeiro botão da linha diz quem vai ver a próxima rolagem, e um toque
 troca:
@@ -379,6 +384,68 @@ Para um lugar ocupado por engano, ou de alguém que trocou de aparelho e aparece
 - As rolagens antigas dela continuam no histórico, com o nome. As privadas antigas dela ficam só para o
   Guardião, nem ela vê mais.
 - A proteção é feita na própria mesa, no servidor: só o Guardião consegue tirar alguém.
+
+### Documentos e pistas (versão 1.9, no endereço de teste)
+
+O Guardião mostra imagens aos jogadores: uma carta, um mapa, a foto de um recorte de jornal. Para todos, ou só
+para quem ele escolher.
+
+**Antes da sessão (Guardião)**
+
+1. Toque em **Mesa** e em **Preparar as pistas da sessão** (dentro de uma mesa, é o botão **Pistas**, perto
+   da bandeja).
+2. Toque em **Escolher imagens** e escolha uma ou várias. No computador, dá também para colar um print
+   (Ctrl+V) ou arrastar as imagens para a folha.
+3. Cada imagem ganha um nome provisório ("Pista 1", "Pista 2"…). Troque pelo nome que os jogadores vão ver,
+   como "Carta do tio" (até 40 letras). O Enter passa para o nome da próxima.
+
+As imagens ficam guardadas só no aparelho em que foram escolhidas, até a hora de mostrar. **Prepare no
+aparelho em que vai jogar**: as pistas escolhidas no computador só podem ser mostradas do computador.
+
+**Na hora certa (Guardião)**
+
+1. Dentro da mesa, toque em **Pistas**, perto da bandeja, e na pista.
+2. Em **Quem vê**, deixe **Todos** ou toque nos nomes dos jogadores que vão receber.
+3. Toque em **Mostrar a todos** (ou **Mostrar a Ana**…). Embaixo do nome, a lista diz a quem ela já foi
+   ("mostrada a Ana").
+
+- **Ver grande** abre a imagem para você.
+- **Mostrar de novo**, a mais alguém, não manda a imagem outra vez: a mesa já a tem.
+- **Recolher** (pede confirmação) tira a pista da lista de todos os jogadores, na hora ou quando eles voltam
+  à mesa, e apaga a imagem da mesa. Quem já viu, já viu. Uma pista recolhida pode ser mostrada de novo.
+- **Apagar** tira uma pista que não está à vista da sua lista.
+
+**O que os jogadores veem**
+
+- **Quem recebeu:** a imagem abre sozinha, em tela cheia, com o nome e para quem ela foi ("só para você",
+  "para todos", "para você e Bento"). Para ampliar, dois dedos ou dois toques no ponto que quer ver (no
+  computador, a roda do mouse); arraste para andar pela imagem. **Fechar** (ou o voltar do celular) volta para
+  a mesa.
+- **Quem estava ocupado** (no meio de um lance, ou com a ficha ou outra folha aberta) recebe um aviso no alto
+  da tela, "O Guardião mostrou: Carta do tio · toque para ver", que fica até a pessoa tocar nele.
+- **Quem não recebeu** vê um aviso que passa: "O Guardião mostrou algo a Ana", sem o nome nem a imagem. Se
+  já tinha a pista, o aviso diz o nome dela.
+- A proteção é feita na própria mesa, no servidor: a imagem e o nome nunca chegam ao aparelho de quem não
+  pode ver, nem escondidos.
+- Quem chega depois, ou volta de uma queda, recebe as pistas que pode ver; a mais nova, se foi mostrada há
+  menos de 10 minutos e a pessoa ainda não abriu, abre sozinha.
+
+**Reler depois (jogadores)**
+
+- No painel da mesa, as miniaturas das pistas desta mesa: um toque abre.
+- Na folha da **Mesa**, **Reler as pistas recebidas** abre a lista de todas, com a data e para quem
+  foram, também depois do fim da mesa e sem internet. **Apagar** tira da lista as de mesas passadas.
+
+**As imagens**
+
+- Fotos, prints e imagens salvas (JPG, PNG e os outros que o navegador abre). O app reduz cada uma antes de
+  mandar (até uns 3 milhões de pontos e 1,4 MB), para chegarem rápido pela internet do celular.
+- A mesa guarda até 40 pistas à vista, e as imagens se apagam com ela (no fim da mesa ou depois de 6 horas
+  sem uso).
+- Quem está com uma versão mais antiga do app não recebe as pistas: vê o aviso "Versão nova do app · toque
+  para atualizar", e elas chegam depois da atualização.
+- **Apontar** (um toque na imagem acende um círculo naquele ponto, para todos que a estão vendo) vem no
+  próximo envio.
 
 ### Quando a conexão cai
 
@@ -615,11 +682,15 @@ normal.
 - na mesa compartilhada: o nome do investigador e os valores dele, os últimos rótulos, a mesa em que
   você está, as rolagens esperando conexão e uma chave sorteada que identifica o aparelho;
 - as fichas dos investigadores, ao lado dos valores;
-- no aparelho do Guardião, os alertas da mesa atual, que se apagam ao encerrar a mesa.
+- no aparelho do Guardião, os alertas da mesa atual, que se apagam ao encerrar a mesa;
+- as pistas (na versão 1.9): as que o Guardião preparou, com as imagens, e as que cada jogador recebeu, até
+  ele apagar (ou o Guardião recolher).
 
 **Na mesa compartilhada** (no servidor, só enquanto a mesa existe): o código, a escolha de quem vê
 os valores, os nomes dos investigadores e os valores deles, um resumo da chave de cada aparelho (a
-chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardião encerra a mesa ou depois de 6 horas sem uso.
+chave mesmo nunca sai do aparelho), as rolagens e as pistas mostradas (o nome, a quem e a imagem; uma pista
+recolhida perde a imagem na hora). Tudo se apaga quando o Guardião encerra a mesa ou depois de 6 horas sem
+uso. As imagens não ficam num endereço público: só os aparelhos da mesa que podem vê-las conseguem baixá-las.
 
 - Ninguém cria conta. Não se pede e-mail, telefone nem nome real.
 - O servidor não grava registros (logs) nem endereços de internet.
@@ -726,6 +797,17 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
   - o PV não desce abaixo de zero, então o app não vê se um golpe passou do PV máximo;
   - ficam só no aparelho do Guardião: em outro aparelho, ele não vê os alertas de antes;
   - não há alertas de Sorte nem de PM.
+- Documentos e pistas (versão 1.9, no endereço de teste):
+  - só imagens: não há PDF, texto nem som. Um formato que o navegador não abre (como o HEIC, no computador)
+    é recusado com um aviso;
+  - o app reduz as imagens: num mapa muito grande, cheio de letras miúdas, elas podem perder um pouco de
+    nitidez;
+  - as preparadas ficam no aparelho em que foram escolhidas: não passam para outro aparelho, nem do teste
+    para o oficial;
+  - até 40 pistas à vista numa mesa, com nomes de até 40 letras;
+  - mostrar e receber precisam de internet; reler, não;
+  - "Recolher" tira a pista da lista dos jogadores, mas não desfaz o que eles já viram (nem um print);
+  - o apontar ainda não existe: vem no próximo envio.
 - A mesa roda num servidor no leste dos Estados Unidos (o atraso é de uma fração de segundo), no
   plano gratuito do Cloudflare. Se um limite diário estourar (muito improvável numa sessão), a mesa
   compartilhada para até as 21h de Brasília; rolar sozinho continua funcionando.
@@ -794,6 +876,13 @@ chave mesmo nunca sai do aparelho) e as rolagens. Tudo se apaga quando o Guardi�
 | "App desatualizado · toque para atualizar e voltar à mesa" | Toque no aviso |
 | O seu nome aparece duas vezes na lista | Você entrou por outro caminho (outro navegador). Volte pelo de antes; o lugar a mais continua ocupado |
 | "O Guardião encerrou a mesa" ou "A mesa se apagou depois de horas sem uso" | A mesa acabou; para jogar de novo, o Guardião cria outra |
+| "Não consegui abrir foto.heic. Experimente uma foto ou um print (JPG ou PNG)." | O navegador não abre esse formato: tire um print da imagem, ou salve como JPG ou PNG |
+| "Este aparelho não deixou guardar as imagens…" | O navegador está sem espaço, ou numa janela anônima: as imagens valem só até o app fechar. Libere espaço, ou use uma janela normal |
+| "Esta mesa já tem 40 pistas à vista." | Recolha alguma para mostrar outra |
+| "A imagem desta pista não está mais neste aparelho." | Os dados do navegador foram apagados: apague a pista e escolha a imagem de novo |
+| "Não consegui abrir a imagem. Confira a internet." | Confira a internet e toque em **Tentar de novo** |
+| O botão **Pistas** não aparece | Ele é só do Guardião, dentro da mesa. Antes de criar a mesa, use **Preparar as pistas da sessão**, na folha da **Mesa** |
+| Uma pista sumiu da lista | O Guardião a recolheu (apareceu o aviso "O Guardião recolheu…") |
 
 ## 15. O que vem por aí
 
@@ -811,8 +900,9 @@ jogo é por voz no Discord, então só vale construir o que faz algo que a voz n
   rolar, com o nível de sucesso (veja "Rolar um teste pela ficha"), e o ataque e o dano das armas (veja
   "Atacar com uma arma"), publicados na versão 1.8. Depois, talvez: a evolução guiada no fim da aventura,
   gastar Sorte num teste que falhou por pouco e comparar um teste resistido.
-- **Fase 6, documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e mostra para
-  todos ou para jogadores escolhidos, com um "apontar" num ponto da imagem.
+- **Em teste (fase 6), documentos e pistas:** o Guardião prepara imagens (mapas, cartas, fotos) e mostra
+  para todos ou para jogadores escolhidos, na versão 1.9, no endereço de teste (veja "Documentos e pistas").
+  O "apontar" num ponto da imagem vem no próximo envio.
 - **Fase 7, polimento e atmosfera:** as velas reagindo ao jogo (rolagem secreta, perda de Sanidade),
   trilha sonora e efeitos do Guardião.
 - **Guardada para depois:** a mesa ritual 3D, com a visão da mesa inteira. Na sessão, a lista de
