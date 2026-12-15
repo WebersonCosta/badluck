@@ -373,6 +373,211 @@ test('o Guardião tira um lugar: só ele pode, e quem saiu só volta pelo códig
   }
 });
 
+// Um pedido das pistas, que não passa pela conexão ao vivo. Sem imagem de verdade: basta começar como um JPEG.
+async function ask(code, action, body) {
+  const res = await fetch(`${BASE}/rooms/${code}/${action}`, { method: 'POST', headers: { Origin: ORIGIN }, body });
+  const bytes = new Uint8Array(await res.arrayBuffer()), text = new TextDecoder().decode(bytes);
+  return { status: res.status, type: res.headers.get('Content-Type'), origin: res.headers.get('Access-Control-Allow-Origin'), bytes, text, error: res.ok ? null : JSON.parse(text).error };
+}
+const jpeg = (text, size = 0) => new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), text, new Uint8Array(size)], { type: 'image/jpeg' });
+function show(code, device, clue, image) {
+  const form = new FormData();
+  form.append('data', JSON.stringify({ device, ...clue }));
+  if (image) form.append('image', image);
+  return ask(code, 'show', form);
+}
+const imageOf = (code, device, id) => ask(code, 'image', JSON.stringify({ device, id }));
+const SIGN = ['at', 'id', 'to'];   // o que recebe de uma pista quem não pode vê-la
+
+test('as pistas: a imagem e o nome só chegam a quem pode ver', { skip: !BASE && 'defina MESA_URL' }, async t => {
+  const keys = { g: newDevice(), a: newDevice(), b: newDevice(), c: newDevice() };
+  const code = await createRoom(keys.g);
+  const g = await join(code, keys.g, 'Guardião');
+  const a = await join(code, keys.a, 'Ana');
+  const b = await join(code, keys.b, 'Bento');
+  const letter = { id: newId(), title: 'Carta PISTA-DA-ANA', to: ['j1'] }, plan = { id: newId(), title: 'Planta da casa', to: 'all' };
+  const clueOf = (id, n = 0) => msg => msg.type === 'clue' && msg.clue.id === id && msg.clue.to.length > n;
+  try {
+    assert.deepEqual([a.room.clues, a.room.recalled], [[], []]);
+
+    await t.test('mostrada só a Ana: ela recebe o nome e a imagem; Bento, só o sinal', async () => {
+      const sent = await show(code, keys.g, letter, jpeg('IMAGEM-DA-ANA', 300000));
+      assert.equal(sent.status, 200, sent.text);
+      assert.equal(sent.origin, ORIGIN);
+      for (const me of [g, a]) {
+        const { clue, shown } = await until(me, clueOf(letter.id));
+        assert.equal(clue.title, letter.title);
+        assert.deepEqual([clue.to, shown], [['j1'], ['j1']]);
+      }
+      const { clue, shown } = await until(b, clueOf(letter.id));
+      assert.deepEqual(Object.keys(clue).sort(), SIGN);
+      assert.deepEqual(shown, ['j1']);
+      const got = await imageOf(code, keys.a, letter.id);
+      assert.equal(got.status, 200);
+      assert.equal(got.type, 'image/jpeg');
+      assert.equal(got.bytes.length, 300000 + 4 + 'IMAGEM-DA-ANA'.length);
+      assert.ok(got.text.includes('IMAGEM-DA-ANA'));
+      assert.equal((await imageOf(code, keys.g, letter.id)).status, 200);
+    });
+
+    await t.test('quem não pode ver não consegue baixar a imagem', async () => {
+      const refused = [await imageOf(code, keys.b, letter.id), await imageOf(code, keys.b, newId())];
+      for (const r of refused) assert.deepEqual([r.status, r.error], [404, 'not-found']);   // a mesma resposta: não dá para saber se ela existe
+      assert.equal((await imageOf(code, newDevice(), letter.id)).status, 403);              // um aparelho que não é da mesa
+      assert.equal((await imageOf('ZZZZZZ', keys.a, letter.id)).error, 'room-not-found');
+      assert.equal((await ask(code, 'image', 'não é json')).status, 400);
+    });
+
+    await t.test('jogador não mostra nem recolhe', async () => {
+      assert.equal((await show(code, keys.a, { id: newId(), title: 'Falsa', to: 'all' }, jpeg('x'))).error, 'guardian-only');
+      send(a, { type: 'recall', id: letter.id });
+      assert.equal((await until(a, msg => msg.type === 'error')).error, 'guardian-only');
+      assert.equal((await imageOf(code, keys.a, letter.id)).status, 200);
+    });
+
+    await t.test('o que não serve é recusado', async () => {
+      assert.equal((await show(code, keys.g, { id: newId(), title: 'Sem imagem', to: 'all' })).error, 'no-image');
+      assert.equal((await show(code, keys.g, { id: newId(), title: 'Não é foto', to: 'all' }, new Blob(['<script>alert(1)</script>']))).error, 'invalid');
+      assert.equal((await show(code, keys.g, { id: newId(), title: 'Para ninguém', to: ['j9'] }, jpeg('x'))).error, 'invalid');
+      assert.equal((await show(code, keys.g, { id: newId(), title: 'Enorme', to: 'all' }, jpeg('x', 1600000))).error, 'too-big');
+    });
+
+    await t.test('mostrada a todos: também a quem chega depois, e a imagem não precisa ir de novo', async () => {
+      assert.equal((await show(code, keys.g, plan, jpeg('PLANTA'))).status, 200);
+      for (const me of [a, b]) assert.deepEqual((await until(me, clueOf(plan.id))).clue.title, plan.title);
+      const c = await join(code, keys.c, 'Carla');
+      assert.deepEqual(c.room.clues.map(x => x.title), ['Planta da casa']);   // a de Ana não aparece, nem como sinal
+      assert.ok((await imageOf(code, keys.c, plan.id)).text.includes('PLANTA'));
+      assert.equal((await show(code, keys.g, { ...letter, title: 'Carta', to: ['j3'] })).status, 200);
+      assert.equal((await until(c, clueOf(letter.id))).clue.title, 'Carta');
+      const { clue, shown } = await until(a, clueOf(letter.id, 1));
+      assert.deepEqual([clue.to, shown], [['j1', 'j3'], ['j3']]);             // Ana continua vendo, e sabe que agora foi para Carla
+      assert.deepEqual(Object.keys((await until(b, clueOf(letter.id, 1))).clue).sort(), SIGN);
+      assert.equal((await imageOf(code, keys.b, letter.id)).status, 404);
+      const b2 = await join(code, keys.b, 'Bento');
+      assert.deepEqual(b2.room.clues.map(x => x.id), [plan.id]);
+      const g2 = await join(code, keys.g, 'Guardião');
+      assert.deepEqual(g2.room.clues.map(x => [x.id, x.to]), [[plan.id, 'all'], [letter.id, ['j1', 'j3']]]);
+    });
+
+    await t.test('recolhida: sai de todos, na hora ou quando voltam, e a imagem se apaga', async () => {
+      send(g, { type: 'recall', id: letter.id });
+      for (const me of [g, a, b]) await until(me, msg => msg.type === 'recalled' && msg.id === letter.id);
+      for (const key of [keys.a, keys.g]) assert.equal((await imageOf(code, key, letter.id)).status, 404);
+      const a2 = await join(code, keys.a, 'Ana');
+      assert.deepEqual([a2.room.clues.map(x => x.id), a2.room.recalled], [[plan.id], [letter.id]]);
+      assert.equal((await show(code, keys.g, letter)).error, 'no-image');     // para mostrar de novo, a imagem vai outra vez
+      assert.equal((await show(code, keys.g, letter, jpeg('DE-NOVO'))).status, 200);
+      assert.ok((await imageOf(code, keys.a, letter.id)).text.includes('DE-NOVO'));
+      const a3 = await join(code, keys.a, 'Ana');
+      assert.deepEqual(a3.room.recalled, []);
+    });
+
+    await t.test('quem foi tirado da mesa não baixa mais nada', async () => {
+      send(g, { type: 'remove', seat: 'j1' });
+      await until(a, msg => msg.type === 'removed');
+      assert.equal((await imageOf(code, keys.a, plan.id)).error, 'removed');
+    });
+
+    await t.test('Bento nunca recebeu o nome da pista de Ana', () => {
+      for (const d of devices.filter(d => d.device === keys.b)) assert.ok(!d.raw.join('\n').includes('PISTA-DA-ANA'));
+      for (const d of devices.filter(d => d.device === keys.a)) assert.ok(!d.raw.join('\n').includes('IMAGEM-DA-ANA'));   // pela conexão ao vivo, a imagem nunca vai
+    });
+  } finally {
+    send(g, { type: 'end' });
+    await until(g, msg => msg.type === 'ended');
+    assert.equal((await imageOf(code, keys.b, plan.id)).error, 'room-not-found');   // com o fim da mesa, as imagens se apagam
+    for (const d of devices) d.ws.close();
+  }
+});
+
+// Apontar: o ponto não fica guardado; vai na hora, só a quem pode ver a pista (e não volta para quem apontou).
+test('apontar: o ponto chega só a quem pode ver a pista', { skip: !BASE && 'defina MESA_URL' }, async t => {
+  const keys = { g: newDevice(), a: newDevice(), b: newDevice(), c: newDevice() };
+  const code = await createRoom(keys.g);
+  const g = await join(code, keys.g, 'Guardião');
+  const a = await join(code, keys.a, 'Ana');
+  const b = await join(code, keys.b, 'Bento');
+  const c = await join(code, keys.c, 'Carla');
+  const letter = { id: newId(), title: 'Carta', to: ['j1'] }, map = { id: newId(), title: 'Mapa', to: 'all' };
+  const pointOf = (id, seat) => msg => msg.type === 'point' && msg.id === id && msg.seat === seat;
+  const points = me => me.messages.filter(msg => msg.type === 'point').map(p => [p.id, p.seat]);
+  const errors = me => me.messages.filter(msg => msg.type === 'error').map(e => e.error);
+  try {
+    assert.equal((await show(code, keys.g, letter, jpeg('CARTA'))).status, 200);
+    assert.equal((await show(code, keys.g, map, jpeg('MAPA'))).status, 200);
+    await until(c, msg => msg.type === 'clue' && msg.clue.id === map.id);
+
+    await t.test('na carta de Ana: ela e o Guardião apontam um para o outro', async () => {
+      send(a, { type: 'point', id: letter.id, x: .25, y: .75 });
+      assert.deepEqual(await until(g, pointOf(letter.id, 'j1')), { type: 'point', id: letter.id, seat: 'j1', x: .25, y: .75 });
+      send(g, { type: 'point', id: letter.id, x: 1, y: 0 });
+      assert.deepEqual(await until(a, pointOf(letter.id, 'g')), { type: 'point', id: letter.id, seat: 'g', x: 1, y: 0 });
+    });
+
+    await t.test('no mapa, mostrado a todos: todos recebem, menos quem apontou', async () => {
+      send(b, { type: 'point', id: map.id, x: .5, y: 1 / 3 });
+      for (const me of [g, a, c]) assert.equal((await until(me, pointOf(map.id, 'j2'))).y, .3333);
+    });
+
+    await t.test('quem não vê a carta não aponta nela, e o que não serve é recusado', async () => {
+      send(b, { type: 'point', id: letter.id, x: .5, y: .5 });
+      send(b, { type: 'point', id: newId(), x: .5, y: .5 });
+      send(b, { type: 'point', id: map.id, x: 2, y: .5 });
+      for (const end = Date.now() + 4000; errors(b).length < 3 && Date.now() < end;) await wait(15);
+      assert.deepEqual(errors(b), ['not-found', 'not-found', 'invalid']);   // a de Ana e a que não existe: a mesma resposta
+    });
+
+    await t.test('recolhida, ninguém aponta mais nela', async () => {
+      send(g, { type: 'recall', id: letter.id });
+      await until(a, msg => msg.type === 'recalled' && msg.id === letter.id);
+      send(a, { type: 'point', id: letter.id, x: .5, y: .5 });
+      assert.equal((await until(a, msg => msg.type === 'error')).error, 'not-found');
+    });
+
+    await t.test('ninguém recebeu um ponto que não podia, nem o próprio', async () => {
+      await wait(500);   // o que tivesse de chegar já teria chegado
+      assert.deepEqual(points(g), [[letter.id, 'j1'], [map.id, 'j2']]);
+      assert.deepEqual(points(a), [[letter.id, 'g'], [map.id, 'j2']]);
+      assert.deepEqual(points(b), []);
+      assert.deepEqual(points(c), [[map.id, 'j2']]);
+    });
+  } finally {
+    send(g, { type: 'end' });
+    await until(g, msg => msg.type === 'ended');
+    for (const d of devices) d.ws.close();
+  }
+});
+
+// Perto do limite de tamanho, várias vezes seguidas: no Cloudflare, cada pedido tem um tempo de processamento
+// limitado (no plano gratuito, a documentação não deixa claro quanto, para as salas). Os bytes voltam iguais.
+test('as pistas: imagens perto do limite vão e voltam inteiras, várias vezes', { skip: !BASE && 'defina MESA_URL' }, async t => {
+  const keys = { g: newDevice(), a: newDevice() };
+  const code = await createRoom(keys.g);
+  const g = await join(code, keys.g, 'Guardião');
+  await join(code, keys.a, 'Ana');
+  const times = [];
+  try {
+    for (let i = 0; i < 10; i++) {
+      const bytes = new Uint8Array(1480000);   // bytes sorteados (como uma foto, que o JPEG não consegue encolher)
+      bytes.set([0xff, 0xd8, 0xff, 0xe0]);
+      for (let k = 4, x = i * 2654435761 + 1; k < bytes.length; k++) { x = (Math.imul(x, 1103515245) + 12345) >>> 0; bytes[k] = x >>> 24; }
+      const id = newId(), start = Date.now();
+      const sent = await show(code, keys.g, { id, title: `Imagem ${i + 1}`, to: 'all' }, new Blob([bytes], { type: 'image/jpeg' }));
+      assert.equal(sent.status, 200, sent.text);
+      const got = await imageOf(code, keys.a, id);
+      times.push(Date.now() - start);
+      assert.equal(got.status, 200, got.text.slice(0, 200));
+      assert.ok(Buffer.from(got.bytes).equals(Buffer.from(bytes)), `a imagem ${i + 1} voltou diferente`);
+    }
+    t.diagnostic(`mostrar e baixar 1,48 MB: ${times.join(', ')} ms`);
+  } finally {
+    send(g, { type: 'end' });
+    await until(g, msg => msg.type === 'ended');
+    for (const d of devices) d.ws.close();
+  }
+});
+
 test('mesa criada sem a regra (app antigo): os valores ficam protegidos', { skip: !BASE && 'defina MESA_URL' }, async () => {
   const key = newDevice(), code = await createRoom(key);
   const g = await join(code, key, 'Guardião');

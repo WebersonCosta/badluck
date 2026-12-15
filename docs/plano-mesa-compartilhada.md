@@ -37,16 +37,16 @@ faz algo que a voz não faz.
 **Nova ordem das fases.** Na lista de Weberson são os itens 1 a 5; como as fases 1 (o plano) e 2 (a
 sala) já foram feitas, aqui eles viram as fases 3 a 7:
 
-3. **Painel do Guardião, versão enxuta** (esta etapa): alertas e remover lugar.
+3. **Painel do Guardião, versão enxuta** (publicado na versão 1.4): alertas e remover lugar.
 4. **Ficha, primeiro degrau:** carregar a ficha em Markdown e ver dentro do app; PDF só para
    visualizar. (Mudou em 10/12/2026: a ficha é criada no app, e os contadores já saem dela; veja
    "Fase 4", no fim do arquivo.)
 5. **Ficha, segundo degrau:** perícias tocáveis com nível de sucesso e contadores ligados à tabela
    "Valores derivados" da ficha em Markdown. (Os contadores já saem da ficha desde a fase 4. As perícias
-   tocáveis estão em teste desde 14/12/2026; veja "Fase 5", no fim do arquivo.)
+   tocáveis e as armas foram publicadas na versão 1.8; veja "Fase 5", no fim do arquivo.)
 6. **Documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e revela para todos ou
    para jogadores específicos, usando a visibilidade que já existe; com um "apontar" num ponto da
-   imagem.
+   imagem. (Publicada na versão 1.9, em 15/12/2026, com o apontar; veja "Fase 6", no fim do arquivo.)
 7. **Polimento e atmosfera:** velas da cena atual reagindo ao jogo (rolagem secreta, perda de
    Sanidade), trilha sonora e efeitos do Guardião.
 
@@ -482,3 +482,81 @@ dados do dano na mesa."
 **Ideias que o capítulo trouxe, sem prioridade:** a fase de evolução guiada (no fim da aventura, 1D100 para
 cada perícia marcada e +1D10 em quem passa do valor), gastar Sorte num teste que falhou por pouco e comparar
 um teste resistido.
+
+## Fase 6: documentos e pistas (14/12/2026)
+
+**O combinado** (explicado a Weberson e começado com o "Pode começar" dele, com as sugestões abaixo)
+
+- **Antes da sessão**, o Guardião escolhe as imagens e dá um nome a cada uma. Elas ficam só no aparelho dele
+  até a hora de mostrar.
+- **Na hora certa**, ele toca em "Mostrar", e a imagem abre sozinha na tela de quem pode ver. Dá para ampliar
+  com os dedos. Quem estiver no meio de um lance ou com a ficha aberta recebe só um aviso.
+- **Apontar** (o segundo envio): um toque na imagem acende um círculo naquele ponto, para todos que a estão
+  vendo.
+- **Depois**, cada jogador tem a lista do que recebeu, para reler. "Recolher" tira da lista, mas quem já viu, já
+  viu.
+- As três escolhas, com as sugestões aceitas: quando só um jogador recebe, os outros ficam sabendo, sem saber o
+  quê; todos que estão vendo a imagem podem apontar; as pistas recebidas ficam no aparelho do jogador depois do
+  fim da mesa.
+- O prometido: continua de graça, sem cartão; o app reduz cada imagem antes de mandar; as imagens não ficam
+  públicas, e o servidor as apaga com o fim da mesa; quem está com a versão antiga não vê as pistas até
+  atualizar, e o app avisa; as preparadas no computador só são mostradas do computador; tudo o que já funciona
+  é testado de novo antes de publicar.
+
+**Como foi feito** (primeiro envio, "teste 31")
+
+- **As imagens não passam pela conexão ao vivo.** Numa internet fraca, uma imagem de 1 MB seguraria as
+  rolagens atrás dela. Elas vão e voltam por pedidos à parte: o Guardião manda a imagem para a mesa
+  (`/rooms/<código>/show`, um formulário com os dados e o JPEG), e cada um que pode ver a baixa
+  (`/rooms/<código>/image`). Pela conexão ao vivo vai só o aviso (`clue`), com o nome para quem pode ver e só um
+  sinal (`{ id, at, to }`) para os outros.
+- **A proteção é no servidor**, como nas rolagens: o nome e a imagem nunca chegam ao aparelho de quem não pode
+  ver. Pedir a imagem de uma pista que não pode ver dá a mesma resposta que pedir uma que não existe.
+- Mostrar de novo, a mais alguém, só acrescenta gente: a imagem não vai outra vez. Recolher apaga o nome e a
+  imagem na mesa, e fica só a marca de que ela foi recolhida, para tirá-la da lista de quem volta.
+- Limites da mesa: até 40 pistas à vista, imagens de até 1,5 MB (só JPEG; o app manda até 1,4 MB) e nomes de
+  até 40 letras.
+- **O protocolo não mudou** (continua 1): um app 1.8 ignora as mensagens novas e recebe o aviso de versão nova.
+  Testado.
+- **No aparelho**, as pistas ficam num banco do navegador (IndexedDB), e não no `localStorage`, que guarda
+  pouco: as preparadas, com as imagens, e as recebidas, com as miniaturas.
+- O app reduz cada imagem antes de guardar: até 3 milhões de pontos, em JPEG de no máximo 1,4 MB (diminui a
+  qualidade e, se preciso, o tamanho, até caber).
+- Testado no computador com a mesa rodando no próprio computador (`tools/mesa-local.mjs`), com o Guardião no
+  PC e jogadores em celulares simulados, um deles na 1.8: as imagens reduzidas, o aviso para quem estava ocupado,
+  o ampliar, o recolher, mostrar de novo, voltar para a mesa, colar um print, o fim da mesa e reler sem internet.
+  Sem navegador: `tests/pistas.test.js` e, no servidor, os testes das salas e dos aparelhos simulados (também
+  com dez imagens perto do limite, para conferir o tempo de cada pedido no Cloudflare).
+
+**O apontar** (segundo envio, "teste 32", 15/12/2026, com o "Sim, pode começar o 'apontar'" de Weberson)
+
+- **Um toque só** na imagem aberta manda à mesa o ponto: onde ele fica na imagem, de 0 a 1 de um lado ao outro
+  e de cima a baixo. Assim o ponto é o mesmo em qualquer tela, com qualquer ampliação. Pela conexão ao vivo,
+  porque é pequeno e precisa chegar logo.
+- **A mesa repassa só a quem pode ver aquela pista** (menos a quem apontou), e não guarda nada: o ponto vale
+  para quem está com a imagem aberta na hora. Quem não vê a pista não recebe nem um sinal; apontar numa pista
+  que não vê, ou recolhida, dá a mesma resposta que numa que não existe.
+- Quem aponta: o Guardião, em "Ver grande", numa pista já mostrada, e os jogadores, nas pistas que receberam
+  nesta mesa. Numa pista ainda não mostrada, ou de uma mesa passada, o toque não aponta.
+- **Escolhas minhas, que podem mudar** (ditas a Weberson): o círculo leva o nome de quem apontou e a cor do
+  lugar dele, e o seu aparece como "Você"; fica uns 6 segundos, e apontar de novo o leva para o ponto novo; o
+  toque espera 0,3 s antes de apontar, para não confundir com os dois toques que ampliam; com a imagem ampliada
+  em outro pedaço, o círculo espera na borda da tela com uma seta, e um toque nele leva até o ponto.
+- O protocolo continua 1: o "teste 31" ignora o ponto (testado), e a 1.8 também ignora mensagens que não
+  conhece.
+- Testado no computador, com a mesa rodando no próprio PC: o Guardião num PC e três celulares simulados, um
+  deles no "teste 31". O ponto chegou 0,4 s depois do clique (0,3 s são a espera pelo segundo toque), no mesmo
+  lugar da imagem em telas diferentes; dois toques ampliaram e arrastar andou pela imagem sem apontar; o
+  círculo na borda levou até o ponto; com a internet lenta, o ponto que chegou antes da imagem apareceu quando
+  ela chegou. Sem navegador: `tests/pistas.test.js` (as contas do ponto e da borda) e, no servidor, os testes
+  das salas e dos aparelhos simulados (quem recebe o ponto, quem não recebe, o que é recusado). No endereço de
+  teste publicado, com a mesa de teste, o ponto foi de um aparelho ao outro em uns 0,65 s.
+
+**O plano gratuito do Cloudflare** (conferido na documentação em 14/12/2026): até 5 GB guardados na conta (uma
+mesa cheia de pistas tem uns 60 MB, e se apaga com o fim da mesa), até 100 MB por pedido e até 8 MB por imagem
+guardada. O tempo de processamento de cada pedido (a documentação dá 10 ms nos Workers gratuitos e não deixa
+claro quanto vale para as salas) foi conferido na mesa de teste publicada: dez imagens de 1,48 MB foram e
+voltaram inteiras, sem nenhuma recusa.
+
+**No endereço de teste** desde 14/12/2026 ("teste 31"), com a mesa de teste nova: conferido com um Guardião num
+PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes. Falta o teste de Weberson.

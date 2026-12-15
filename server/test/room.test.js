@@ -5,7 +5,7 @@ import {
   GUARDIAN, MAX_PLAYERS, CODE_CHARS, CODE_LENGTH,
   newCode, cleanCode, validDevice, digest, cleanName, bounds, readRoll, seenBy, nextSeat, publicSeat,
   cleanVersion, compareVersions, newest, readCounters, cleanRules, seesCounters, MAX_COUNTERS, MAX_COUNTER,
-  REMOVED, isPlayerSeat
+  REMOVED, isPlayerSeat, readShow, isJpeg, widen, clueFor, seesClue, MAX_TITLE, readPoint
 } from '../room.js';
 
 test('código da sala: 6 letras e números, sem os que se confundem', () => {
@@ -183,4 +183,53 @@ test('versão do app: a mais nova da mesa e quem ficou para trás', () => {
   assert.equal(compareVersions('1.2', '1.2'), 0);
   assert.equal(newest(['1.2', '1.10', '0.0', '1.9']), '1.10');
   assert.equal(newest([]), '0.0');
+});
+
+const TABLE = [
+  { seat: 'g', role: 'guardian' }, { seat: 'j1', role: 'player' }, { seat: 'j2', role: 'removed' }, { seat: 'j3', role: 'player' }
+];
+
+test('mostrar uma pista: o número, o nome limpo e só jogadores que estão na mesa', () => {
+  const ask = { id: 'pista-numero-1', title: '  Carta   sem remetente ', to: 'all' };
+  assert.deepEqual(readShow(ask, TABLE), { id: 'pista-numero-1', title: 'Carta sem remetente', to: 'all' });
+  assert.deepEqual(readShow({ ...ask, to: ['j3', 'j1', 'j3'] }, TABLE).to, ['j1', 'j3']);
+  assert.deepEqual(readShow({ ...ask, to: ['j1', 'j2', 'j9', 'g'] }, TABLE).to, ['j1']);   // tirado, inexistente e o próprio Guardião ficam de fora
+  assert.equal(Array.from(readShow({ ...ask, title: '🕯️'.repeat(60) }, TABLE).title).length, MAX_TITLE);
+  for (const wrong of [
+    null, {}, { ...ask, id: 'curto' }, { ...ask, id: 12345678 }, { ...ask, title: '' }, { ...ask, title: ' \n ' }, { ...ask, title: undefined },
+    { ...ask, to: [] }, { ...ask, to: ['j2'] }, { ...ask, to: 'j1' }, { ...ask, to: undefined }, { ...ask, to: { j1: true } }
+  ]) assert.equal(readShow(wrong, TABLE), null, JSON.stringify(wrong));
+});
+
+test('uma pista: só quem pode ver recebe o nome dela', () => {
+  const clue = { id: 'pista-numero-1', at: 5, title: 'Carta', to: ['j1', 'j3'], image: 'bytes', gone: 0 };
+  for (const seat of [GUARDIAN, 'j1', 'j3']) assert.deepEqual(clueFor(clue, seat), { id: clue.id, at: 5, title: 'Carta', to: ['j1', 'j3'] });
+  assert.deepEqual(clueFor(clue, 'j4'), { id: clue.id, at: 5, to: ['j1', 'j3'] });   // só o sinal, e nunca a imagem
+  assert.ok(seesClue({ ...clue, to: 'all' }, 'j9'));       // mostrada a todos: vale também para quem chega depois
+  assert.ok(!seesClue({ ...clue, to: ['j10'] }, 'j1'));    // j1 não é j10
+});
+
+test('mostrar de novo só acrescenta gente', () => {
+  assert.deepEqual(widen(['j1'], ['j3', 'j1']), ['j1', 'j3']);
+  assert.equal(widen(['j1'], 'all'), 'all');
+  assert.equal(widen('all', ['j1']), 'all');
+});
+
+test('a imagem de uma pista é sempre JPEG', () => {
+  assert.ok(isJpeg(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0])));
+  assert.ok(!isJpeg(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0])));   // PNG
+  assert.ok(!isJpeg(new TextEncoder().encode('<script>')));
+  assert.ok(!isJpeg(new Uint8Array()));
+});
+
+test('apontar: o número da pista e o ponto na imagem, de 0 a 1', () => {
+  const ask = { type: 'point', id: 'pista-numero-1', x: .25, y: 1 };
+  assert.deepEqual(readPoint(ask), { id: 'pista-numero-1', x: .25, y: 1 });
+  assert.deepEqual(readPoint({ ...ask, x: 0, y: 0 }), { id: 'pista-numero-1', x: 0, y: 0 });
+  assert.deepEqual(readPoint({ ...ask, x: 1 / 3, y: .123456789 }), { id: 'pista-numero-1', x: .3333, y: .1235 });   // sem casas demais
+  assert.deepEqual(Object.keys(readPoint({ ...ask, seat: 'g', name: 'Outro', extra: 'x'.repeat(99) })).sort(), ['id', 'x', 'y']);
+  for (const wrong of [
+    null, {}, { ...ask, id: 'curto' }, { ...ask, id: undefined }, { ...ask, x: -0.01 }, { ...ask, y: 1.0001 }, { ...ask, x: '0.5' },
+    { ...ask, x: NaN }, { ...ask, y: Infinity }, { ...ask, x: null }, { ...ask, y: undefined }, { ...ask, x: [0.5] }
+  ]) assert.equal(readPoint(wrong), null, JSON.stringify(wrong));
 });
