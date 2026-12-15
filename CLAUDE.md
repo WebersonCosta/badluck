@@ -32,7 +32,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.8**, publicada em 14/12/2026 | `main` = tag `v1.8` (09c1199), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.9, com a fase 6 (documentos e pistas), primeiro envio | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, ainda com o envio `teste 30` (igual à 1.8): o `teste 31` espera a mesa de teste nova |
+| Desenvolvimento | 1.9, com a fase 6 (documentos e pistas), primeiro envio | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 31`; a mesa de teste já tem o servidor das pistas |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915) e `v1.8` (09c1199). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -48,7 +48,7 @@ endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a f
 fase 5 (tocar na ficha para rolar os testes e as armas, com o nível de sucesso) e a primeira abertura que se
 recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja abaixo).
 
-- Próximo envio para o teste: o `teste 31` (o `RELEASE` do `sw.js` já é 31), junto com a mesa de teste nova.
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 32.
 - **Documentos e pistas (fase 6, primeiro envio; `teste 31`, 14/12/2026).** Com a proposta explicada, Weberson
   disse "Pode começar", com as três sugestões (no plano, "Fase 6"). Feito: o Guardião prepara imagens antes da
   sessão e as mostra a todos ou a jogadores escolhidos; quem pode ver recebe a imagem aberta, quem não pode, só
@@ -59,11 +59,14 @@ recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja ab
     Guardião num PC, jogadores em celulares simulados, um deles na 1.8); os testes do app (63), das regras da
     sala (20), dos aparelhos simulados contra a mesa local (38, também com dez imagens perto do limite) e da
     primeira abertura (14 casos).
-  - **Parado:** o login do wrangler neste PC venceu, e o Cloudflare recusa renová-lo ("400 Bad Request"; sem
-    terminal, "Not logged in"). Weberson precisa entrar de novo (`npx wrangler@4.151.3 login --scopes
-    account:read user:read workers:write workers_scripts:write`, dentro de `server/`). Depois: `npm run
-    deploy:teste`, o teste dos aparelhos contra ela (que mede o tempo de cada pedido no Cloudflare de verdade:
-    o plano gratuito limita o processamento) e o envio `teste 31`.
+  - **A mesa de teste nova e o envio (14/12/2026).** O login do wrangler neste PC tinha vencido (veja "Etapa
+    atual"); Weberson entrou de novo, e a mesa de teste foi ao ar (`npm run deploy:teste`). Contra ela, o teste
+    dos aparelhos: 38 de 38 (o da sala que se apaga sozinha, pulado), e as dez imagens de 1,48 MB foram e
+    voltaram inteiras, de 2 a 4 s cada uma, daqui: o plano gratuito aguentou. O `teste 31` ficou no ar uns 30 s
+    depois do envio, com os 49 arquivos do app iguais aos do projeto; quem tinha o `teste 30` recebeu o novo
+    sozinho em 9 s, com as preferências. No endereço publicado, com a mesa de teste, um Guardião num PC mostrou
+    uma foto pesada a uma jogadora num celular (ela a viu 3,6 s depois do toque), recolheu e encerrou a mesa,
+    sem erros. Falta o teste de Weberson no celular.
 - **A 1.8, publicada (14/12/2026).** Com o "Pode publicar" de Weberson, depois de testar os dois envios da fase 5
   (abaixo). O servidor da mesa não mudou desde a 1.4, e a mesa oficial ficou como estava.
   - Antes, um ensaio no computador: as duas versões (`git archive`) num servidor local, no caminho `/badluck/`, e
@@ -272,6 +275,11 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   `mesa-arkham.workers.dev` foi criado pelo wrangler no primeiro envio. Este PC guarda o login do
   wrangler (fora do projeto, em `%APPDATA%\xdg.config\.wrangler`), feito só com as permissões de
   Workers: `wrangler login --scopes account:read user:read workers:write workers_scripts:write`.
+  O login vence depois de muito tempo sem uso: em 14/12/2026, um mês depois do último envio (14/11), o
+  Cloudflare recusou renová-lo ("400 Bad Request"; o wrangler diz "Not logged in"). Para entrar de novo, com
+  o OK de Weberson: `npx wrangler@4.151.3 login` com essas permissões, dentro de `server/`, em segundo plano.
+  Ele abre a página do Cloudflare no navegador de Weberson, que entra e toca em "Allow"; o wrangler espera a
+  resposta na porta 8976.
 - Fase 2, passo 2 (entrar na mesa) testado e aprovado por Weberson em 31/10/2026 (PC como
   Guardião, celular como jogador, `?aba` para um terceiro).
 - Fase 2, passo 3 (rolagens ao vivo, com rótulo) testado e aprovado por Weberson em 31/10/2026.
@@ -950,7 +958,8 @@ em `src/core/room-link.js`; no servidor, `readShow`, `widen`, `seesClue` e `clue
   - Plano gratuito (documentação, 14/12/2026): 5 GB guardados na conta, 100 MB por pedido, 8 MB por valor no
     SQLite. O processamento de cada pedido: 10 ms nos Workers gratuitos; para as salas, a documentação se
     contradiz (30 s numa tabela, "os mesmos limites dos Workers" noutra). O tempo de espera (ler o pedido, o
-    disco) não conta. Conferir na mesa publicada, com o teste das dez imagens perto do limite.
+    disco) não conta. Conferido na mesa de teste publicada (14/12/2026): dez imagens de 1,48 MB foram e
+    voltaram inteiras, sem nenhuma recusa.
 - **No aparelho** (`clue-store.js`): um banco IndexedDB, `badluck-pistas` (no teste, `badluck-pistas-teste`),
   com `clues` (`{ id, kind, title, thumb, … }`: `mine`, as preparadas, e `got`, as recebidas) e `images` (os
   bytes). Com `?aba`, um banco por aba (`…-aba-<hora>`, guardado em `saved.clues`), e os de mais de um dia se

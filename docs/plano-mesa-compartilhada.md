@@ -531,5 +531,9 @@ um teste resistido.
 
 **O plano gratuito do Cloudflare** (conferido na documentação em 14/12/2026): até 5 GB guardados na conta (uma
 mesa cheia de pistas tem uns 60 MB, e se apaga com o fim da mesa), até 100 MB por pedido e até 8 MB por imagem
-guardada. O tempo de processamento de cada pedido é o ponto a conferir na mesa de teste publicada: a
-documentação dá 10 ms nos Workers gratuitos e não deixa claro quanto vale para as salas.
+guardada. O tempo de processamento de cada pedido (a documentação dá 10 ms nos Workers gratuitos e não deixa
+claro quanto vale para as salas) foi conferido na mesa de teste publicada: dez imagens de 1,48 MB foram e
+voltaram inteiras, sem nenhuma recusa.
+
+**No endereço de teste** desde 14/12/2026 ("teste 31"), com a mesa de teste nova: conferido com um Guardião num
+PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes. Falta o teste de Weberson.
