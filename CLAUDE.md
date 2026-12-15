@@ -27,14 +27,14 @@ para depois. Mantenha este arquivo em dia a cada etapa.
   permitir adaptações". Nada de bloquear nem de exigir: o que o app fizer sozinho tem de se desfazer com um
   toque.
 
-## Estado atual (14/12/2026)
+## Estado atual (15/12/2026)
 
 | | Versão | Onde |
 | --- | --- | --- |
-| Oficial | **1.8**, publicada em 14/12/2026 | `main` = tag `v1.8` (09c1199), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (a mesma da 1.4: o servidor não mudou) |
-| Desenvolvimento | 1.9, com a fase 6 (documentos e pistas), os dois envios (as pistas e o apontar) | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 32`; a mesa de teste já tem o servidor das pistas e do apontar |
+| Oficial | **1.9**, publicada em 15/12/2026 | `main` = tag `v1.9` (37ab77c), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (com o servidor das pistas e do apontar desde 15/12/2026) |
+| Desenvolvimento | 1.10, ainda sem novidades | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 32` (igual à 1.9); a mesa de teste tem o mesmo servidor da oficial |
 
-Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915) e `v1.8` (09c1199). A 1.1
+Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915), `v1.8` (09c1199) e `v1.9` (37ab77c). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
 dado único e montagem, as atualizações sem mistura de versões e o número da versão no canto. A 1.2
 trouxe a mesa compartilhada (fase 2), com os valores do investigador. A 1.3 trouxe a física nova dos
@@ -46,9 +46,26 @@ PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (
 trouxe a fase 4 (a ficha do investigador, frente e verso, em arquivo e em PDF), o nome novo, BadLuck, com o
 endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. A 1.8 trouxe a
 fase 5 (tocar na ficha para rolar os testes e as armas, com o nível de sucesso) e a primeira abertura que se
-recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja abaixo).
+recupera sozinha. A 1.9 trouxe a fase 6 (documentos e pistas na mesa compartilhada, com o apontar). A próxima
+fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir.
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 33.
+- **A 1.9, publicada (15/12/2026).** Com o "Pode publicar" de Weberson (sem relato do teste dele no celular). O
+  servidor da mesa mudou (as pistas e o apontar): a mesa oficial foi antes do app.
+  - Antes, no computador: uma sala criada pelo servidor da 1.8 continuou com o servidor novo (os mesmos lugares, o
+    histórico e os valores; as pistas e o apontar funcionaram nela) e o ensaio da passagem, com as duas versões
+    (`git archive`) num servidor local, no caminho `/badluck/`: quem tem a 1.8 guardada recebe a 1.9 sozinho em
+    6,5 s, com a ficha (151 campos, um por um), os valores e as favoritas; a lista das pistas abre; o app em uso
+    não é interrompido; e, voltando à 1.8, a ficha usada na 1.9 continua abrindo.
+  - A mesa oficial (`npm run deploy:oficial`, com os 21 testes das regras antes) e, contra ela, o teste dos
+    aparelhos: 44 de 45 (o da sala que se apaga sozinha, pulado), com as dez imagens de 1,48 MB de 2 a 3,3 s cada;
+    outras origens recebem 403.
+  - Depois, no endereço oficial: os 46 arquivos iguais aos do projeto, uns 60 s depois do envio; quem tinha a 1.8
+    guardada, do endereço de verdade, recebeu a 1.9 sozinho em 8 s, com a ficha, os valores e as favoritas iguais;
+    um teste, um ataque, um dano, o uso sem internet, uma pessoa nova (abriu em 4,4 s) e a mesa oficial
+    respondendo. Com a mesa oficial, um Guardião num PC mostrou uma pista a uma jogadora num celular, e o apontar
+    foi e voltou em uns 0,66 s, no ponto certo; a pista recolhida e a mesa encerrada, sem erros.
+  - Num iPhone de verdade, ninguém conferiu ainda. As escolhas do apontar que podem mudar estão logo abaixo.
 - **O apontar (fase 6, segundo envio; `teste 32`, 15/12/2026).** Weberson disse "Sim, pode começar o 'apontar'",
   sem esperar o seu teste do primeiro envio. Feito: com uma pista da mesa aberta, um toque (no PC, um clique)
   acende um círculo naquele ponto, com o nome e a cor de quem apontou, na tela de quem também a está vendo (veja
@@ -68,7 +85,7 @@ recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja ab
     conferida com as duas versões servidas no PC, no caminho do endereço de teste (sozinha, em 6 s, com as
     preferências). No endereço publicado, com a mesa de teste, o clique de um Guardião num PC chegou ao celular de
     uma jogadora em 0,65 s (0,3 s são a espera por um segundo toque), e o toque dela, ao PC, em 0,66 s, no ponto
-    certo e sem erros. Falta o teste de Weberson no celular.
+    certo e sem erros. No oficial desde a 1.9.
 - **Documentos e pistas (fase 6, primeiro envio; `teste 31`, 14/12/2026).** Com a proposta explicada, Weberson
   disse "Pode começar", com as três sugestões (no plano, "Fase 6"). Feito: o Guardião prepara imagens antes da
   sessão e as mostra a todos ou a jogadores escolhidos; quem pode ver recebe a imagem aberta, quem não pode, só
@@ -86,7 +103,7 @@ recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja ab
     depois do envio, com os 49 arquivos do app iguais aos do projeto; quem tinha o `teste 30` recebeu o novo
     sozinho em 9 s, com as preferências. No endereço publicado, com a mesa de teste, um Guardião num PC mostrou
     uma foto pesada a uma jogadora num celular (ela a viu 3,6 s depois do toque), recolheu e encerrou a mesa,
-    sem erros. Falta o teste de Weberson no celular.
+    sem erros. No oficial desde a 1.9.
 - **A 1.8, publicada (14/12/2026).** Com o "Pode publicar" de Weberson, depois de testar os dois envios da fase 5
   (abaixo). O servidor da mesa não mudou desde a 1.4, e a mesa oficial ficou como estava.
   - Antes, um ensaio no computador: as duas versões (`git archive`) num servidor local, no caminho `/badluck/`, e
@@ -274,9 +291,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
     investigador"); 5. ficha, segundo degrau (perícias tocáveis com nível de sucesso e
     contadores ligados à tabela "Valores derivados"); 6. documentos e pistas (imagens reveladas a
     todos ou a jogadores escolhidos, com a visibilidade que já existe, e um "apontar" na imagem);
-    7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião). A 6 está em teste
-    (os dois envios: as pistas e o apontar). Publicadas: a 3
-    (versão 1.4), a 4 (1.7) e a 5 (1.8).
+    7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião). Publicadas: a 3
+    (versão 1.4), a 4 (1.7), a 5 (1.8) e a 6 (1.9).
   - **Arquivada (não descartada):** a mesa ritual 3D. Na sessão, a aba de rolagens bastou.
   - **Ideias sem prioridade:** pedido de rolagem secreto do Guardião para um jogador; rolagem de
     grupo; rolar em segredo por um jogador com nível de sucesso (depende da ficha); teste de Sanidade

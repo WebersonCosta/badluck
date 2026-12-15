@@ -559,4 +559,8 @@ claro quanto vale para as salas) foi conferido na mesa de teste publicada: dez i
 voltaram inteiras, sem nenhuma recusa.
 
 **No endereço de teste** desde 14/12/2026 ("teste 31"), com a mesa de teste nova: conferido com um Guardião num
-PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes. Falta o teste de Weberson.
+PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes.
+
+**Publicada na versão 1.9** (15/12/2026), com o apontar, depois do "Pode publicar" de Weberson. A mesa oficial
+foi atualizada antes do app (uma sala criada pelo servidor antigo continua funcionando com o novo), e no endereço
+oficial, com a mesa oficial, a pista e o apontar foram conferidos entre um PC e um celular.
