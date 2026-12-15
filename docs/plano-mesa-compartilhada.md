@@ -46,8 +46,7 @@ sala) já foram feitas, aqui eles viram as fases 3 a 7:
    tocáveis e as armas foram publicadas na versão 1.8; veja "Fase 5", no fim do arquivo.)
 6. **Documentos e pistas:** o Guardião carrega imagens (mapas, cartas, fotos) e revela para todos ou
    para jogadores específicos, usando a visibilidade que já existe; com um "apontar" num ponto da
-   imagem. (Começada em 14/12/2026: o primeiro envio, sem o apontar, está no endereço de teste; veja
-   "Fase 6", no fim do arquivo.)
+   imagem. (Publicada na versão 1.9, em 15/12/2026, com o apontar; veja "Fase 6", no fim do arquivo.)
 7. **Polimento e atmosfera:** velas da cena atual reagindo ao jogo (rolagem secreta, perda de
    Sanidade), trilha sonora e efeitos do Guardião.
 
