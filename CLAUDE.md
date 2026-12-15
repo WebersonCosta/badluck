@@ -62,6 +62,13 @@ recupera sozinha. A fase 6 (documentos e pistas) começou em 14/12/2026 (veja ab
     lugar (o próprio aparece como "Você"); o toque espera 0,3 s antes de apontar (dois toques ampliam); com a
     imagem ampliada em outro pedaço, o círculo espera na borda com uma seta, e um toque nele leva até o ponto; o
     Guardião aponta em "Ver grande" (a imagem não abre sozinha para ele ao mostrar).
+  - No ar (15/12/2026): a mesa de teste com o apontar (`npm run deploy:teste`; o login do wrangler ainda valia) e,
+    contra ela, o teste dos aparelhos (44 de 45); o `teste 32`, com os 46 arquivos do app iguais aos do envio. O
+    GitHub trocou os arquivos em menos de um minuto, antes de dar para guardar o `teste 31` do ar: a passagem foi
+    conferida com as duas versões servidas no PC, no caminho do endereço de teste (sozinha, em 6 s, com as
+    preferências). No endereço publicado, com a mesa de teste, o clique de um Guardião num PC chegou ao celular de
+    uma jogadora em 0,65 s (0,3 s são a espera por um segundo toque), e o toque dela, ao PC, em 0,66 s, no ponto
+    certo e sem erros. Falta o teste de Weberson no celular.
 - **Documentos e pistas (fase 6, primeiro envio; `teste 31`, 14/12/2026).** Com a proposta explicada, Weberson
   disse "Pode começar", com as três sugestões (no plano, "Fase 6"). Feito: o Guardião prepara imagens antes da
   sessão e as mostra a todos ou a jogadores escolhidos; quem pode ver recebe a imagem aberta, quem não pode, só

@@ -550,7 +550,8 @@ um teste resistido.
   lugar da imagem em telas diferentes; dois toques ampliaram e arrastar andou pela imagem sem apontar; o
   círculo na borda levou até o ponto; com a internet lenta, o ponto que chegou antes da imagem apareceu quando
   ela chegou. Sem navegador: `tests/pistas.test.js` (as contas do ponto e da borda) e, no servidor, os testes
-  das salas e dos aparelhos simulados (quem recebe o ponto, quem não recebe, o que é recusado).
+  das salas e dos aparelhos simulados (quem recebe o ponto, quem não recebe, o que é recusado). No endereço de
+  teste publicado, com a mesa de teste, o ponto foi de um aparelho ao outro em uns 0,65 s.
 
 **O plano gratuito do Cloudflare** (conferido na documentação em 14/12/2026): até 5 GB guardados na conta (uma
 mesa cheia de pistas tem uns 60 MB, e se apaga com o fim da mesa), até 100 MB por pedido e até 8 MB por imagem
