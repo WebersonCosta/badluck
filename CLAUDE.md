@@ -50,8 +50,10 @@ recupera sozinha. A 1.9 trouxe a fase 6 (documentos e pistas na mesa compartilha
 fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir.
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 33.
-- **A 1.9, publicada (15/12/2026).** Com o "Pode publicar" de Weberson (sem relato do teste dele no celular). O
-  servidor da mesa mudou (as pistas e o apontar): a mesa oficial foi antes do app.
+- **A 1.9, publicada (15/12/2026).** Com o "Pode publicar" de Weberson. O servidor da mesa mudou (as pistas e o
+  apontar): a mesa oficial foi antes do app. Em 16/12/2026, ele contou que testou ("não encontrei nenhum erro até
+  agora") e que os colegas ficaram empolgados; ninguém do grupo tem iPhone. Perguntou também até onde daria para
+  divulgar o link (veja "Quanto o plano gratuito aguenta", em "Mesa compartilhada: o servidor").
   - Antes, no computador: uma sala criada pelo servidor da 1.8 continuou com o servidor novo (os mesmos lugares, o
     histórico e os valores; as pistas e o apontar funcionaram nela) e o ensaio da passagem, com as duas versões
     (`git archive`) num servidor local, no caminho `/badluck/`: quem tem a 1.8 guardada recebe a 1.9 sozinho em
@@ -65,7 +67,8 @@ fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir.
     um teste, um ataque, um dano, o uso sem internet, uma pessoa nova (abriu em 4,4 s) e a mesa oficial
     respondendo. Com a mesa oficial, um Guardião num PC mostrou uma pista a uma jogadora num celular, e o apontar
     foi e voltou em uns 0,66 s, no ponto certo; a pista recolhida e a mesa encerrada, sem erros.
-  - Num iPhone de verdade, ninguém conferiu ainda. As escolhas do apontar que podem mudar estão logo abaixo.
+  - Num iPhone de verdade, ninguém conferiu, e no grupo não há quem confira. As escolhas do apontar que podem mudar
+    estão logo abaixo.
 - **O apontar (fase 6, segundo envio; `teste 32`, 15/12/2026).** Weberson disse "Sim, pode começar o 'apontar'",
   sem esperar o seu teste do primeiro envio. Feito: com uma pista da mesa aberta, um toque (no PC, um clique)
   acende um círculo naquele ponto, com o nome e a cor de quem apontou, na tela de quem também a está vendo (veja
@@ -608,6 +611,22 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   (`send_metrics = false`).
 - O wrangler roda por `npx wrangler@4.151.3` (versão fixa): fica no cache do npm, fora do
   OneDrive, e o projeto não tem `node_modules`.
+- **Quanto o plano gratuito aguenta** (conta feita em 16/12/2026, quando Weberson perguntou até onde daria para
+  divulgar o link; os números são da documentação do Cloudflare nessa data). Os limites são da conta inteira (a
+  mesa de teste divide com a oficial) e renovam às 00:00 UTC (21h de Brasília); passou de um, a mesa recusa até
+  lá, sem cobrança (a conta não tem cartão), e o resto do app continua. Por dia: 100 mil pedidos ao Worker (cada
+  conexão, `POST /rooms`, `show` e `image`); nas salas, 100 mil pedidos (as mensagens recebidas contam 1 a cada 20;
+  o "ping" de cada aparelho, a cada 25 s, foi contado), 13 mil GB-s (só enquanto a sala trabalha: ela hiberna, e o
+  "pong" automático não a acorda), 5 milhões de linhas lidas e **100 mil linhas gravadas**, o limite mais justo; e
+  5 GB guardados no total. Cada `touch` grava 2 (a sala e o despertador); uma rolagem, 4 (com o índice do `id`); um
+  contador, 3; um `hello`, 2; uma pista mostrada, 4; e o fim da mesa conta cada linha apagada. Uma sessão cheia (4
+  h, o Guardião e 6 jogadores, 200 rolagens, 50 mudanças de valor, 20 pistas mostradas a todos, 100 pontos e umas
+  15 voltas à mesa por aparelho) grava umas 1.750 linhas: uns 50 por dia; com 4 pessoas, 3 h e 100 rolagens, perto
+  de 100. Os outros limites aguentam de 3 a 10 vezes mais (uns 480 pedidos às salas por sessão, 21 mil leituras,
+  20 GB-s e 20 MB guardados até a mesa acabar). O app vem do GitHub Pages (limite "suave" de 100 GB por mês), não
+  do Cloudflare: medido no endereço oficial, uma cópia inteira são 326 KB comprimidos; uma pessoa nova baixa duas
+  (a página e a cópia guardada), mais 0,95 MB dos ícones grandes se instalar, e cada atualização, uma. O Three.js e
+  o cannon-es vêm do jsDelivr.
 
 **Mesa compartilhada: o app** (`src/core/room-link.js`, `src/core/counters.js`, `src/room-panel.js`,
 `src/room-log.js`, `src/room-label.js` e `src/room-counters.js`)
