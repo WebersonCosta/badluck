@@ -32,7 +32,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.9**, publicada em 15/12/2026 | `main` = tag `v1.9` (37ab77c), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (com o servidor das pistas e do apontar desde 15/12/2026) |
-| Desenvolvimento | 1.10, ainda sem novidades | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 32` (igual à 1.9); a mesa de teste tem o mesmo servidor da oficial |
+| Desenvolvimento | 1.10, com o mapa com marcadores (primeiro envio) | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 33`; a mesa de teste tem o servidor novo (os mapas e os retratos), e a oficial continua com o da 1.9 |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915), `v1.8` (09c1199) e `v1.9` (37ab77c). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -47,15 +47,35 @@ trouxe a fase 4 (a ficha do investigador, frente e verso, em arquivo e em PDF), 
 endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. A 1.8 trouxe a
 fase 5 (tocar na ficha para rolar os testes e as armas, com o nível de sucesso) e a primeira abertura que se
 recupera sozinha. A 1.9 trouxe a fase 6 (documentos e pistas na mesa compartilhada, com o apontar). A próxima
-fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir.
+fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir; antes dela veio o mapa com marcadores, em
+teste desde 18/12/2026 (abaixo).
 
-- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 33.
-- **Mapa com marcadores (em conversa desde 18/12/2026; nada começado).** Um colega do grupo pediu mapas pelas
+- Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 34.
+- **Mapa com marcadores (primeiro envio; `teste 33`, 18/12/2026).** Um colega do grupo pediu mapas pelas
   pistas, com os retratos dos investigadores posicionados neles. Decidido por Weberson: o jogador move só o seu,
-  e o Guardião move todos; o retrato fica no alto da ficha, à esquerda, onde está "Ficha do investigador"; sem
-  quadriculado; a névoa fica para uma atualização futura; os marcadores do Guardião (NPCs e criaturas, que podem
-  ficar escondidos até ele revelar) vêm no segundo envio. Um esboço de três telas foi mostrado a ele. A
-  proposta, o decidido e o que falta estão no plano ("Mapa com marcadores").
+  e o Guardião move todos; o retrato fica no alto da ficha, à esquerda; sem quadriculado; a névoa fica para uma
+  atualização futura; os marcadores do Guardião (NPCs e criaturas, que podem ficar escondidos até ele revelar)
+  vêm no segundo envio. Depois do esboço: "Acho que o nome Ficha pode ser removido para melhor ajustar a imagem,
+  a descrição no topo do arquivo não é relevante, acredito. Fora isso, pode começar." Feito: o retrato no lugar
+  do título da ficha, no arquivo e no PDF; o Guardião marca uma pista como mapa; cada jogador arrasta o seu
+  marcador, e o Guardião, todos (veja "Mapa e marcadores"). A proposta, o decidido e o que mudou em relação ao
+  esboço estão no plano ("Mapa com marcadores"). **O servidor mudou**: a mesa de teste foi antes do app, e a
+  oficial vai antes da publicação.
+  - "A descrição no topo do arquivo" foi entendida como o título da tela da ficha. Os títulos do arquivo em
+    Markdown e do PDF ficaram como estavam (avisado a Weberson).
+  - Testado no computador, com a mesa no próprio PC: o Guardião num PC, dois celulares simulados no envio novo e
+    um na 1.9 (vê o mapa como uma pista comum, sem erros; o Guardião move o marcador dela); os testes do app
+    (71), das regras da sala (26) e dos aparelhos simulados contra a mesa local; o apontar da fase 6 de novo; o
+    retrato numa ficha nova, no arquivo e no PDF; o botão "Mapa" em 412, 360 e 320 px.
+  - No ar (18/12/2026): a mesa de teste (`npm run deploy:teste`; o login do wrangler ainda valia) e, contra ela,
+    o teste dos aparelhos (61 de 62; o da sala que se apaga sozinha, pulado); o `teste 33`, com os 42 arquivos
+    do app iguais aos do envio, uns 45 s depois. No endereço publicado, com a mesa de teste: o retrato, o mapa e
+    o marcador arrastado por uma jogadora num celular chegando ao PC do Guardião em 0,5 s, no ponto certo, e a
+    mesa encerrada, sem erros.
+  - Escolhas minhas, ditas a Weberson como coisas que podem mudar: o tamanho do marcador (40 px) e o contorno
+    claro do próprio; a faixa "Fora do mapa" embaixo da imagem, sempre da mesma altura; o botão "Mapa" abaixo
+    do cabeçalho; o recorte automático do retrato (sem ajuste à mão); o retrato no arquivo e no PDF; só o lugar
+    final do arraste vai para a mesa.
 - **A 1.9, publicada (15/12/2026).** Com o "Pode publicar" de Weberson. O servidor da mesa mudou (as pistas e o
   apontar): a mesa oficial foi antes do app. Em 16/12/2026, ele contou que testou ("não encontrei nenhum erro até
   agora") e que os colegas ficaram empolgados; ninguém do grupo tem iPhone. Perguntou também até onde daria para
@@ -628,7 +648,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
   contador, 3; um `hello`, 2; uma pista mostrada, 4; e o fim da mesa conta cada linha apagada. Uma sessão cheia (4
   h, o Guardião e 6 jogadores, 200 rolagens, 50 mudanças de valor, 20 pistas mostradas a todos, 100 pontos e umas
   15 voltas à mesa por aparelho) grava umas 1.750 linhas: uns 50 por dia; com 4 pessoas, 3 h e 100 rolagens, perto
-  de 100. Os outros limites aguentam de 3 a 10 vezes mais (uns 480 pedidos às salas por sessão, 21 mil leituras,
+  de 100. Os mapas (desde o `teste 33`): cada marcador solto grava 1 linha, e cada retrato, umas 4; com 300
+  mudanças de lugar, a sessão cheia vai a umas 2.050 linhas (uns 45 por dia). Os outros limites aguentam de 3 a 10 vezes mais (uns 480 pedidos às salas por sessão, 21 mil leituras,
   20 GB-s e 20 MB guardados até a mesa acabar). O app vem do GitHub Pages (limite "suave" de 100 GB por mês), não
   do Cloudflare: medido no endereço oficial, uma cópia inteira são 326 KB comprimidos; uma pessoa nova baixa duas
   (a página e a cópia guardada), mais 0,95 MB dos ícones grandes se instalar, e cada atualização, uma. O Three.js e
@@ -889,6 +910,8 @@ debate e o que ficou combinado no plano, "Fase 4")
     da última página é de linhas em branco. O papel do verso é o mesmo, espelhado.
   - `theme.js` importa tudo de uma vez, e não só na hora do PDF: com uma versão nova do app já guardada,
     um `import()` tardio misturaria arquivos de duas versões.
+- O alto da ficha: à esquerda, o retrato do investigador (desde o `teste 33`; antes, o título "Ficha do
+  investigador", que ficou só no `aria-label` da folha; veja "Mapa e marcadores").
 - A tela: ocupa a altura que se vê (`fit()`, com o `visualViewport`: com o teclado do celular aberto, ela
   encolhe acima dele, e o campo em uso continua à vista; num texto mais alto que a tela, a linha do cursor,
   achada com uma cópia do texto até ele). Essa altura conta as margens (`box-sizing: border-box`, desde o
@@ -1090,6 +1113,68 @@ combinado e o porquê no plano, "Fase 6")
   quem baixa, o recolher, o lugar tirado, o fim da mesa, dez imagens de 1,48 MB indo e voltando inteiras e quem
   recebe o ponto de quem aponta).
 
+**Mapa e marcadores** (`teste 33`; o retrato: `face`, `pickFace` e `onFace` em `src/character-sheet.js`,
+`packFace`, `cleanFace`, `bytesOf` e `faceCrop` em `src/lib/picture.js`, `jpegSize` em `src/lib/pdf.js`, `portrait`
+em `sheet-pdf.js`; na mesa: `putFace`, `faceImage` e `faceHash` em `src/core/room-link.js`, `syncFace` em
+`src/room-panel.js`; o mapa: `tokensOf`, `moveToken`, `tapToken`, `moved`, `faceOf` e `lastMap` em
+`src/room-clues.js`, `drawTokens`, `grab`, `follow`, `release` e `drop` em `src/image-view.js`; no servidor,
+`readMove`, `mayMove`, `MAX_FACE` e `faceHash` em `room.js`, e `move`, `mapped`, `clue`, `roster` e os pedidos
+`face` e `face-image` em `worker.js`; o pedido e o porquê no plano, "Mapa com marcadores")
+- **O retrato** fica com o investigador, e não dentro da ficha: `saved.characters[chave].face`, um texto
+  `data:image/jpeg;base64,…`; numa ficha nova, em `draft.face`, que vai para o registro quando ela ganha um nome.
+  `packFace`: um quadrado do meio da imagem (`faceCrop`; numa imagem em pé, a 30% da sobra de cima), em 256 ×
+  256 (`FACE`), JPEG com qualidade 0,85, 0,75, 0,65 e 0,5 até caber em 60.000 bytes (`FACE_LIMIT`). `cleanFace`
+  aceita só esse formato (um JPEG em base64, até `FACE_LIMIT` × 1,4 letras). Na ficha, o botão redondo
+  `#btnCharFace` (40 px; sem retrato, tracejado, com um "+"): sem retrato escolhe (`pickFace`, pelo
+  `#charFaceFile`); com retrato, abre `#charFaceBox` (ele grande, "Trocar" e "Tirar"). Qualquer troca chama
+  `onFace(chave)`.
+  - No arquivo: a linha `![Retrato](data:…)`, depois do parágrafo do começo; `fromMarkdown` a lê com
+    `cleanFace` (uma imagem de fora, posta num editor, é ignorada). Abrir um arquivo troca o retrato só se ele
+    traz outro.
+  - No PDF: 44 pontos no canto de cima, à esquerda, com uma moldura, e o nome ao lado (`LEFT + 54`); só JPEG em
+    cores (`jpegSize` lê o tamanho e as cores do cabeçalho). Sem retrato, o nome fica onde sempre esteve.
+- **Na mesa (servidor):** `POST /rooms/<código>/face` (um formulário: `data` com `{ device }` e `image`, o JPEG até
+  `MAX_FACE`, 65.536 bytes; sem imagem, tira o retrato; o Guardião recebe `players-only`; fora do formato,
+  `invalid`) e `POST /rooms/<código>/face-image` (`{ device, seat }` → o JPEG, para quem está na mesa; sem
+  retrato, ou um lugar que não é de jogador ativo, `not-found`). Tabela `faces (seat, hash, image)`. `members`
+  e `room` trazem, em cada jogador com retrato, `face`: o resumo (SHA-256, os 6 primeiros bytes em hexadecimal,
+  `faceHash`, igual no app). As imagens nunca passam pela conexão ao vivo. Um lugar tirado perde o retrato e os
+  marcadores.
+  - `syncFace` (no app do jogador): a cada `room` e a cada troca, compara o resumo do retrato do aparelho com o
+    que a mesa tem e manda (ou tira) se for outro. Sem conexão, fica para a próxima volta.
+- **Os mapas (servidor):** o `show` leva `map` (vale o do último pedido: `true` põe a pista em `maps (id)`, e
+  qualquer outra coisa a tira). `clueFor` manda a quem vê `map: true` e `marks: { j1: [x, y] }`. A mensagem
+  `{ type: 'move', id, seat, x, y }` (x e y de 0 a 1, com 4 casas, ou os dois `null`: fora do mapa), pela conexão
+  ao vivo: de quem vê o mapa (senão, `not-found`, como numa pista que não existe); o jogador move só o seu
+  (`not-yours`), o Guardião, qualquer jogador ativo que vê o mapa (senão, `invalid`). A sala guarda em `marks
+  (clue, seat, x, y)` e repassa `{ type: 'move', id, seat, x, y, by }` aos outros que veem, sem contar como uso
+  (`touch`). Deixar de ser mapa guarda os marcadores (voltam se a pista voltar a ser mapa); recolher os apaga.
+  `PROTOCOL` continua 1: a 1.9 ignora `map`, `marks`, `move` e `face` (testado).
+  - As buscas novas leem uma linha pela chave (`clue(id)`, `isMap`), e a lista de quem está na mesa é lida uma
+    vez por aviso (`roster`). Linhas gravadas: um marcador solto, 1; um retrato, umas 4 (com o `touch`).
+- **No app:** `table.maps` (id → `{ at, to, marks }`), atualizado no `enter`, no `shown`, no `show` do Guardião
+  e no `moved`. Um marcador para cada jogador ativo que vê o mapa (`tokensOf`): o jogador move o seu, e o
+  Guardião, todos; o Guardião não tem marcador. `moveToken` manda o lugar e muda na hora; sem conexão, o
+  marcador volta, com um aviso. O retrato dos outros é baixado uma vez a cada resumo novo (`faces`, endereços de
+  `Blob`), só quando um mapa é desenhado; o próprio vem do aparelho. O campo **É um mapa** (`#clueMap`) fica na
+  pista preparada (`c.map`, no IndexedDB); mudado depois de mostrar, vale mostrando de novo (`#clueMapHint`).
+- **A tela do mapa** (`image-view.js`): os marcadores em `#clueTokens`, por cima da imagem, posicionados como o
+  círculo do apontar (`placeOf`): 40 px, a borda na cor do lugar (`hueOf`), o retrato ou a inicial e o nome
+  embaixo; o próprio, com um contorno claro. O que a pessoa pode mover pega o dedo (`can-move`); os outros têm
+  `pointer-events: none`, e um toque neles aponta. Arrastar (a partir de 6 px, `DRAG_PX`): uma cópia
+  (`is-ghost`, no `body`) vai com o dedo, 34 px acima dele no toque (`LIFT`) e no ponto com o mouse; solto na
+  imagem, fica (`spotOf`); na faixa, sai do mapa; fora dos dois, volta. Um toque sem arrastar no próprio
+  marcador, sem retrato, pede um (`tapToken` → `pickFace`). O dos outros desliza até o lugar novo (0,45 s).
+  - A faixa **Fora do mapa** (`#clueBench`) fica embaixo da imagem, fora do `#clueStage`, com 74 px sempre, em
+    todo mapa com marcadores (sem ninguém fora, "ninguém"): assim a imagem não muda de tamanho nem perde a
+    ampliação. Acende (`is-target`, "solte aqui para tirar do mapa") quando um marcador do mapa é arrastado.
+- **O botão "Mapa"** (`#btnMap`, `.map-button`): logo abaixo do cabeçalho, à esquerda, em qualquer tela, quando a
+  mesa tem um mapa à vista (`lastMap`); abre o mais novo. Na linha do cabeçalho, com os outros quatro, não cabia
+  em 360 px (o "Mesa" descia para uma segunda linha). Os alertas do Guardião ficam por cima dele.
+- Testes: `tests/ficha.test.js` (o retrato no arquivo), `tests/pdf.test.js` (`jpegSize` e o retrato no PDF),
+  `tests/pistas.test.js` (o recorte, `cleanFace` e o resumo igual ao da mesa), `server/test/room.test.js` e as
+  partes dos mapas e dos retratos em `server/test/three-devices.test.js`.
+
 **Folhas** (as que sobem por cima da tela: atalhos, entrar na mesa, o painel da mesa no celular, o
 rótulo, os valores, a ficha, as pistas e a imagem de uma pista)
 - Fechar tocando fora (no fundo escuro) é `closeOnBackdrop` (`src/lib/util.js`): só fecha se o toque
@@ -1205,6 +1290,11 @@ rótulo, os valores, a ficha, as pistas e a imagem de uma pista)
   arquivo", ponha um `File` no `#charFile` com um `DataTransfer` e dispare `change`. No navegador: uma aba com `?aba` cria
   a mesa (Guardião) e outras com `?aba` entram; o − e o + respondem a `click()` (o `holdRepeat` aceita
   o clique sem `detail`), e o `confirm` do "Tirar alguém" pode ser trocado por `() => true`.
+- O Chrome sem janela não abre a escolha de arquivo: o `click()` num `input type=file` dispara na hora o evento
+  `cancel`, e o app entende que a pessoa desistiu (o retrato, por exemplo, não é guardado). Num teste, segure o
+  `cancel` antes do clique (`addEventListener('cancel', e => e.stopImmediatePropagation(), true)` no campo) e
+  depois ponha o arquivo com um `DataTransfer` e dispare `change`. Numa pessoa de verdade, o `cancel` só vem
+  quando ela fecha a escolha.
 - Um teste da ficha sem esperar a física: com a ficha aberta, `click()` em `[data-roll="skill:spot"]` (ou
   `weapon:w1`, `damage:w1`) e depois `__dados.showResult([90, 7], { id: 'normal' }, __dados.roomPanel.take(),
   __dados.test)` (fora de uma mesa, `take()` devolve null; no dano, um número para cada dado da fórmula).
