@@ -53,8 +53,9 @@ fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir.
 - **Mapa com marcadores (em conversa desde 18/12/2026; nada começado).** Um colega do grupo pediu mapas pelas
   pistas, com os retratos dos investigadores posicionados neles. Decidido por Weberson: o jogador move só o seu,
   e o Guardião move todos; o retrato fica no alto da ficha, à esquerda, onde está "Ficha do investigador"; sem
-  quadriculado; a névoa fica para uma atualização futura. A proposta, o decidido e o que falta estão no plano
-  ("Mapa com marcadores").
+  quadriculado; a névoa fica para uma atualização futura; os marcadores do Guardião (NPCs e criaturas, que podem
+  ficar escondidos até ele revelar) vêm no segundo envio. Um esboço de três telas foi mostrado a ele. A
+  proposta, o decidido e o que falta estão no plano ("Mapa com marcadores").
 - **A 1.9, publicada (15/12/2026).** Com o "Pode publicar" de Weberson. O servidor da mesa mudou (as pistas e o
   apontar): a mesa oficial foi antes do app. Em 16/12/2026, ele contou que testou ("não encontrei nenhum erro até
   agora") e que os colegas ficaram empolgados; ninguém do grupo tem iPhone. Perguntou também até onde daria para

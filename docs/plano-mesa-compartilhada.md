@@ -606,7 +606,13 @@ antes de tomar qualquer decisão." Nada foi começado.
 - **A névoa** (esconder partes do mapa e revelar aos poucos) fica de fora agora, mas **continua no projeto como
   atualização futura**, a pedido de Weberson. Até lá, o jeito simples: o Guardião prepara versões do mesmo mapa
   (a casa, depois a casa com o porão) e troca uma pela outra, com os marcadores no lugar.
+- **Os marcadores do Guardião entram no segundo envio**: os de quem não é investigador (NPCs e criaturas), que só
+  ele põe e move, e que podem ficar escondidos até ele revelar (um toque os mostra no mapa de todos).
 
-**Em aberto:** os marcadores do Guardião (os de quem não é investigador: NPCs e criaturas, que só ele põe e
-move, e que podem ficar escondidos até ele revelar; explicados de novo a Weberson em 18/12/2026) e em qual
-envio; se vem antes ou depois da fase 7; o "pode começar".
+**O esboço** (mostrado a Weberson em 18/12/2026, na conversa, e não guardado no projeto): três telas de
+celular. A jogadora no mapa, com o título e "Fechar" no alto, os marcadores com o nome embaixo, o dela como
+"Ana · você", um sem retrato (a inicial) e, embaixo do mapa, "Fora do mapa" com quem ainda não foi posto; a
+ficha, com o retrato redondo antes de "Ficha", na altura dos botões; e o Guardião, no segundo envio, com um
+marcador de NPC (na cor do Guardião) e outro tracejado e apagado, "só você", com "Revelar".
+
+**Em aberto:** se vem antes ou depois da fase 7; o "pode começar".
