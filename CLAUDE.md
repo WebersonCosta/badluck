@@ -27,7 +27,7 @@ para depois. Mantenha este arquivo em dia a cada etapa.
   permitir adaptações". Nada de bloquear nem de exigir: o que o app fizer sozinho tem de se desfazer com um
   toque.
 
-## Estado atual (15/12/2026)
+## Estado atual (18/12/2026)
 
 | | Versão | Onde |
 | --- | --- | --- |
@@ -50,6 +50,11 @@ recupera sozinha. A 1.9 trouxe a fase 6 (documentos e pistas na mesa compartilha
 fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir.
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 33.
+- **Mapa com marcadores (em conversa desde 18/12/2026; nada começado).** Um colega do grupo pediu mapas pelas
+  pistas, com os retratos dos investigadores posicionados neles. Decidido por Weberson: o jogador move só o seu,
+  e o Guardião move todos; o retrato fica no alto da ficha, à esquerda, onde está "Ficha do investigador"; sem
+  quadriculado; a névoa fica para uma atualização futura. A proposta, o decidido e o que falta estão no plano
+  ("Mapa com marcadores").
 - **A 1.9, publicada (15/12/2026).** Com o "Pode publicar" de Weberson. O servidor da mesa mudou (as pistas e o
   apontar): a mesa oficial foi antes do app. Em 16/12/2026, ele contou que testou ("não encontrei nenhum erro até
   agora") e que os colegas ficaram empolgados; ninguém do grupo tem iPhone. Perguntou também até onde daria para
@@ -1253,3 +1258,5 @@ rótulo, os valores, a ficha, as pistas e a imagem de uma pista)
   pronta de armas (com um print da tabela do livro), preencher com as rolagens dos
   dados 3D, guiar a idade e a ocupação, o Guardião ver as fichas, ler uma ficha em PDF já preenchida
   (a ficha editável que Weberson achou tem campos com nome; o caminho D do plano).
+- **Névoa no mapa**: esconder partes do mapa e revelar aos poucos. Weberson pediu, em 18/12/2026, que fique no
+  projeto como atualização futura do mapa com marcadores (no plano, "Mapa com marcadores").

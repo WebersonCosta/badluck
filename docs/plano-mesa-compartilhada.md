@@ -57,7 +57,8 @@ de rolagens foi suficiente.
 rolagem de grupo; rolar em segredo por um jogador com nível de sucesso (depende da ficha); teste de
 Sanidade guiado; Sorte do grupo (rola quem tem a menor Sorte); NPCs salvos para rolagens secretas (desde a
 fase 5, o Guardião já pode fazer fichas para eles e rolar por elas); referência rápida de regras escrita com
-texto próprio; criação guiada de personagem; outros temas e sistemas.
+texto próprio; criação guiada de personagem; outros temas e sistemas; a névoa no mapa com marcadores
+(atualização futura, pedida em 18/12/2026; veja "Mapa com marcadores", no fim do arquivo).
 
 ## Sala e entrada
 
@@ -564,3 +565,48 @@ PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes.
 **Publicada na versão 1.9** (15/12/2026), com o apontar, depois do "Pode publicar" de Weberson. A mesa oficial
 foi atualizada antes do app (uma sala criada pelo servidor antigo continua funcionando com o novo), e no endereço
 oficial, com a mesa oficial, a pista e o apontar foram conferidos entre um PC e um celular.
+
+## Mapa com marcadores (em conversa desde 18/12/2026)
+
+**O pedido.** Depois de ver a 1.9, um colega do grupo perguntou se dava para usar as pistas para subir mapas,
+com os jogadores pondo imagens dos personagens e posicionando-as no mapa. Weberson: "Vamos conversar primeiro,
+antes de tomar qualquer decisão." Nada foi começado.
+
+**A proposta** (explicada a Weberson em 18/12/2026; pode mudar)
+
+- O mapa é uma pista que o Guardião marca como mapa: herda o preparar, o quem vê, o recolher e o reler. Quem vê
+  o mapa vê todos os marcadores dele; quem não vê não recebe nada (a proteção no servidor, como nas pistas).
+- Cada investigador tem um marcador redondo, com o retrato e a borda na cor do lugar (a mesma do apontar); sem
+  retrato, a inicial do nome. Os que ainda não estão no mapa esperam numa fileira na borda, e cada jogador
+  arrasta o seu.
+- Os outros veem o marcador deslizar até o lugar novo quando ele é solto: nada vai durante o arrasto. Um toque
+  rápido continua apontando. A mesa guarda o lugar de cada marcador: quem chega depois, ou volta de uma queda, o
+  encontra onde ficou.
+- No celular, o mapa abre por cima dos dados, como as pistas; um botão "Mapa" perto da bandeja o reabre como
+  estava. No PC, cobre só a mesa de dados.
+- A imagem tem o mesmo limite das pistas (uns 1,4 MB): um mapa enorme perde nitidez, e dá para dividi-lo.
+- O plano gratuito: uma linha gravada por marcador solto, sem contar cada um como uso da mesa. Uma sessão cheia
+  com umas 300 mudanças de lugar passaria de umas 1.750 para umas 2.050 linhas gravadas: de uns 50 para uns 45
+  sessões assim por dia (veja "Quanto o plano gratuito aguenta", no CLAUDE.md). Cada retrato, uns 20 KB.
+- O tamanho: como a fase 6, em dois envios: 1) o mapa e os marcadores dos investigadores, com o retrato; 2) os
+  marcadores do Guardião e a troca de versão do mapa (abaixo). O servidor muda: a mesa de teste vai antes, e a
+  oficial, com o "pode publicar".
+- Lembrado a Weberson: há sites feitos só para mapas (como o Owlbear Rodeo e o Roll20), que dá para usar junto
+  com o app; no BadLuck, o mapa seria mais simples, mas integrado às pistas e à ficha.
+
+**Decidido por Weberson (18/12/2026)**
+
+- O jogador move só o seu investigador; o Guardião move todos.
+- O retrato fica no alto da ficha, à esquerda, onde está "Ficha do investigador" (o alto que fica sempre à
+  vista, na frente e no verso). Medido no app: em 360 px de largura sobram 50 px entre "Ficha" e os botões, e
+  cabe um retrato redondo de 34 px, a altura dos botões, sem o alto crescer; em 320 px não sobra, e o retrato
+  ficaria no lugar da palavra "Ficha". No PDF, o canto de cima, à esquerda, é o nome do investigador: o retrato
+  iria ao lado dele.
+- Sem quadriculado (e sem medir distância nem limite de movimento: quem decide é a mesa).
+- **A névoa** (esconder partes do mapa e revelar aos poucos) fica de fora agora, mas **continua no projeto como
+  atualização futura**, a pedido de Weberson. Até lá, o jeito simples: o Guardião prepara versões do mesmo mapa
+  (a casa, depois a casa com o porão) e troca uma pela outra, com os marcadores no lugar.
+
+**Em aberto:** os marcadores do Guardião (os de quem não é investigador: NPCs e criaturas, que só ele põe e
+move, e que podem ficar escondidos até ele revelar; explicados de novo a Weberson em 18/12/2026) e em qual
+envio; se vem antes ou depois da fase 7; o "pode começar".
