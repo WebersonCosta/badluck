@@ -57,7 +57,8 @@ de rolagens foi suficiente.
 rolagem de grupo; rolar em segredo por um jogador com nível de sucesso (depende da ficha); teste de
 Sanidade guiado; Sorte do grupo (rola quem tem a menor Sorte); NPCs salvos para rolagens secretas (desde a
 fase 5, o Guardião já pode fazer fichas para eles e rolar por elas); referência rápida de regras escrita com
-texto próprio; criação guiada de personagem; outros temas e sistemas.
+texto próprio; criação guiada de personagem; outros temas e sistemas; a névoa no mapa com marcadores
+(atualização futura, pedida em 18/12/2026; veja "Mapa com marcadores", no fim do arquivo).
 
 ## Sala e entrada
 
@@ -559,4 +560,95 @@ claro quanto vale para as salas) foi conferido na mesa de teste publicada: dez i
 voltaram inteiras, sem nenhuma recusa.
 
 **No endereço de teste** desde 14/12/2026 ("teste 31"), com a mesa de teste nova: conferido com um Guardião num
-PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes. Falta o teste de Weberson.
+PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes.
+
+**Publicada na versão 1.9** (15/12/2026), com o apontar, depois do "Pode publicar" de Weberson. A mesa oficial
+foi atualizada antes do app (uma sala criada pelo servidor antigo continua funcionando com o novo), e no endereço
+oficial, com a mesa oficial, a pista e o apontar foram conferidos entre um PC e um celular.
+
+## Mapa com marcadores (primeiro envio no `teste 33`, 18/12/2026)
+
+**O pedido.** Depois de ver a 1.9, um colega do grupo perguntou se dava para usar as pistas para subir mapas,
+com os jogadores pondo imagens dos personagens e posicionando-as no mapa. Weberson: "Vamos conversar primeiro,
+antes de tomar qualquer decisão." 
+
+**A proposta** (explicada a Weberson em 18/12/2026; pode mudar)
+
+- O mapa é uma pista que o Guardião marca como mapa: herda o preparar, o quem vê, o recolher e o reler. Quem vê
+  o mapa vê todos os marcadores dele; quem não vê não recebe nada (a proteção no servidor, como nas pistas).
+- Cada investigador tem um marcador redondo, com o retrato e a borda na cor do lugar (a mesma do apontar); sem
+  retrato, a inicial do nome. Os que ainda não estão no mapa esperam numa fileira na borda, e cada jogador
+  arrasta o seu.
+- Os outros veem o marcador deslizar até o lugar novo quando ele é solto: nada vai durante o arrasto. Um toque
+  rápido continua apontando. A mesa guarda o lugar de cada marcador: quem chega depois, ou volta de uma queda, o
+  encontra onde ficou.
+- No celular, o mapa abre por cima dos dados, como as pistas; um botão "Mapa" perto da bandeja o reabre como
+  estava. No PC, cobre só a mesa de dados.
+- A imagem tem o mesmo limite das pistas (uns 1,4 MB): um mapa enorme perde nitidez, e dá para dividi-lo.
+- O plano gratuito: uma linha gravada por marcador solto, sem contar cada um como uso da mesa. Uma sessão cheia
+  com umas 300 mudanças de lugar passaria de umas 1.750 para umas 2.050 linhas gravadas: de uns 50 para uns 45
+  sessões assim por dia (veja "Quanto o plano gratuito aguenta", no CLAUDE.md). Cada retrato, uns 20 KB.
+- O tamanho: como a fase 6, em dois envios: 1) o mapa e os marcadores dos investigadores, com o retrato; 2) os
+  marcadores do Guardião e a troca de versão do mapa (abaixo). O servidor muda: a mesa de teste vai antes, e a
+  oficial, com o "pode publicar".
+- Lembrado a Weberson: há sites feitos só para mapas (como o Owlbear Rodeo e o Roll20), que dá para usar junto
+  com o app; no BadLuck, o mapa seria mais simples, mas integrado às pistas e à ficha.
+
+**Decidido por Weberson (18/12/2026)**
+
+- O jogador move só o seu investigador; o Guardião move todos.
+- O retrato fica no alto da ficha, à esquerda, onde está "Ficha do investigador" (o alto que fica sempre à
+  vista, na frente e no verso). Medido no app: em 360 px de largura sobram 50 px entre "Ficha" e os botões, e
+  cabe um retrato redondo de 34 px, a altura dos botões, sem o alto crescer; em 320 px não sobra, e o retrato
+  ficaria no lugar da palavra "Ficha". No PDF, o canto de cima, à esquerda, é o nome do investigador: o retrato
+  iria ao lado dele.
+- Sem quadriculado (e sem medir distância nem limite de movimento: quem decide é a mesa).
+- **A névoa** (esconder partes do mapa e revelar aos poucos) fica de fora agora, mas **continua no projeto como
+  atualização futura**, a pedido de Weberson. Até lá, o jeito simples: o Guardião prepara versões do mesmo mapa
+  (a casa, depois a casa com o porão) e troca uma pela outra, com os marcadores no lugar.
+- **Os marcadores do Guardião entram no segundo envio**: os de quem não é investigador (NPCs e criaturas), que só
+  ele põe e move, e que podem ficar escondidos até ele revelar (um toque os mostra no mapa de todos).
+
+**O esboço** (mostrado a Weberson em 18/12/2026, na conversa, e não guardado no projeto): três telas de
+celular. A jogadora no mapa, com o título e "Fechar" no alto, os marcadores com o nome embaixo, o dela como
+"Ana · você", um sem retrato (a inicial) e, embaixo do mapa, "Fora do mapa" com quem ainda não foi posto; a
+ficha, com o retrato redondo antes de "Ficha", na altura dos botões; e o Guardião, no segundo envio, com um
+marcador de NPC (na cor do Guardião) e outro tracejado e apagado, "só você", com "Revelar".
+
+**O "pode começar" (18/12/2026).** Depois do esboço, Weberson: "Acho que o nome Ficha pode ser removido para
+melhor ajustar a imagem, a descrição no topo do arquivo não é relevante, acredito. Fora isso, pode começar." O
+mapa veio antes da fase 7. "A descrição no topo" foi entendida como o título da tela da ficha: saiu, e o retrato
+ficou no lugar dele, em qualquer largura (para os leitores de tela, a folha continua se chamando "Ficha do
+investigador"). O título do arquivo e o do PDF ficaram como estavam (avisado).
+
+**O primeiro envio (`teste 33`, 18/12/2026).** O que foi feito, e o que mudou em relação ao esboço:
+
+- A ficha: o retrato redondo (40 px) no lugar do título; um toque escolhe a imagem ou, com retrato, abre a caixa
+  com ele grande, **Trocar** e **Tirar**. O app recorta um quadrado do meio (numa imagem em pé, a 30% da sobra
+  de cima, onde costuma estar o rosto) e o reduz a 256 × 256 pontos, em JPEG de até 60 KB (uns 20 KB numa foto
+  comum). O retrato fica com o investigador (não dentro da ficha), vai no arquivo (`![Retrato](data:…)`, dentro do
+  próprio `.md`) e no PDF (44 pontos, no canto, com o nome ao lado).
+- O Guardião marca **É um mapa, com os marcadores dos investigadores** na pista aberta da lista. Mudar depois de
+  mostrar só vale mostrando de novo (a folha avisa). Os marcadores continuam guardados quando a pista deixa de
+  ser mapa, e voltam se ela voltar a ser.
+- O marcador: 40 px, a borda na cor do lugar, o retrato ou a inicial, o nome embaixo. O próprio tem um contorno
+  claro a mais (e não "Ana · você", como no esboço: o nome fica igual para todos). Arrastar começa depois de 6
+  px; no celular, a cópia que vai com o dedo fica 34 px acima dele, à vista.
+- **Fora do mapa** é uma faixa embaixo da imagem, e não por cima dela: assim não cobre parte do mapa. Ela fica,
+  com a mesma altura, em todo mapa com marcadores (com todos no mapa, diz "ninguém"), para a imagem não mudar de
+  tamanho nem perder a ampliação quando alguém entra ou sai. Durante o arraste de um marcador do mapa, ela acende.
+- O botão **Mapa** ficou logo abaixo do cabeçalho, à esquerda, e não perto da bandeja: a linha perto da bandeja
+  já está cheia em 360 px, e no cabeçalho, com os outros quatro, o "Mesa" descia para uma segunda linha.
+- Um toque no próprio marcador, ainda sem retrato, pede um (o mesmo que o círculo da ficha).
+- Na mesa: a mensagem `move`, que a sala confere (o jogador, só o seu; o Guardião, qualquer jogador que vê o mapa)
+  e guarda; os retratos, por pedidos à parte (`/face` e `/face-image`), com o resumo de cada um na lista de quem
+  está na mesa. Cada marcador solto grava 1 linha, sem contar como uso; cada retrato, umas 4.
+
+**Escolhas minhas, ditas a Weberson como coisas que podem mudar:** o tamanho do marcador e o contorno do
+próprio; a faixa embaixo da imagem; o lugar do botão "Mapa"; o recorte automático do retrato (sem ajuste à mão);
+o retrato no arquivo e no PDF; só o lugar final do arraste vai para a mesa.
+
+**Testado por Weberson (20/12/2026):** "Testes concluídos, parece estar funcionando sem erros."
+
+**Em aberto:** publicar (com o "pode publicar"; a mesa oficial vai antes do app); o segundo envio (os marcadores
+do Guardião), quando ele pedir; a névoa, numa atualização futura; a fase 7, depois.

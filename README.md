@@ -192,6 +192,25 @@ jornal), a todos ou só a quem ele escolher.
   uma seta para o lado do ponto: um toque nele leva até lá. O toque aponta depois de uma pausa curta, porque dois
   toques seguidos ampliam. A mesa entrega o ponto só a quem pode ver aquela pista, e não guarda nada.
 
+### Mapas com os investigadores
+
+No endereço de teste, desde 18/12/2026. Um mapa é uma pista com os marcadores dos investigadores: cada um num
+círculo, com o retrato (ou a primeira letra do nome), o nome embaixo e a cor do jogador, a mesma do apontar.
+
+- **O Guardião** marca a pista como mapa (**É um mapa, com os marcadores dos investigadores**, na lista das
+  pistas) e mostra como qualquer outra. Cada jogador que vê o mapa ganha um marcador. Em **Ver grande**, o
+  Guardião arrasta todos.
+- **O jogador** arrasta o seu (o de contorno claro); os dos outros não se arrastam, e um toque neles aponta.
+  Quem ainda não foi posto no mapa espera na faixa **Fora do mapa**, embaixo da imagem; arrastar um marcador de
+  volta para ela o tira do mapa. Sem retrato, um toque no próprio marcador pede uma imagem.
+- Solto, o marcador desliza até o lugar novo na tela de todos que estão com o mapa aberto. A mesa guarda o
+  lugar de cada um, para quem abre o mapa depois ou volta de uma queda.
+- O botão **Mapa**, logo abaixo do cabeçalho, abre o mapa mais novo da mesa.
+- Sem quadriculado, sem medir distância e sem limitar o movimento, de propósito: quem decide é a mesa. Os
+  marcadores do Guardião (NPCs e criaturas, que podem ficar escondidos) vêm no próximo envio; a névoa (esconder
+  partes do mapa), numa atualização futura.
+- Quem está com a versão 1.9 vê o mapa como uma pista comum, sem os marcadores.
+
 ## Ficha do investigador
 
 O botão **Ficha**, no alto, abre a ficha do investigador: um formulário como a ficha de papel da 7ª
@@ -200,6 +219,11 @@ e amarelado, com tinta escura, para ler sem cansar a vista; o resto do app conti
 os dois lados, trocados pelos botões **Frente** e **Verso**, no alto. No celular, a mesa de dados descansa
 enquanto a ficha está aberta, e a ficha rola mais leve; se os dados ainda estiverem rolando, o resultado
 sai normalmente.
+
+- **O retrato** (no endereço de teste, desde 18/12/2026): o círculo no alto, à esquerda. Um toque escolhe uma
+  imagem; o app recorta um quadrado do meio (numa foto em pé, um pouco acima do meio) e o reduz a 256 × 256
+  pontos. Com retrato, um toque o mostra grande, com **Trocar** e **Tirar**. Ele fica no aparelho, com o
+  investigador, vai junto no arquivo e no PDF e, na mesa, aparece no marcador dele nos mapas.
 
 - **Época:** no alto, **Década de 1920** ou **Era Moderna**. As contas são as mesmas; a época muda
   as perícias impressas (a moderna tem Eletrônica e Usar Computadores e não traz Cavalgar, que pode
@@ -301,7 +325,7 @@ O app tem dois endereços:
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
 exemplo, `BadLuck · v1.9`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
-(`BadLuck · v1.9 · teste 32`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
+(`BadLuck · v1.10 · teste 33`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.
 
 **O fluxo**
@@ -421,7 +445,7 @@ O app tem duas metades que não se misturam:
 | `formula.js` | As fórmulas de vários dados: montar, escrever ("2d6 + 6"), ler e somar; o limite de 8 dados |
 | `physics.js` | Gravidade, quiques, paredes, o tamanho e o peso dos dados, os dados tortos que rolam de novo e a leitura da face que ficou para cima |
 | `stage.js` | Câmera e área da mesa, ajustadas ao tamanho da tela (no PC, o painel da mesa compartilhada fica ao lado), e o desenho da mesa, que pode descansar entre uma vez e outra |
-| `room-link.js` | A ligação com a mesa compartilhada: criar a mesa, entrar, manter a conexão viva e voltar sozinho quando ela cai; mostrar e baixar as imagens das pistas |
+| `room-link.js` | A ligação com a mesa compartilhada: criar a mesa, entrar, manter a conexão viva e voltar sozinho quando ela cai; mostrar e baixar as imagens das pistas; mandar e baixar os retratos |
 | `clue-store.js` | As pistas guardadas no aparelho (as preparadas e as recebidas, com as imagens), num banco do navegador (IndexedDB) |
 | `counters.js` | Os contadores de um personagem (máximo e valor atual): as contas, sem tela e sem tema |
 | `counter-watch.js` | Para os alertas do Guardião: junta numa mudança só os toques seguidos num valor e guarda o maior valor de cada um na sessão |
@@ -448,11 +472,11 @@ o que ela pode ver e se apaga sozinho:
 
 | Arquivo | O que faz |
 | --- | --- |
-| `room.js` | As regras da sala: o código, os lugares (Guardião e até 6 jogadores; o número de um lugar tirado nunca volta), a conferência de cada rolagem, dos valores dos jogadores e das pistas, e quem vê o quê |
-| `worker.js` | A parte do Cloudflare: criar a sala, as conexões ao vivo, guardar, entregar, tirar um lugar (só o Guardião), as pistas (as imagens chegam e saem por pedidos à parte, fora da conexão ao vivo), o apontar (só para quem vê a pista, sem guardar nada) e apagar |
+| `room.js` | As regras da sala: o código, os lugares (Guardião e até 6 jogadores; o número de um lugar tirado nunca volta), a conferência de cada rolagem, dos valores dos jogadores, das pistas, dos marcadores dos mapas (cada jogador move o seu; o Guardião, todos) e dos retratos, e quem vê o quê |
+| `worker.js` | A parte do Cloudflare: criar a sala, as conexões ao vivo, guardar, entregar, tirar um lugar (só o Guardião), as pistas (as imagens chegam e saem por pedidos à parte, fora da conexão ao vivo), o apontar (só para quem vê a pista, sem guardar nada), os marcadores dos mapas, os retratos (também por pedidos à parte) e apagar |
 | `wrangler.toml` | Os dois servidores: a mesa oficial e a mesa de teste |
 | `test/room.test.js` | Testes das regras, sem servidor |
-| `test/three-devices.test.js` | O Guardião e os jogadores simulados, conferindo que ninguém recebe o que não pode ver (rolagens, valores, pistas e o apontar), a mesa cheia rolando ao mesmo tempo, o aviso para quem está com o app mais velho, o lugar tirado pelo Guardião e imagens perto do limite de tamanho |
+| `test/three-devices.test.js` | O Guardião e os jogadores simulados, conferindo que ninguém recebe o que não pode ver (rolagens, valores, pistas, o apontar e os marcadores), quem pode mover cada marcador, os retratos, a mesa cheia rolando ao mesmo tempo, o aviso para quem está com o app mais velho, o lugar tirado pelo Guardião e imagens perto do limite de tamanho |
 
 O restante:
 
@@ -484,12 +508,14 @@ O restante:
 - `src/room-alerts.js`: os alertas do Guardião: o aviso no alto da tela, o destaque na lista e o
   registro no histórico, guardados no aparelho dele.
 - `src/character-sheet.js`: o botão "Ficha" e a tela da ficha do investigador (as contas e o arquivo
-  são do tema), guardada no aparelho junto com os valores, o que ela muda nos valores da mesa, e o que se
-  toca nela para rolar: os nomes e os botões das armas.
-- `src/room-clues.js`: as pistas: a folha do Guardião (preparar, dar nome, mostrar e recolher), a lista do
-  jogador, as miniaturas no painel da mesa, os avisos e quem pode apontar.
+  são do tema), guardada no aparelho junto com os valores, o que ela muda nos valores da mesa, o retrato do
+  investigador e o que se toca nela para rolar: os nomes e os botões das armas.
+- `src/room-clues.js`: as pistas: a folha do Guardião (preparar, dar nome, marcar como mapa, mostrar e
+  recolher), a lista do jogador, as miniaturas no painel da mesa, os avisos, quem pode apontar, os marcadores
+  dos mapas (quem move qual, o lugar de cada um, os retratos baixados da mesa) e o botão "Mapa".
 - `src/image-view.js`: uma pista na tela inteira, para ler e ampliar (dois dedos, dois toques, a roda do
-  mouse) e apontar (o toque, e o círculo de quem apontou).
+  mouse), apontar (o toque, e o círculo de quem apontou) e, num mapa, arrastar os marcadores (com a faixa
+  "Fora do mapa", embaixo).
 - `tests/`: testes sem navegador, dos alertas (`alertas.test.js`), da ficha (`ficha.test.js`), dos níveis
   de sucesso (`niveis.test.js`), das armas (`armas.test.js`), do PDF (`pdf.test.js`) e das pistas
   (`pistas.test.js`): `node --test tests/alertas.test.js tests/ficha.test.js tests/niveis.test.js
@@ -497,7 +523,7 @@ O restante:
 - `src/app.css`: posição dos elementos na tela.
 - `src/themes/index.js`: a lista de temas (hoje só "arkham").
 - `src/lib/`: ferramentas pequenas usadas em todo o app, entre elas o gerador de PDF (`pdf.js`), que
-  não usa nenhuma biblioteca, e a redução das imagens das pistas (`picture.js`).
+  não usa nenhuma biblioteca, e a redução das imagens das pistas e dos retratos (`picture.js`).
 - `tools/servidor-local.py` e `tools/servidor-caminhos.py`: só para testar no computador.
 - `tools/endereco-antigo/`: a página que fica nos endereços antigos e leva aos novos, e o `sw.js` que
   desliga a cópia antiga guardada nos aparelhos.
