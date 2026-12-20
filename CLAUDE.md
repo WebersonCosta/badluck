@@ -27,12 +27,12 @@ para depois. Mantenha este arquivo em dia a cada etapa.
   permitir adaptações". Nada de bloquear nem de exigir: o que o app fizer sozinho tem de se desfazer com um
   toque.
 
-## Estado atual (18/12/2026)
+## Estado atual (20/12/2026)
 
 | | Versão | Onde |
 | --- | --- | --- |
 | Oficial | **1.9**, publicada em 15/12/2026 | `main` = tag `v1.9` (37ab77c), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (com o servidor das pistas e do apontar desde 15/12/2026) |
-| Desenvolvimento | 1.10, com o mapa com marcadores (primeiro envio) | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 33`; a mesa de teste tem o servidor novo (os mapas e os retratos), e a oficial continua com o da 1.9 |
+| Desenvolvimento | 1.10, com o mapa com marcadores (primeiro envio), testado por Weberson | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 33`; a mesa de teste tem o servidor novo (os mapas e os retratos), e a oficial continua com o da 1.9 |
 
 Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915), `v1.8` (09c1199) e `v1.9` (37ab77c). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
@@ -61,6 +61,8 @@ teste desde 18/12/2026 (abaixo).
   marcador, e o Guardião, todos (veja "Mapa e marcadores"). A proposta, o decidido e o que mudou em relação ao
   esboço estão no plano ("Mapa com marcadores"). **O servidor mudou**: a mesa de teste foi antes do app, e a
   oficial vai antes da publicação.
+  - Em 20/12/2026, Weberson testou: "Testes concluídos, parece estar funcionando sem erros". Ainda sem o "pode
+    publicar" e sem o pedido do segundo envio.
   - "A descrição no topo do arquivo" foi entendida como o título da tela da ficha. Os títulos do arquivo em
     Markdown e do PDF ficaram como estavam (avisado a Weberson).
   - Testado no computador, com a mesa no próprio PC: o Guardião num PC, dois celulares simulados no envio novo e

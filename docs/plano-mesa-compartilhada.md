@@ -648,5 +648,7 @@ investigador"). O título do arquivo e o do PDF ficaram como estavam (avisado).
 próprio; a faixa embaixo da imagem; o lugar do botão "Mapa"; o recorte automático do retrato (sem ajuste à mão);
 o retrato no arquivo e no PDF; só o lugar final do arraste vai para a mesa.
 
-**Em aberto:** o teste de Weberson; o segundo envio (os marcadores do Guardião), quando ele pedir; a névoa, numa
-atualização futura; a fase 7, depois.
+**Testado por Weberson (20/12/2026):** "Testes concluídos, parece estar funcionando sem erros."
+
+**Em aberto:** publicar (com o "pode publicar"; a mesa oficial vai antes do app); o segundo envio (os marcadores
+do Guardião), quando ele pedir; a névoa, numa atualização futura; a fase 7, depois.
