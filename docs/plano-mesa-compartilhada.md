@@ -566,7 +566,7 @@ PC e uma jogadora num celular, e com a chegada do envio a quem tinha o de antes.
 foi atualizada antes do app (uma sala criada pelo servidor antigo continua funcionando com o novo), e no endereço
 oficial, com a mesa oficial, a pista e o apontar foram conferidos entre um PC e um celular.
 
-## Mapa com marcadores (primeiro envio no `teste 33`, 18/12/2026)
+## Mapa com marcadores (primeiro envio publicado na versão 1.10, 20/12/2026)
 
 **O pedido.** Depois de ver a 1.9, um colega do grupo perguntou se dava para usar as pistas para subir mapas,
 com os jogadores pondo imagens dos personagens e posicionando-as no mapa. Weberson: "Vamos conversar primeiro,
@@ -650,5 +650,9 @@ o retrato no arquivo e no PDF; só o lugar final do arraste vai para a mesa.
 
 **Testado por Weberson (20/12/2026):** "Testes concluídos, parece estar funcionando sem erros."
 
-**Em aberto:** publicar (com o "pode publicar"; a mesa oficial vai antes do app); o segundo envio (os marcadores
-do Guardião), quando ele pedir; a névoa, numa atualização futura; a fase 7, depois.
+**Publicado na versão 1.10** (20/12/2026), com o "Pode publicar" de Weberson. A mesa oficial foi atualizada antes
+do app (uma sala criada pelo servidor da 1.9 continua funcionando com o novo, e ganha os mapas e os retratos), e no
+endereço oficial, com a mesa oficial, o mapa e o marcador foram conferidos entre um PC e um celular.
+
+**Em aberto:** o segundo envio (os marcadores do Guardião), quando ele pedir; a névoa, numa atualização futura; a
+fase 7, depois.

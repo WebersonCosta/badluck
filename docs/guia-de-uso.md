@@ -1,10 +1,9 @@
 # Guia de uso: BadLuck
 
-Atualizado em 18/12/2026. No endereço de teste, desde 18/12/2026: os **mapas com os investigadores**, em que
-cada jogador arrasta o seu marcador e o Guardião move todos, e o **retrato** do investigador no alto da ficha
-(veja "Mapas com os investigadores" e "O retrato do investigador").
-
-Versão oficial: **1.9**, publicada em 15/12/2026, com os **documentos e pistas**:
+Atualizado em 20/12/2026. Versão oficial: **1.10**, publicada em 20/12/2026, com os **mapas com os
+investigadores**: cada jogador arrasta o seu marcador e o Guardião move todos, com o **retrato** do investigador,
+que agora fica no alto da ficha (veja "Mapas com os investigadores" e "O retrato do investigador"). A 1.9, de
+15/12/2026, trouxe os **documentos e pistas**:
 o Guardião mostra imagens aos jogadores, a todos ou a quem escolher, e quem está vendo uma imagem **aponta** um
 ponto dela com um toque (veja "Documentos e pistas"). A 1.8, de 14/12/2026, trouxe os testes pela ficha, com o
 **nível de sucesso** (veja "Rolar um teste pela ficha"), e o **ataque** e o **dano** de cada arma (veja "Atacar
@@ -41,12 +40,12 @@ Desde a versão 1.2, o Guardião e até 6 jogadores podem rolar juntos, cada um 
 
 | | Endereço | Versão | O que tem |
 | --- | --- | --- | --- |
-| **Oficial** | https://webersoncosta.github.io/badluck/ | 1.9 | Tudo o que está neste guia |
-| **Teste** | https://webersoncosta.github.io/badluck-teste/ | 1.10 (teste 33) | É onde as novidades aparecem primeiro, para testar: hoje, os mapas com os investigadores e o retrato na ficha |
+| **Oficial** | https://webersoncosta.github.io/badluck/ | 1.10 | Tudo o que está neste guia |
+| **Teste** | https://webersoncosta.github.io/badluck-teste/ | 1.10 (teste 33) | É onde as novidades aparecem primeiro, para testar; por enquanto, igual ao oficial |
 
 - O endereço é todo em **letras minúsculas**: com maiúsculas, aparece "página não encontrada".
 - O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita:
-  **BadLuck · v1.9** no oficial e **BadLuck · v1.10 · teste 33** no teste, em vermelho. O número depois
+  **BadLuck · v1.10** no oficial e **BadLuck · v1.10 · teste 33** no teste, em vermelho. O número depois
   de "teste" sobe a cada envio: é o jeito de saber se a versão nova já chegou.
 - Os dois endereços não se misturam. Cada um guarda à parte as preferências, as fórmulas favoritas
   e a cópia para usar sem internet. Instalado, o oficial se chama **BadLuck** e o teste,
@@ -466,7 +465,7 @@ tela de todos que estão vendo aquela imagem. Serve para dizer "olhem aqui" sem 
 - Só vê o círculo quem está com aquela imagem aberta na hora. Quem abre depois não vê os círculos de antes.
 - A mesa entrega o ponto só a quem pode ver aquela pista, e não guarda nada.
 
-### Mapas com os investigadores (no endereço de teste, desde 18/12/2026)
+### Mapas com os investigadores (desde a versão 1.10)
 
 Um mapa é uma pista com os marcadores dos investigadores: cada um num círculo, com o retrato (ou a primeira
 letra do nome), o nome embaixo e a cor do jogador, a mesma do apontar.
@@ -499,7 +498,8 @@ letra do nome), o nome embaixo e a cor do jogador, a mesma do apontar.
   queda, encontra todos onde ficaram.
 - Ampliar e andar pelo mapa continua igual, e os marcadores acompanham a imagem.
 - Sem conexão, o marcador volta para onde estava, com um aviso: tente de novo quando a conexão voltar.
-- Quem está com a versão 1.9 vê o mapa como uma pista comum, sem os marcadores.
+- Quem ainda está com a versão 1.9 vê o mapa como uma pista comum, sem os marcadores, e o aviso "Versão nova do
+  app · toque para atualizar".
 - O app não tem quadriculado, não mede distância nem limita o movimento, de propósito: quem decide é a mesa.
 - Ainda não há marcadores de NPCs e criaturas (do Guardião, que podem ficar escondidos até ele revelar) nem a
   névoa (esconder partes do mapa e revelar aos poucos). Os marcadores do Guardião vêm no próximo envio, e a
@@ -561,7 +561,7 @@ No celular, a mesa de dados **descansa enquanto a ficha está aberta**: a ficha 
 aparelho trabalha menos. A mesa volta assim que você fecha a ficha. Se os dados ainda
 estiverem rolando quando ela abrir, o resultado sai normalmente.
 
-### O retrato do investigador (no endereço de teste, desde 18/12/2026)
+### O retrato do investigador (desde a versão 1.10)
 
 No alto da ficha, à esquerda, fica um círculo com o retrato do investigador. Sem retrato, ele aparece tracejado,
 com um **+**: toque nele e escolha uma imagem (uma foto, um desenho, um print).
@@ -795,6 +795,7 @@ uso. As imagens não ficam num endereço público: só os aparelhos da mesa que 
 | 1.7 | 13/12/2026 | A ficha do investigador, frente e verso, que se salva em arquivo e em PDF; o nome novo, BadLuck, com endereço novo; o alto da tela livre para os dados |
 | 1.8 | 14/12/2026 | Rolar um teste tocando na ficha, com o nível de sucesso no resultado e a marca da evolução; o ataque e o dano de cada arma; a primeira abertura se recupera sozinha quando a internet trava num arquivo |
 | 1.9 | 15/12/2026 | Na mesa compartilhada, os documentos e pistas: o Guardião mostra imagens a todos ou a quem escolher, os jogadores as releem depois, e quem está vendo aponta um ponto da imagem com um toque |
+| 1.10 | 20/12/2026 | Na mesa compartilhada, os mapas com os investigadores: o Guardião marca uma pista como mapa, cada jogador arrasta o seu marcador e o Guardião move todos; o retrato do investigador no alto da ficha, que vai também no arquivo e no PDF |
 
 ## 13. Limitações atuais
 
@@ -879,7 +880,7 @@ uso. As imagens não ficam num endereço público: só os aparelhos da mesa que 
   - até 40 pistas à vista numa mesa, com nomes de até 40 letras;
   - mostrar e receber precisam de internet; reler, não;
   - "Recolher" tira a pista da lista dos jogadores, mas não desfaz o que eles já viram (nem um print);
-  - nos mapas (no endereço de teste): sem quadriculado, sem medir distância e sem limite de movimento, de
+  - nos mapas: sem quadriculado, sem medir distância e sem limite de movimento, de
     propósito; ainda sem os marcadores de NPCs e criaturas e sem a névoa; o retrato é recortado sozinho, sem
     ajuste à mão;
   - o apontar vale só para quem está com a imagem aberta na hora, e só numa pista à vista na mesa (não numa
@@ -982,10 +983,10 @@ jogo é por voz no Discord, então só vale construir o que faz algo que a voz n
 - **Feita (fase 6), documentos e pistas:** o Guardião prepara imagens (mapas, cartas, fotos) e mostra
   para todos ou para jogadores escolhidos, e quem está vendo aponta um ponto da imagem com um toque,
   publicados na versão 1.9 (veja "Documentos e pistas").
-- **Em teste, os mapas com os investigadores:** pedidos por um jogador do grupo. O primeiro envio, com o
-  retrato na ficha e os marcadores dos investigadores, está no endereço de teste desde 18/12/2026 (veja "Mapas
-  com os investigadores"). No segundo, os marcadores do Guardião (NPCs e criaturas, que podem ficar escondidos
-  até ele revelar). Depois, numa atualização futura, a névoa: esconder partes do mapa e revelar aos poucos.
+- **Feitos, os mapas com os investigadores:** pedidos por um jogador do grupo, com o retrato na ficha e os
+  marcadores dos investigadores, publicados na versão 1.10 (veja "Mapas com os investigadores"). Depois: os
+  marcadores do Guardião (NPCs e criaturas, que podem ficar escondidos até ele revelar) e, numa atualização
+  futura, a névoa: esconder partes do mapa e revelar aos poucos.
 - **Fase 7, polimento e atmosfera:** as velas reagindo ao jogo (rolagem secreta, perda de Sanidade),
   trilha sonora e efeitos do Guardião.
 - **Guardada para depois:** a mesa ritual 3D, com a visão da mesa inteira. Na sessão, a lista de

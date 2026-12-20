@@ -194,7 +194,7 @@ jornal), a todos ou só a quem ele escolher.
 
 ### Mapas com os investigadores
 
-No endereço de teste, desde 18/12/2026. Um mapa é uma pista com os marcadores dos investigadores: cada um num
+Desde a versão 1.10. Um mapa é uma pista com os marcadores dos investigadores: cada um num
 círculo, com o retrato (ou a primeira letra do nome), o nome embaixo e a cor do jogador, a mesma do apontar.
 
 - **O Guardião** marca a pista como mapa (**É um mapa, com os marcadores dos investigadores**, na lista das
@@ -220,7 +220,7 @@ os dois lados, trocados pelos botões **Frente** e **Verso**, no alto. No celula
 enquanto a ficha está aberta, e a ficha rola mais leve; se os dados ainda estiverem rolando, o resultado
 sai normalmente.
 
-- **O retrato** (no endereço de teste, desde 18/12/2026): o círculo no alto, à esquerda. Um toque escolhe uma
+- **O retrato** (desde a versão 1.10): o círculo no alto, à esquerda. Um toque escolhe uma
   imagem; o app recorta um quadrado do meio (numa foto em pé, um pouco acima do meio) e o reduz a 256 × 256
   pontos. Com retrato, um toque o mostra grande, com **Trocar** e **Tirar**. Ele fica no aparelho, com o
   investigador, vai junto no arquivo e no PDF e, na mesa, aparece no marcador dele nos mapas.
@@ -323,7 +323,7 @@ O app tem dois endereços:
 | **Teste** | https://webersoncosta.github.io/badluck-teste/ | A próxima versão, para testar antes de publicar |
 
 O nome do app e o número da versão aparecem pequenos no canto de baixo da tela, à direita (por
-exemplo, `BadLuck · v1.9`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
+exemplo, `BadLuck · v1.10`; até a 1.6, só o número, e o nome ficava grande no alto da tela).
 No endereço de teste eles vêm em vermelho, com a palavra "teste" e o número do envio
 (`BadLuck · v1.10 · teste 33`). Esse número sobe a cada envio: é o jeito de saber se a versão nova
 já chegou.

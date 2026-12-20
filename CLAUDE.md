@@ -31,10 +31,10 @@ para depois. Mantenha este arquivo em dia a cada etapa.
 
 | | Versão | Onde |
 | --- | --- | --- |
-| Oficial | **1.9**, publicada em 15/12/2026 | `main` = tag `v1.9` (37ab77c), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (com o servidor das pistas e do apontar desde 15/12/2026) |
-| Desenvolvimento | 1.10, com o mapa com marcadores (primeiro envio), testado por Weberson | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 33`; a mesa de teste tem o servidor novo (os mapas e os retratos), e a oficial continua com o da 1.9 |
+| Oficial | **1.10**, publicada em 20/12/2026 | `main` = tag `v1.10` (0709d24), https://webersoncosta.github.io/badluck/; mesa oficial em https://mesa-arkham.mesa-arkham.workers.dev (com o servidor dos mapas e dos retratos desde 20/12/2026) |
+| Desenvolvimento | 1.11, ainda sem novidades | `desenvolvimento`; endereço de teste, https://webersoncosta.github.io/badluck-teste/, com o envio `teste 33` (igual à 1.10); a mesa de teste tem o mesmo servidor da oficial |
 
-Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915), `v1.8` (09c1199) e `v1.9` (37ab77c). A 1.1
+Versões publicadas (tags): `v1.0` (3ac132c), `v1.1` (94cafb6), `v1.2` (d41a027), `v1.3` (fb4481a), `v1.4` (caf3124), `v1.5` (225698b), `v1.6` (0ab8abf), `v1.7` (92ff915), `v1.8` (09c1199), `v1.9` (37ab77c) e `v1.10` (0709d24). A 1.1
 trouxe: vários dados juntos (fórmulas como 2d6 + 6), o 1d3, atalhos e fórmulas favoritas, os modos
 dado único e montagem, as atualizações sem mistura de versões e o número da versão no canto. A 1.2
 trouxe a mesa compartilhada (fase 2), com os valores do investigador. A 1.3 trouxe a física nova dos
@@ -46,11 +46,33 @@ PC. A 1.6 trouxe a logo nova, em 3D, nos ícones do app e na prévia dos links (
 trouxe a fase 4 (a ficha do investigador, frente e verso, em arquivo e em PDF), o nome novo, BadLuck, com o
 endereço novo, o alto da tela livre para os dados e a rolagem mais leve com a ficha aberta. A 1.8 trouxe a
 fase 5 (tocar na ficha para rolar os testes e as armas, com o nível de sucesso) e a primeira abertura que se
-recupera sozinha. A 1.9 trouxe a fase 6 (documentos e pistas na mesa compartilhada, com o apontar). A próxima
-fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir; antes dela veio o mapa com marcadores, em
-teste desde 18/12/2026 (abaixo).
+recupera sozinha. A 1.9 trouxe a fase 6 (documentos e pistas na mesa compartilhada, com o apontar). A 1.10
+trouxe o mapa com marcadores (o primeiro envio: os investigadores no mapa e o retrato na ficha), pedido por um
+colega do grupo. A próxima fase da ordem é a 7 (polimento e atmosfera), quando Weberson pedir; o segundo envio do
+mapa (os marcadores do Guardião) também espera o pedido dele.
 
 - Próximo envio para o teste: subir o `RELEASE` do `sw.js` para 34.
+- **A 1.10, publicada (20/12/2026).** Com o "Pode publicar" de Weberson, depois do teste dele (abaixo). O servidor
+  da mesa mudou (os mapas e os retratos): a mesa oficial foi antes do app.
+  - Antes, no computador: uma sala criada pelo servidor da 1.9 continuou com o servidor novo (os lugares, a
+    rolagem, os valores e a pista mostrada; os mapas e os retratos funcionaram nela) e o ensaio da passagem, com as
+    duas versões (`git archive`) num servidor local, no caminho `/badluck/`: quem tem a 1.9 guardada recebe a 1.10
+    sozinho em 7,5 s, com a ficha (151 campos, um por um), os valores e as favoritas; o retrato escolhido fica
+    guardado; o app em uso não é interrompido; voltando à 1.9, a ficha continua abrindo (e o retrato, guardado). A
+    1.9 abre um arquivo salvo na 1.10, com o retrato dentro, com a ficha igual (o retrato é ignorado).
+  - A mesa oficial (`npm run deploy:oficial`, com os 26 testes das regras antes; a versão `5d1ee20a`) e, contra
+    ela, o teste dos aparelhos. Na primeira vez, 60 de 62: falhou o das dez imagens de 1,48 MB, e a mensagem não
+    foi guardada. De novo, 61 de 62 (o da sala que se apaga sozinha, pulado), e o das imagens, mais três vezes,
+    sem falha (de 2,5 a 11,7 s cada uma, com a internet daqui oscilando). Se voltar a falhar, guardar a mensagem:
+    pode ser a internet daqui, ou o limite de processamento do plano gratuito num pedido grande. No app, o Guardião
+    veria "Algo deu errado. Tente de novo." e tocaria em "Mostrar" outra vez. Outras origens recebem 403.
+  - Depois, no endereço oficial: os 42 arquivos iguais aos do projeto, menos de um minuto depois do envio; quem
+    tinha a 1.9 guardada, do endereço de verdade, recebeu a 1.10 sozinho em 6,6 s, com a ficha (151 campos), os
+    valores e as favoritas iguais, e o retrato no alto da ficha; um teste, um ataque, um dano, o uso sem internet,
+    uma pessoa nova (abriu em 3,7 s) e a mesa oficial respondendo. Com a mesa oficial, um Guardião num PC mostrou
+    um mapa a uma jogadora num celular, com o retrato dela, e o marcador arrastado por ela chegou ao PC em 0,3 s, no
+    ponto certo; a mesa encerrada, sem erros.
+  - Num iPhone de verdade, ninguém conferiu, e no grupo não há quem confira.
 - **Mapa com marcadores (primeiro envio; `teste 33`, 18/12/2026).** Um colega do grupo pediu mapas pelas
   pistas, com os retratos dos investigadores posicionados neles. Decidido por Weberson: o jogador move só o seu,
   e o Guardião move todos; o retrato fica no alto da ficha, à esquerda; sem quadriculado; a névoa fica para uma
@@ -61,8 +83,8 @@ teste desde 18/12/2026 (abaixo).
   marcador, e o Guardião, todos (veja "Mapa e marcadores"). A proposta, o decidido e o que mudou em relação ao
   esboço estão no plano ("Mapa com marcadores"). **O servidor mudou**: a mesa de teste foi antes do app, e a
   oficial vai antes da publicação.
-  - Em 20/12/2026, Weberson testou: "Testes concluídos, parece estar funcionando sem erros". Ainda sem o "pode
-    publicar" e sem o pedido do segundo envio.
+  - Em 20/12/2026, Weberson testou ("Testes concluídos, parece estar funcionando sem erros") e disse "Pode
+    publicar": no oficial desde a 1.10 (acima). O segundo envio espera o pedido dele.
   - "A descrição no topo do arquivo" foi entendida como o título da tela da ficha. Os títulos do arquivo em
     Markdown e do PDF ficaram como estavam (avisado a Weberson).
   - Testado no computador, com a mesa no próprio PC: o Guardião num PC, dois celulares simulados no envio novo e
@@ -323,7 +345,8 @@ ou secreta protegida no servidor, o Guardião, a mesa ritual 3D e as 5 fases) es
     contadores ligados à tabela "Valores derivados"); 6. documentos e pistas (imagens reveladas a
     todos ou a jogadores escolhidos, com a visibilidade que já existe, e um "apontar" na imagem);
     7. polimento e atmosfera (velas reagindo ao jogo, trilha sonora, efeitos do Guardião). Publicadas: a 3
-    (versão 1.4), a 4 (1.7), a 5 (1.8) e a 6 (1.9).
+    (versão 1.4), a 4 (1.7), a 5 (1.8) e a 6 (1.9). Fora da lista, a pedido de um colega do grupo, o mapa com
+    marcadores (1.10).
   - **Arquivada (não descartada):** a mesa ritual 3D. Na sessão, a aba de rolagens bastou.
   - **Ideias sem prioridade:** pedido de rolagem secreto do Guardião para um jogador; rolagem de
     grupo; rolar em segredo por um jogador com nível de sucesso (depende da ficha); teste de Sanidade
@@ -1115,7 +1138,7 @@ combinado e o porquê no plano, "Fase 6")
   quem baixa, o recolher, o lugar tirado, o fim da mesa, dez imagens de 1,48 MB indo e voltando inteiras e quem
   recebe o ponto de quem aponta).
 
-**Mapa e marcadores** (`teste 33`; o retrato: `face`, `pickFace` e `onFace` em `src/character-sheet.js`,
+**Mapa e marcadores** (`teste 33`, publicado na 1.10; o retrato: `face`, `pickFace` e `onFace` em `src/character-sheet.js`,
 `packFace`, `cleanFace`, `bytesOf` e `faceCrop` em `src/lib/picture.js`, `jpegSize` em `src/lib/pdf.js`, `portrait`
 em `sheet-pdf.js`; na mesa: `putFace`, `faceImage` e `faceHash` em `src/core/room-link.js`, `syncFace` em
 `src/room-panel.js`; o mapa: `tokensOf`, `moveToken`, `tapToken`, `moved`, `faceOf` e `lastMap` em
